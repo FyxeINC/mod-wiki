@@ -740,7 +740,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Paint living entities, modded and GeckoLib mobs included, with shared, team-restricted and local layers, with a mod API for brushes, layer access rules and server-side painting.",
       "tagline": "Add a splash of color to living entities.",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -820,7 +820,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Entities pick up dirt from the ground, soot, snow and damage marks, and wash it all off in water, rain or a cauldron.",
       "tagline": "Mobs that look like they've been somewhere.",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -900,7 +900,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Applies biome tints with datapack rules and a mod integration API.",
       "tagline": "Give blocks local color with datapack rules.",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -1044,7 +1044,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Tracks player fatigue from actions with configurable recovery and effects.",
       "tagline": "Tracks player fatigue from actions with configurable recovery and effects.",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffexhaustion",
       "icon": "icon.png",
@@ -1116,7 +1116,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Adds food spoilage stages, preservation modifiers, temperature, and eat effects.",
       "tagline": "Adds food spoilage stages, preservation modifiers, temperature, and eat effects.",
-      "version": "0.13.0",
+      "version": "0.13.2",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "fffoodspoilageandpreservation",
       "icon": "icon.png",
@@ -1145,7 +1145,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFFoodSpoilageAndPreservation features, requirements, and source version.",
-          "updated": "2026-10-10",
+          "updated": "2026-11-01",
           "searchExcerpt": "Food spoilage stages, preservation methods, storage rates, stacking, and requirements."
         },
         {
@@ -1161,7 +1161,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "03",
           "description": "FFFoodSpoilageAndPreservation API, events, and integration examples.",
-          "updated": "2026-10-08",
+          "updated": "2026-11-01",
           "searchExcerpt": "Food spoilage events, modifier definitions, custom inventory stacking, and integration examples."
         }
       ],
@@ -1176,7 +1176,8 @@ window.WIKI_DATA = {
         "26.1.2-neoforge",
         "26.2-fabric",
         "26.2-neoforge",
-        "26.3-fabric"
+        "26.3-fabric",
+        "26.3-neoforge"
       ],
       "curseforgeId": "1716349",
       "updated": "2026-10-02"
@@ -1189,7 +1190,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Adds tiered injuries, adrenaline, treatment, and healing.",
       "tagline": "Adds tiered injuries, adrenaline, treatment, and healing.",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffinjury",
       "icon": "icon.png",
@@ -1335,7 +1336,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Adds configurable rarity rolls and small modifiers to gear.",
       "tagline": "Adds configurable rarity rolls and small modifiers to gear.",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "minecraftVersion": "1.20.6-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -1409,7 +1410,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Gives items weight and players configurable encumbrance bands.",
       "tagline": "Gives items weight and players configurable encumbrance bands.",
-      "version": "0.10.0",
+      "version": "0.10.3",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffitemweight",
       "icon": "icon.png",
@@ -1489,7 +1490,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Uses the sun angle for burning and spawn checks on sunlight sensitive mobs.",
       "tagline": "Uses the sun angle for burning and spawn checks on sunlight sensitive mobs.",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -1641,7 +1642,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Rewards diet variety with nutrition categories that affect maximum health.",
       "tagline": "Rewards diet variety with nutrition categories that affect maximum health.",
-      "version": "0.8.0",
+      "version": "0.8.3",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffnutrition",
       "icon": "icon.png",
@@ -1674,7 +1675,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFNutrition features, requirements, and source version.",
-          "updated": "2026-10-10",
+          "updated": "2026-11-01",
           "searchExcerpt": "Rewards diet variety with nutrition categories that affect maximum health."
         },
         {
@@ -1690,7 +1691,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "03",
           "description": "FFNutrition API, events, and integration examples.",
-          "updated": "2026-10-10",
+          "updated": "2026-11-01",
           "searchExcerpt": "FFNutrition public API and integration guide."
         }
       ],
@@ -1709,7 +1710,8 @@ window.WIKI_DATA = {
         "26.1.2-neoforge",
         "26.2-fabric",
         "26.2-neoforge",
-        "26.3-fabric"
+        "26.3-fabric",
+        "26.3-neoforge"
       ],
       "curseforgeId": "1715311"
     },
@@ -2158,7 +2160,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Configurable death inventory, XP and messages with persistent permission, team and player rules.",
       "tagline": "Give death a little more fine print.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -2319,7 +2321,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Soil quality varies across the land in smooth patches, speeding up or slowing down crop growth and tinting grass to match.",
       "tagline": "Soil quality varies across the land in smooth patches, speeding up or slowing down crop growth and tinting grass to match.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "",
       "icon": "",
