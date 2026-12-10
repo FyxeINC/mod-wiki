@@ -139,6 +139,7 @@ double localTotal = ClientItemWeightAPI.getLocalPlayerTotalWeight();
 EncumbranceLevel localEnc = ClientItemWeightAPI.getLocalPlayerEncumbrance();
 boolean overloaded = ClientItemWeightAPI.isLocalPlayerEncumbranceAtLeast(4);</code></pre>
 <p>Use for HUD / UI only. Gameplay rules belong on the server with <code>ItemWeightAPI</code> and a real <code>Player</code> / <code>ServerPlayer</code>.</p>
+<p>Since 0.10.4 the local player's total weight and capacity bonuses come from the server, so they include container contents the client cannot see (for example Sophisticated Backpacks). They may lag the server by up to half a second.</p>
 <hr>
 <h3 id="datapack-weights-for-content-packs">Datapack weights (for content packs)</h3>
 <p>Path: <code>data/&lt;namespace&gt;/item_weights/&lt;name&gt;.json</code></p>
