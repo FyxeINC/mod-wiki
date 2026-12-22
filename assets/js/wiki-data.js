@@ -802,7 +802,7 @@ window.WIKI_DATA = {
       "tagline": "Add a splash of color to living entities.",
       "version": "0.10.2",
       "minecraftVersion": "1.21.1-26.3",
-      "modrinthSlug": "",
+      "modrinthSlug": "ffentitypainting",
       "icon": "icon.png",
       "tags": [
         {
@@ -962,7 +962,7 @@ window.WIKI_DATA = {
       "tagline": "Give blocks local color with datapack rules.",
       "version": "0.7.1",
       "minecraftVersion": "1.20.1-26.3",
-      "modrinthSlug": "",
+      "modrinthSlug": "ffexpandedbiometint",
       "icon": "icon.png",
       "tags": [
         {
@@ -1332,7 +1332,7 @@ window.WIKI_DATA = {
       "tagline": "Records who created an item, when, where, and how.",
       "version": "0.5.1",
       "minecraftVersion": "1.20.6-26.3",
-      "modrinthSlug": "",
+      "modrinthSlug": "ffitemcreationtracker",
       "icon": "icon.png",
       "tags": [
         {
@@ -1398,7 +1398,7 @@ window.WIKI_DATA = {
       "tagline": "Adds configurable rarity rolls and small modifiers to gear.",
       "version": "0.5.6",
       "minecraftVersion": "1.20.6-26.3",
-      "modrinthSlug": "",
+      "modrinthSlug": "ffitemraritymodifiers",
       "icon": "icon.png",
       "tags": [
         {
@@ -1552,7 +1552,7 @@ window.WIKI_DATA = {
       "tagline": "Uses the sun angle for burning and spawn checks on sunlight sensitive mobs.",
       "version": "1.3.2",
       "minecraftVersion": "1.21.1-26.3",
-      "modrinthSlug": "",
+      "modrinthSlug": "ffmobsunburnangle",
       "icon": "icon.png",
       "tags": [
         {
@@ -1823,7 +1823,7 @@ window.WIKI_DATA = {
       "tagline": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge.",
       "version": "0.2.19",
       "minecraftVersion": "1.20.1-26.3",
-      "modrinthSlug": "",
+      "modrinthSlug": "ffutilities",
       "icon": "icon.png",
       "tags": [
         {
@@ -2034,7 +2034,7 @@ window.WIKI_DATA = {
       ],
       "links": {
         "github": "",
-        "curseforge": "",
+        "curseforge": "https://www.curseforge.com/minecraft/data-packs/ffcheapermaps",
         "discord": ""
       },
       "pages": [
@@ -2095,7 +2095,7 @@ window.WIKI_DATA = {
       "tagline": "A pack dedicated to removing bloated features, expanding interconnectivity of mechanics, and enhancing the survival adventure experience.",
       "version": "0.1.3",
       "minecraftVersion": "1.21.1",
-      "modrinthSlug": "",
+      "modrinthSlug": "fyxes-classic-plus",
       "icon": "icon.png",
       "tags": [
         {
@@ -2405,7 +2405,7 @@ window.WIKI_DATA = {
       ],
       "links": {
         "github": "",
-        "curseforge": "",
+        "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ffsoilfertility",
         "discord": ""
       },
       "pages": [
@@ -2458,7 +2458,8 @@ window.WIKI_DATA = {
         "26.2-fabric",
         "26.2-neoforge",
         "26.3-fabric"
-      ]
+      ],
+      "curseforgeId": "1735521"
     }
   ]
 };

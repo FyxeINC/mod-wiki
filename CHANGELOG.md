@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 (newly published store pages)
+
+- Added Modrinth links for FFEntityPainting, FFExpandedBiomeTint, FFItemCreationTracker, FFItemRarityModifiers, FFMobSunBurnAngle, FFUtilities and Fyxe's Classic+.
+- Added CurseForge links for FFSoilFertility and FFCheaperMaps.
+
 ## 2026-10-04 (platform buttons and download badges)
 
 - Every mod Overview now includes correctly labelled Modrinth and CurseForge buttons; unavailable platforms remain visible with disabled buttons.
