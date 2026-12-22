@@ -25,7 +25,7 @@
 <li><strong>Floating in water</strong> (optional, off by default) builds exhaustion while in water and not standing on a block.</li>
 <li><strong>Jumping</strong> has base and sprint-jump costs. Sprint-jump horizontal speed scales with exhaustion (height is unchanged).</li>
 <li><strong>Landing</strong> after a long enough fall adds exhaustion scaled by fall distance.</li>
-<li><strong>Attacking</strong> has separate hit and deliberate air-miss costs; mining doesn't count as a miss. High exhaustion slows attack speed.</li>
+<li><strong>Attacking</strong> has separate hit and miss costs (<code>gain.attacking.hitIncrease</code>, default 0.04, and <code>missIncrease</code>, default 0.02). Every swing that misses counts, charged or not, at most once every 4 ticks. Mining, using or dropping items and right-clicking entities don't count. Spears (1.21.11 and newer): a jab costs the hit cost once, or the miss cost; each hit of a charge attack costs <code>gain.attacking.chargeHitIncrease</code> (default 0.08), and a charge that hits nothing is free. High exhaustion slows attack speed.</li>
 <li><strong>Shields:</strong> holding block drains exhaustion.</li>
 <li><strong>Recovery</strong> starts after a delay and can use custom equations, with bonuses for standing still or sneaking on the ground.</li>
 <li><strong>Threshold potion effects</strong> (optional, off by default) apply mob effects above configurable thresholds.</li>

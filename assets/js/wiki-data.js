@@ -18,6 +18,66 @@ window.WIKI_DATA = {
     },
     "recentUpdates": [
       {
+        "date": "2026-12-22",
+        "project": "fffoodspoilageandpreservation",
+        "page": "index.html",
+        "change": "0.15.0: new Best Before advancement tab with datapack triggers and a meat_and_fish item tag; crafting with lava or powder snow buckets returns the bucket, and ModifierChangedEvent now fires for crafting, smoking, freezing and thawing."
+      },
+      {
+        "date": "2026-12-22",
+        "project": "ffwaterfalls",
+        "page": "index.html",
+        "change": "0.5.0: new fallOutOfWaterloggedBlocks setting (default on, as before), rescanChunkOnLoad no longer freezes the server on Fabric and Forge, and alwaysFallAtLeastOneBlock works: flowing water and lava run down one block further than before."
+      },
+      {
+        "date": "2026-12-22",
+        "project": "ffcropevaporation",
+        "page": "index.html",
+        "change": "0.4.0: bone meal follows the water rules, new waterloggedMode setting for crops and trees (remove the water, replace the block, or ignore), and growing stems use water on Fabric too."
+      },
+      {
+        "date": "2026-12-22",
+        "project": "ffmobsunburnangle",
+        "page": "index.html",
+        "change": "1.3.2: no burning or spawn blocking in dimensions without a sun, such as the End on 26.x; wet mobs do not burn, the burn_in_daylight tag counts on 26.x, newer leaves cast shade in new configs, and the unused sunAngleThreshold is gone."
+      },
+      {
+        "date": "2026-12-22",
+        "project": "ffinjury",
+        "page": "index.html",
+        "change": "0.10.2: sleep heals only when the night is over, a golden apple takes one tier off every injury, damage injures again on Fabric before 1.21, and the balance tables list the real defaults."
+      },
+      {
+        "date": "2026-12-22",
+        "project": "ffmodsubfolders",
+        "page": "index.html",
+        "change": "0.6.2: a link back to the mods folder, or a second link to one folder, no longer loads the same mods twice; damaged jars are documented."
+      },
+      {
+        "date": "2026-12-22",
+        "project": "ffbandage",
+        "page": "index.html",
+        "change": "0.2.2: healDuration = 0 now works on Fabric and Forge, the item is called Bandage, and use at full health is documented."
+      },
+      {
+        "date": "2026-12-22",
+        "project": "ffexhaustion",
+        "page": "index.html",
+        "change": "0.10.3: spear jabs and charge hits (1.21.11 and newer) now cost exhaustion; new chargeHitIncrease option, default 0.08."
+      },
+      {
+        "date": "2026-12-22",
+        "project": "ffexhaustion",
+        "page": "index.html",
+        "change": "0.10.2: swings that miss now tire you (0.02 each by default); they never did before."
+      },
+      {
+        "date": "2026-12-21",
+        "project": "fffoodspoilageandpreservation",
+        "page": "index.html",
+        "change": "0.14.0: decorated pots slow spoilage (new decoratedPotRate server option), bundles really use bundleRate, and slowed food now ages at exactly the configured rate, so faster than before."
+      },
+      {
         "date": "2026-10-10",
         "project": "ffnutrition",
         "page": "api.html",
@@ -668,7 +728,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Crop growth can consume nearby water and require water access.",
       "tagline": "Crop growth can consume nearby water and require water access.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffcropevaporation",
       "icon": "icon.png",
@@ -701,7 +761,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFCropEvaporation features, requirements, and source version.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-22",
           "searchExcerpt": "Crop growth can consume nearby water and require water access."
         },
         {
@@ -740,7 +800,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Paint living entities, modded and GeckoLib mobs included, with shared, team-restricted and local layers, with a mod API for brushes, layer access rules and server-side painting.",
       "tagline": "Add a splash of color to living entities.",
-      "version": "0.10.1",
+      "version": "0.10.2",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -820,7 +880,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Entities pick up dirt from the ground, soot, snow and damage marks, and wash it all off in water, rain or a cauldron.",
       "tagline": "Mobs that look like they've been somewhere.",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -865,7 +925,7 @@ window.WIKI_DATA = {
           "title": "Datapacks",
           "index": "03",
           "description": "FFEntityDirt datapack formats: block and entity tags for dirt, sticky blocks, mining specks, clean mobs and which wound each weapon or mob leaves.",
-          "updated": "2026-10-01",
+          "updated": "2026-12-22",
           "searchExcerpt": "Dirty surface, sticky surface, mining block, clean surface, never dirty and never damaged tags; wound item and entity type tags: slash, gash, cleave, stab, puncture, triple puncture, bruise, crush, scratch, claw, bite, gore, lash, sting, splatter."
         },
         {
@@ -980,7 +1040,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "A configurable healing bandage item.",
       "tagline": "A configurable healing bandage item.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffbandage",
       "icon": "icon.png",
@@ -1013,7 +1073,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFBandage features, requirements, and source version.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-22",
           "searchExcerpt": "A configurable healing bandage item."
         }
       ],
@@ -1044,7 +1104,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Tracks player fatigue from actions with configurable recovery and effects.",
       "tagline": "Tracks player fatigue from actions with configurable recovery and effects.",
-      "version": "0.10.1",
+      "version": "0.10.3",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffexhaustion",
       "icon": "icon.png",
@@ -1077,7 +1137,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFExhaustion features, requirements, and source version.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-22",
           "searchExcerpt": "Tracks player fatigue from actions with configurable recovery and effects."
         },
         {
@@ -1116,7 +1176,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Adds food spoilage stages, preservation modifiers, temperature, and eat effects.",
       "tagline": "Adds food spoilage stages, preservation modifiers, temperature, and eat effects.",
-      "version": "0.13.3",
+      "version": "0.15.0",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "fffoodspoilageandpreservation",
       "icon": "icon.png",
@@ -1145,23 +1205,23 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFFoodSpoilageAndPreservation features, requirements, and source version.",
-          "updated": "2026-11-01",
-          "searchExcerpt": "Food spoilage stages, preservation methods, storage rates, stacking, and requirements."
+          "updated": "2026-12-22",
+          "searchExcerpt": "Food spoilage stages, preservation methods, storage rates, stacking, achievements, and requirements."
         },
         {
           "file": "datapacks.html",
           "title": "Datapacks",
           "index": "02",
-          "description": "FFFoodSpoilageAndPreservation datapack formats: spoilage stages, modifier categories, preservation modifiers, cooking recipes and food tags.",
-          "updated": "2026-10-08",
-          "searchExcerpt": "Spoilage stage JSON fields, preservation modifier and category JSON fields, smoker and campfire modifier recipes, never spoil tags."
+          "description": "FFFoodSpoilageAndPreservation datapack formats: spoilage stages, modifier categories, preservation modifiers, cooking recipes, food tags and advancement triggers.",
+          "updated": "2026-12-22",
+          "searchExcerpt": "Spoilage stage JSON fields, preservation modifier and category JSON fields, smoker and campfire modifier recipes, never spoil tags, advancements and their criterion triggers and conditions."
         },
         {
           "file": "api.html",
           "title": "Modding API",
           "index": "03",
           "description": "FFFoodSpoilageAndPreservation API, events, and integration examples.",
-          "updated": "2026-11-01",
+          "updated": "2026-12-22",
           "searchExcerpt": "Food spoilage events, modifier definitions, custom inventory stacking, and integration examples."
         }
       ],
@@ -1190,7 +1250,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Adds tiered injuries, adrenaline, treatment, and healing.",
       "tagline": "Adds tiered injuries, adrenaline, treatment, and healing.",
-      "version": "0.10.1",
+      "version": "0.10.2",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffinjury",
       "icon": "icon.png",
@@ -1223,7 +1283,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFInjury features, requirements, and source version.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-22",
           "searchExcerpt": "Adds tiered injuries, adrenaline, treatment, and healing."
         },
         {
@@ -1231,7 +1291,7 @@ window.WIKI_DATA = {
           "title": "Datapacks",
           "index": "02",
           "description": "FFInjury datapack formats: injury type files, damage weights, effects, attributes and hurt levels.",
-          "updated": "2026-09-30",
+          "updated": "2026-12-22",
           "searchExcerpt": "Injury JSON fields, damage weights, tiered effects and attributes, overrides and hurt level rules."
         },
         {
@@ -1239,7 +1299,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "03",
           "description": "FFInjury API, events, and integration examples.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-22",
           "searchExcerpt": "FFInjury public API and integration guide."
         }
       ],
@@ -1270,7 +1330,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Records who created an item, when, where, and how.",
       "tagline": "Records who created an item, when, where, and how.",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "minecraftVersion": "1.20.6-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -1336,7 +1396,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Adds configurable rarity rolls and small modifiers to gear.",
       "tagline": "Adds configurable rarity rolls and small modifiers to gear.",
-      "version": "0.5.2",
+      "version": "0.5.6",
       "minecraftVersion": "1.20.6-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -1410,7 +1470,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Gives items weight and players configurable encumbrance bands.",
       "tagline": "Gives items weight and players configurable encumbrance bands.",
-      "version": "0.10.4",
+      "version": "0.10.5",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffitemweight",
       "icon": "icon.png",
@@ -1451,7 +1511,7 @@ window.WIKI_DATA = {
           "title": "Datapacks",
           "index": "02",
           "description": "FFItemWeight datapack formats: item weight files, weight references, recipe derivation and encumbrance bands.",
-          "updated": "2026-10-02",
+          "updated": "2026-12-21",
           "searchExcerpt": "Item weight JSON, regex and force, weight_from references, recipe derivation, encumbrance band fields."
         },
         {
@@ -1459,7 +1519,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "03",
           "description": "FFItemWeight API, weight references, events, and integration examples.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-21",
           "searchExcerpt": "FFItemWeight public API, weight_from datapack references, and copper variant weights."
         }
       ],
@@ -1490,7 +1550,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Uses the sun angle for burning and spawn checks on sunlight sensitive mobs.",
       "tagline": "Uses the sun angle for burning and spawn checks on sunlight sensitive mobs.",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -1519,7 +1579,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFMobSunBurnAngle features, requirements, and source version.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-22",
           "searchExcerpt": "Uses the sun angle for burning and spawn checks on sunlight sensitive mobs."
         }
       ],
@@ -1582,7 +1642,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Loads mods from nested folders in the mods directory.",
       "tagline": "Loads mods from nested folders in the mods directory.",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "minecraftVersion": "1.20.4-26.3",
       "modrinthSlug": "ffmodsubfolders",
       "icon": "icon.png",
@@ -1607,7 +1667,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFModsSubfolders features, requirements, and source version.",
-          "updated": "2026-10-04",
+          "updated": "2026-12-22",
           "searchExcerpt": "Loads mods from nested folders in the mods directory."
         }
       ],
@@ -1642,7 +1702,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Rewards diet variety with nutrition categories that affect maximum health.",
       "tagline": "Rewards diet variety with nutrition categories that affect maximum health.",
-      "version": "0.8.3",
+      "version": "0.8.4",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffnutrition",
       "icon": "icon.png",
@@ -1761,7 +1821,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge.",
       "tagline": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge.",
-      "version": "0.2.18",
+      "version": "0.2.19",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -1837,7 +1897,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Makes liquid source blocks fall under gravity.",
       "tagline": "Makes liquid source blocks fall under gravity.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffwaterfalls",
       "icon": "icon.png",
@@ -1870,7 +1930,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFWaterFalls features, requirements, and source version.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-22",
           "searchExcerpt": "Makes liquid source blocks fall under gravity."
         }
       ],
@@ -1901,7 +1961,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Adds periodic personal and shared quests, rewards, and a Quest Board.",
       "tagline": "Adds periodic personal and shared quests, rewards, and a Quest Board.",
-      "version": "0.0.10",
+      "version": "0.0.11",
       "minecraftVersion": "1.21.1",
       "modrinthSlug": "",
       "icon": "",
@@ -2160,7 +2220,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Configurable death inventory, XP and messages with persistent permission, team and player rules.",
       "tagline": "Give death a little more fine print.",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -2202,7 +2262,7 @@ window.WIKI_DATA = {
           "title": "Configuration",
           "index": "02",
           "description": "All settings, operator commands, persistent profiles and permissions.",
-          "updated": "2026-10-05",
+          "updated": "2026-12-22",
           "searchExcerpt": "All settings, operator commands, persistent profiles and permissions."
         },
         {
@@ -2354,7 +2414,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "How soil patches change crop growth and grass colour.",
-          "updated": "2026-10-09",
+          "updated": "2026-12-22",
           "searchExcerpt": "Soil quality patches, crop growth speed, bone meal stage limits and grass tint."
         },
         {
@@ -2362,7 +2422,7 @@ window.WIKI_DATA = {
           "title": "Configuration",
           "index": "02",
           "description": "Common and client options with defaults and ranges.",
-          "updated": "2026-10-09",
+          "updated": "2026-12-22",
           "searchExcerpt": "Soil noise scale, climate temperature and downfall toggles and influence, grass visuals switch, low and high percentages, growth multipliers, affect crops and saplings switches, seed salt, bone meal stage limits, growth particles and tint hue, saturation and brightness."
         },
         {
@@ -2378,7 +2438,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "04",
           "description": "SoilFertilityAPI, quality modifiers and events with examples.",
-          "updated": "2026-10-09",
+          "updated": "2026-12-22",
           "searchExcerpt": "SoilFertilityAPI soil quality queries, quality modifiers, area sampling and growth, bone meal, particle and field changed events."
         }
       ],

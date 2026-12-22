@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Datapacks — FFFoodSpoilageAndPreservation — Fyxe's Mod Wiki</title>
-<meta name="description" content="Spoilage stages, modifier categories, preservation modifiers, cooking recipes and food tags.">
+<meta name="description" content="Spoilage stages, modifier categories, preservation modifiers, cooking recipes, food tags and advancement triggers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 <div data-site-breadcrumb></div>
 <div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFFoodSpoilageAndPreservation</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
 <h2 id="datapacks">Datapacks</h2>
-<p>Preservation is fully data driven. Datapacks can define spoilage stages, add modifier categories and modifiers, add smoker and campfire recipes that apply a modifier, and overlay the mod's food tags. The same files work on every supported version and loader. Use <code>/reload</code> after changing a datapack.</p>
+<p>Preservation is fully data driven. Datapacks can define spoilage stages, add modifier categories and modifiers, add smoker and campfire recipes that apply a modifier, overlay the mod's food tags, and add or override advancements. The same files work on every supported version and loader (advancements have a few <a href="#advancements">version differences</a>). Use <code>/reload</code> after changing a datapack.</p>
 <h3 id="spoilage-stages">Spoilage stages</h3>
 <p>Path: <code>data/&lt;namespace&gt;/fffoodspoilageandpreservation/stage/&lt;id&gt;.json</code> (a synced registry). Stages are sorted by <code>order</code> (lowest is freshest, ties by id). The first stage is fresh and the last is final: food that fills it is fully spoiled. If a datapack leaves no stages, the built-in defaults are used. This is the built-in Rotten stage:</p>
 <pre><code class="language-json">{
@@ -213,8 +213,68 @@
 <td><code>#fffoodspoilageandpreservation:smokable</code></td>
 <td>Cooked meat and fish the built-in Smoked modifier accepts (its food whitelist)</td>
 </tr>
+<tr>
+<td><code>#fffoodspoilageandpreservation:meat_and_fish</code> (0.15.0)</td>
+<td>Raw and cooked meat and fish. Used by the advancement for candying meat or fish</td>
+</tr>
 </tbody>
 </table></div>
+<h3 id="advancements">Advancements</h3>
+<p>Since 0.15.0 the mod's <strong>Best Before</strong> tab is made of ordinary advancement files at <code>data/fffoodspoilageandpreservation/advancement/&lt;id&gt;.json</code>. The ids are <code>fffoodspoilageandpreservation:root</code> and those under <code>preservation/</code>, <code>storage/</code>, <code>food/</code> and <code>integration/</code>. A datapack overrides one by shipping a file at the same path, and extends the tab with its own advancements that name one of these as <code>parent</code>.</p>
+<p>Some files differ by version: <code>root</code> has one version for 1.21.1 and one for newer Minecraft (the background path format differs), <code>storage/bundle</code> does not exist on 1.21.1, and <code>integration/cold_sweat_icebox</code> and <code>integration/cold_sweat_boiler</code> exist only on 1.21.1.</p>
+<h4 id="advancement-triggers">Triggers</h4>
+<p>All trigger ids are in the <code>fffoodspoilageandpreservation</code> namespace.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Trigger</th><th>Fires when</th><th>Reports, besides the food</th></tr></thead>
+<tbody>
+<tr><td><code>food_aged</code></td><td>Food you carry reaches a later stage</td><td><code>temperature</code>, <code>container</code> (always <code>inventory</code>)</td></tr>
+<tr><td><code>food_spoiled</code></td><td>Food spoils completely, carried or in the container you have open</td><td><code>container</code>, <code>temperature</code></td></tr>
+<tr><td><code>modifier_applied</code></td><td>Food gains a modifier</td><td><code>modifier</code>, <code>cause</code>, <code>ingredient</code> (crafting only), <code>container</code> (cold, Icebox)</td></tr>
+<tr><td><code>modifier_removed</code></td><td>Food loses a modifier</td><td><code>modifier</code>, <code>cause</code>, <code>ingredient</code> (crafting only), <code>container</code> (heat, Boiler)</td></tr>
+<tr><td><code>food_eaten</code></td><td>You finish eating food</td><td><code>result</code></td></tr>
+<tr><td><code>food_stored</code></td><td>You put food into a container, bundle or decorated pot (food already there does not count)</td><td><code>container</code></td></tr>
+<tr><td><code>food_refused</code></td><td>You try to eat food a modifier makes inedible (Frozen)</td><td>nothing extra</td></tr>
+<tr><td><code>diet_gained</code></td><td>FF Nutrition (0.8.0 or newer) counts food toward your diet</td><td><code>diet_category</code></td></tr>
+</tbody>
+</table></div>
+<h4 id="advancement-conditions">Conditions</h4>
+<p>Every condition is optional and all the ones you give must match. A condition about something the trigger does not report never matches. For <code>modifier_removed</code>, <code>modifiers</code> and <code>modifier_category</code> look at the food after the removal.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Condition</th><th>Meaning</th><th>Reported by</th></tr></thead>
+<tbody>
+<tr><td><code>player</code></td><td>Vanilla player condition, in the format of your Minecraft version</td><td>all</td></tr>
+<tr><td><code>item</code></td><td>Vanilla item predicate tested against the food</td><td>all</td></tr>
+<tr><td><code>min_stage</code>, <code>max_stage</code></td><td>Inclusive limits on the food's stage, compared with the stage's <code>order</code> (built-in: 0 fresh to 4 rotten)</td><td>all</td></tr>
+<tr><td><code>modifiers</code></td><td>List of modifier ids; the food must have all of them</td><td>all</td></tr>
+<tr><td><code>modifier_category</code></td><td>The food must have a modifier from this category</td><td>all</td></tr>
+<tr><td><code>modifier</code></td><td>Id of the modifier that was applied or removed</td><td><code>modifier_applied</code>, <code>modifier_removed</code></td></tr>
+<tr><td><code>cause</code></td><td>Applied: <code>crafting</code>, <code>smoking</code> (when you take the food out), <code>cold</code>, <code>icebox</code>. Removed: <code>crafting</code>, <code>heat</code>, <code>boiler</code></td><td><code>modifier_applied</code>, <code>modifier_removed</code></td></tr>
+<tr><td><code>ingredient</code></td><td>Vanilla item predicate tested against the crafting ingredient that applied or removed the modifier</td><td><code>modifier_applied</code>, <code>modifier_removed</code> with cause <code>crafting</code></td></tr>
+<tr><td><code>container</code></td><td><code>inventory</code>, <code>barrel</code>, <code>ender_chest</code>, <code>chest</code>, <code>icebox</code>, <code>boiler</code>, <code>container</code> (any other). <code>food_stored</code> can also report <code>bundle</code>, <code>decorated_pot</code> and never reports <code>inventory</code>. <code>chest</code> also covers shulker boxes, hoppers and dispensers. Not reported for crafting or smoking</td><td><code>food_aged</code>, <code>food_spoiled</code>, <code>modifier_applied</code>, <code>modifier_removed</code>, <code>food_stored</code></td></tr>
+<tr><td><code>temperature</code></td><td><code>cold</code>, <code>normal</code>, <code>hot</code>: what the temperature does to the food. Not reported for containers without a known position</td><td><code>food_aged</code>, <code>food_spoiled</code></td></tr>
+<tr><td><code>result</code></td><td>What eating did: <code>buff</code> (stage buff), <code>debuff</code> (stage debuff), <code>raw</code> (raw food debuff) or <code>none</code>. One meal can report several of the first three</td><td><code>food_eaten</code></td></tr>
+<tr><td><code>diet_category</code></td><td>An FF Nutrition category the food added to, by default <code>meat</code>, <code>fruit</code>, <code>veg</code>, <code>carbs</code>, <code>sweets</code></td><td><code>diet_gained</code></td></tr>
+</tbody>
+</table></div>
+<p>For example, an advancement for eating smoked food that is stale or worse:</p>
+<pre><code class="language-json">{
+  &quot;parent&quot;: &quot;fffoodspoilageandpreservation:preservation/smoked&quot;,
+  &quot;display&quot;: {
+    &quot;icon&quot;: {&quot;id&quot;: &quot;minecraft:cooked_beef&quot;},
+    &quot;title&quot;: &quot;Old Smoky&quot;,
+    &quot;description&quot;: &quot;Eat smoked food that is stale or worse&quot;
+  },
+  &quot;criteria&quot;: {
+    &quot;done&quot;: {
+      &quot;trigger&quot;: &quot;fffoodspoilageandpreservation:food_eaten&quot;,
+      &quot;conditions&quot;: {
+        &quot;min_stage&quot;: 2,
+        &quot;modifiers&quot;: [&quot;fffoodspoilageandpreservation:smoked&quot;]
+      }
+    }
+  }
+}
+</code></pre>
 <div data-page-footer></div>
 </main></div><div data-site-footer></div>
 <script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>

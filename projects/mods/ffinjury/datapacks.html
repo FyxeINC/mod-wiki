@@ -128,7 +128,7 @@
 <h3 id="overriding-a-built-in">Overriding a built-in</h3>
 <p>Ship the same path in a higher-priority datapack, for example <code>&lt;world&gt;/datapacks/my_injuries/data/ffinjury/ffinjury/injuries/bleeding.json</code>.</p>
 <h3 id="damage-chance">Damage chance</h3>
-<p>The chance that a hit injures you at all stays in the server config <code>damage_sources.chances</code> as <code>damageTypeId;chance</code> (for example <code>minecraft:fall;0.12</code>). Missing rows use <code>defaultChance</code>. An injury only rolls from a hit if it lists that damage type in <code>damage_weights</code>.</p>
+<p>The chance that a hit injures you at all stays in the server config <code>damage_sources.chances</code> as <code>damageTypeId;chance</code> (for example <code>minecraft:fall;0.40</code>). Missing rows use <code>defaultChance</code>. An injury only rolls from a hit if it lists that damage type in <code>damage_weights</code>.</p>
 <h3 id="hurt-levels">Hurt levels</h3>
 <p>The hurt level is your highest active injury tier. Rules for it are a separate datapack folder:</p>
 <pre><code class="language-text">data/&lt;namespace&gt;/ffinjury/hurt_levels/&lt;id&gt;.json

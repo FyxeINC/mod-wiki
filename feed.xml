@@ -4,8 +4,78 @@
   <link href="https://fyxeinc.github.io/mod-wiki/updates.html"/>
   <link rel="self" href="https://fyxeinc.github.io/mod-wiki/feed.xml"/>
   <id>https://fyxeinc.github.io/mod-wiki/</id>
-  <updated>2026-10-10T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <author><name>Fyxe</name></author>
+  <entry>
+    <title>FFFoodSpoilageAndPreservation: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/fffoodspoilageandpreservation/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-22-fffoodspoilageandpreservation-113</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>0.15.0: new Best Before advancement tab with datapack triggers and a meat_and_fish item tag; crafting with lava or powder snow buckets returns the bucket, and ModifierChangedEvent now fires for crafting, smoking, freezing and thawing.</summary>
+  </entry>
+  <entry>
+    <title>FFWaterFalls: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffwaterfalls/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-22-ffwaterfalls-112</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>0.5.0: new fallOutOfWaterloggedBlocks setting (default on, as before), rescanChunkOnLoad no longer freezes the server on Fabric and Forge, and alwaysFallAtLeastOneBlock works: flowing water and lava run down one block further than before.</summary>
+  </entry>
+  <entry>
+    <title>FFCropEvaporation: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffcropevaporation/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-22-ffcropevaporation-111</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>0.4.0: bone meal follows the water rules, new waterloggedMode setting for crops and trees (remove the water, replace the block, or ignore), and growing stems use water on Fabric too.</summary>
+  </entry>
+  <entry>
+    <title>FFMobSunBurnAngle: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffmobsunburnangle/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-22-ffmobsunburnangle-110</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>1.3.2: no burning or spawn blocking in dimensions without a sun, such as the End on 26.x; wet mobs do not burn, the burn_in_daylight tag counts on 26.x, newer leaves cast shade in new configs, and the unused sunAngleThreshold is gone.</summary>
+  </entry>
+  <entry>
+    <title>FFInjury: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffinjury/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-22-ffinjury-109</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>0.10.2: sleep heals only when the night is over, a golden apple takes one tier off every injury, damage injures again on Fabric before 1.21, and the balance tables list the real defaults.</summary>
+  </entry>
+  <entry>
+    <title>FFModsSubfolders: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffmodsubfolders/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-22-ffmodsubfolders-108</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>0.6.2: a link back to the mods folder, or a second link to one folder, no longer loads the same mods twice; damaged jars are documented.</summary>
+  </entry>
+  <entry>
+    <title>FFBandage: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffbandage/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-22-ffbandage-107</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>0.2.2: healDuration = 0 now works on Fabric and Forge, the item is called Bandage, and use at full health is documented.</summary>
+  </entry>
+  <entry>
+    <title>FFExhaustion: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffexhaustion/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-22-ffexhaustion-106</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>0.10.3: spear jabs and charge hits (1.21.11 and newer) now cost exhaustion; new chargeHitIncrease option, default 0.08.</summary>
+  </entry>
+  <entry>
+    <title>FFExhaustion: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffexhaustion/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-22-ffexhaustion-105</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>0.10.2: swings that miss now tire you (0.02 each by default); they never did before.</summary>
+  </entry>
+  <entry>
+    <title>FFFoodSpoilageAndPreservation: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/fffoodspoilageandpreservation/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-21-fffoodspoilageandpreservation-104</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>0.14.0: decorated pots slow spoilage (new decoratedPotRate server option), bundles really use bundleRate, and slowed food now ages at exactly the configured rate, so faster than before.</summary>
+  </entry>
   <entry>
     <title>FFNutrition: Modding API</title>
     <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffnutrition/api.html"/>
