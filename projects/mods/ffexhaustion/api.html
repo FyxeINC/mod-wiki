@@ -146,7 +146,16 @@ public void onExhaustionChanged(ExhaustionChangedEvent event) {
 <pre><code class="language-java">int level = ExhaustionAPI.getEffectiveLevel(player);  // capped by config
 float gainMult = ExhaustionAPI.getGainMultiplier(player);  // 1.0 if disabled
 int delayTicks = ExhaustionAPI.getEffectiveDelayTicks(player);</code></pre>
-<p>These respect <code>ServerConfig</code> level-modifier toggles. They use vanilla <code>experienceLevel</code> only (no custom level store).</p>
+<p>These respect <code>ServerConfig</code> level-modifier toggles. They use vanilla <code>experienceLevel</code> only (no custom level store). <code>getGainMultiplier</code> combines the level, food saturation and FFItemWeight multipliers.</p>
+<hr>
+<h3 id="food-saturation">Food saturation</h3>
+<p>Since 0.12.0, when the server turns on <code>saturation.enabled</code> (off by default), exhaustion gain depends on how full a player's saturation is: 1.0 at half, configurable at both ends. If your mod changes how much saturation a player can have, report the limit once while your mod loads:</p>
+<pre><code class="language-java">// 0 = no opinion, use the next provider or the automatic value
+ExhaustionAPI.registerMaxSaturationProvider(player -&gt; MyMod.maxSaturation(player));
+
+float max = ExhaustionAPI.getMaxSaturation(player);
+float saturationMult = ExhaustionAPI.getSaturationGainMultiplier(player);  // 1.0 if disabled (the default)</code></pre>
+<p>Without a provider the limit is 20, or the player's food level when that is higher. A <code>maxSaturation</code> above 0 in the server config overrides all of this. Providers are called often, so keep them cheap.</p>
 <hr>
 <h3 id="attachment-advanced">Attachment (advanced)</h3>
 <pre><code class="language-java">import com.fyxe.ffexhaustion.data.ExhaustionData;
@@ -207,7 +216,7 @@ double atHalf = ExhaustionAPI.getScalingAmountAt(scales.get(0), 0.5f);</code></p
 <p>Server configs live under <code>ffexhaustion-server.toml</code> (names illustrative):</p>
 <ul>
 <li><code>copyOnDeath</code> — keep exhaustion after death (default <code>false</code>)</li>
-<li>Recovery, <code>gain</code> (sprinting, swim sprinting, floating, jumping, falling, attacking, shield), player level</li>
+<li>Recovery, <code>gain</code> (sprinting, swim sprinting, floating, jumping, falling, attacking, shield), <code>saturation</code>, player level</li>
 <li>Optional: <code>potion_effects.<em></code>, <code>attributes.threshold.</em></code>, <code>attributes.scaling.*</code></li>
 <li>Optional compat: <code>compat.better_combat.<em></code>, <code>compat.gliders.</em></code></li>
 </ul>

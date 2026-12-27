@@ -21,6 +21,12 @@ window.WIKI_DATA = {
         "date": "2026-12-27",
         "project": "ffexhaustion",
         "page": "index.html",
+        "change": "0.12.0: new optional saturation multiplier (off by default): well-fed players tire slower, hungry ones faster. New sleepRecoveryEnabled switch (on by default). Also an API for mods that change the saturation limit."
+      },
+      {
+        "date": "2026-12-27",
+        "project": "ffexhaustion",
+        "page": "index.html",
         "change": "0.11.0: sleeping through the night now removes exhaustion; new sleepRecovery option, default 0.5."
       },
       {
@@ -1110,7 +1116,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Tracks player fatigue from actions with configurable recovery and effects.",
       "tagline": "Tracks player fatigue from actions with configurable recovery and effects.",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffexhaustion",
       "icon": "icon.png",
@@ -1151,7 +1157,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "02",
           "description": "FFExhaustion API, finite values, events, and integration examples.",
-          "updated": "2026-10-01",
+          "updated": "2026-12-27",
           "searchExcerpt": "FFExhaustion public API, finite value validation, and integration guide."
         }
       ],

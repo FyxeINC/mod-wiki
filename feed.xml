@@ -9,6 +9,13 @@
   <entry>
     <title>FFExhaustion: Overview</title>
     <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffexhaustion/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-27-ffexhaustion-115</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>0.12.0: new optional saturation multiplier (off by default): well-fed players tire slower, hungry ones faster. New sleepRecoveryEnabled switch (on by default). Also an API for mods that change the saturation limit.</summary>
+  </entry>
+  <entry>
+    <title>FFExhaustion: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffexhaustion/index.html"/>
     <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-27-ffexhaustion-114</id>
     <updated>2026-12-27T00:00:00Z</updated>
     <summary>0.11.0: sleeping through the night now removes exhaustion; new sleepRecovery option, default 0.5.</summary>
