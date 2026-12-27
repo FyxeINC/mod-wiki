@@ -18,6 +18,12 @@ window.WIKI_DATA = {
     },
     "recentUpdates": [
       {
+        "date": "2026-12-27",
+        "project": "ffexhaustion",
+        "page": "index.html",
+        "change": "0.11.0: sleeping through the night now removes exhaustion; new sleepRecovery option, default 0.5."
+      },
+      {
         "date": "2026-12-22",
         "project": "fffoodspoilageandpreservation",
         "page": "index.html",
@@ -1104,7 +1110,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Tracks player fatigue from actions with configurable recovery and effects.",
       "tagline": "Tracks player fatigue from actions with configurable recovery and effects.",
-      "version": "0.10.3",
+      "version": "0.11.0",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffexhaustion",
       "icon": "icon.png",
@@ -1137,7 +1143,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFExhaustion features, requirements, and source version.",
-          "updated": "2026-12-22",
+          "updated": "2026-12-27",
           "searchExcerpt": "Tracks player fatigue from actions with configurable recovery and effects."
         },
         {

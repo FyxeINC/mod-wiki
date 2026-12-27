@@ -4,8 +4,15 @@
   <link href="https://fyxeinc.github.io/mod-wiki/updates.html"/>
   <link rel="self" href="https://fyxeinc.github.io/mod-wiki/feed.xml"/>
   <id>https://fyxeinc.github.io/mod-wiki/</id>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Fyxe</name></author>
+  <entry>
+    <title>FFExhaustion: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffexhaustion/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-27-ffexhaustion-114</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>0.11.0: sleeping through the night now removes exhaustion; new sleepRecovery option, default 0.5.</summary>
+  </entry>
   <entry>
     <title>FFFoodSpoilageAndPreservation: Overview</title>
     <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/fffoodspoilageandpreservation/index.html"/>
