@@ -4,8 +4,50 @@
   <link href="https://fyxeinc.github.io/mod-wiki/updates.html"/>
   <link rel="self" href="https://fyxeinc.github.io/mod-wiki/feed.xml"/>
   <id>https://fyxeinc.github.io/mod-wiki/</id>
-  <updated>2026-12-27T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <author><name>Fyxe</name></author>
+  <entry>
+    <title>FFEntityDirt: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffentitydirt/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-28-ffentitydirt-121</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>0.9.3: rain and snow follow Serene Seasons, and ProtoManly's Weather storms (NeoForge 1.21.1).</summary>
+  </entry>
+  <entry>
+    <title>FFItemCreationTracker: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffitemcreationtracker/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-28-ffitemcreationtracker-120</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>0.5.2: the recorded weather follows Serene Seasons, and ProtoManly's Weather storms (NeoForge 1.21.1).</summary>
+  </entry>
+  <entry>
+    <title>FFFoodSpoilageAndPreservation: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/fffoodspoilageandpreservation/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-28-fffoodspoilageandpreservation-119</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>0.16.0: food follows the temperature of Serene Seasons, Frostiful and Scorchful, and of ProtoManly's Weather (NeoForge 1.21.1).</summary>
+  </entry>
+  <entry>
+    <title>FFCropEvaporation: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffcropevaporation/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-28-ffcropevaporation-118</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>0.5.0: water dries up by the temperature of Serene Seasons, Frostiful and Scorchful, and of ProtoManly's Weather (NeoForge 1.21.1).</summary>
+  </entry>
+  <entry>
+    <title>FFUtilities: Modding API</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffutilities/api.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-28-ffutilities-117</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>0.2.20: rain and snow checks follow ProtoManly's Weather storms (NeoForge 1.21.1); new ProtoManlysWeather, SereneSeasons and Thermoo bridges, WeatherUtil.precipitationOver and biomeTemperatureAt.</summary>
+  </entry>
+  <entry>
+    <title>FFExhaustion: Overview</title>
+    <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffexhaustion/index.html"/>
+    <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-28-ffexhaustion-116</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>0.12.1: riding a mount no longer counts as sprinting, swimming, jumping or landing, and sitting on a mount that stands still speeds up recovery.</summary>
+  </entry>
   <entry>
     <title>FFExhaustion: Overview</title>
     <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffexhaustion/index.html"/>

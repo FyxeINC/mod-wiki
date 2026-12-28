@@ -18,6 +18,42 @@ window.WIKI_DATA = {
     },
     "recentUpdates": [
       {
+        "date": "2026-12-28",
+        "project": "ffentitydirt",
+        "page": "index.html",
+        "change": "0.9.3: rain and snow follow Serene Seasons, and ProtoManly's Weather storms (NeoForge 1.21.1)."
+      },
+      {
+        "date": "2026-12-28",
+        "project": "ffitemcreationtracker",
+        "page": "index.html",
+        "change": "0.5.2: the recorded weather follows Serene Seasons, and ProtoManly's Weather storms (NeoForge 1.21.1)."
+      },
+      {
+        "date": "2026-12-28",
+        "project": "fffoodspoilageandpreservation",
+        "page": "index.html",
+        "change": "0.16.0: food follows the temperature of Serene Seasons, Frostiful and Scorchful, and of ProtoManly's Weather (NeoForge 1.21.1)."
+      },
+      {
+        "date": "2026-12-28",
+        "project": "ffcropevaporation",
+        "page": "index.html",
+        "change": "0.5.0: water dries up by the temperature of Serene Seasons, Frostiful and Scorchful, and of ProtoManly's Weather (NeoForge 1.21.1)."
+      },
+      {
+        "date": "2026-12-28",
+        "project": "ffutilities",
+        "page": "api.html",
+        "change": "0.2.20: rain and snow checks follow ProtoManly's Weather storms (NeoForge 1.21.1); new ProtoManlysWeather, SereneSeasons and Thermoo bridges, WeatherUtil.precipitationOver and biomeTemperatureAt."
+      },
+      {
+        "date": "2026-12-28",
+        "project": "ffexhaustion",
+        "page": "index.html",
+        "change": "0.12.1: riding a mount no longer counts as sprinting, swimming, jumping or landing, and sitting on a mount that stands still speeds up recovery."
+      },
+      {
         "date": "2026-12-27",
         "project": "ffexhaustion",
         "page": "index.html",
@@ -740,7 +776,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Crop growth can consume nearby water and require water access.",
       "tagline": "Crop growth can consume nearby water and require water access.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffcropevaporation",
       "icon": "icon.png",
@@ -773,7 +809,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFCropEvaporation features, requirements, and source version.",
-          "updated": "2026-12-22",
+          "updated": "2026-12-28",
           "searchExcerpt": "Crop growth can consume nearby water and require water access."
         },
         {
@@ -892,7 +928,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Entities pick up dirt from the ground, soot, snow and damage marks, and wash it all off in water, rain or a cauldron.",
       "tagline": "Mobs that look like they've been somewhere.",
-      "version": "0.9.2",
+      "version": "0.9.3",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -921,7 +957,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFEntityDirt features, requirements, and source version.",
-          "updated": "2026-10-08",
+          "updated": "2026-12-28",
           "searchExcerpt": "Dirt from walking, falls and mining, honey and slime smears, sculk stains, powder snow and lava char, soot from fire and explosions, snow, weapon wounds from projectiles, melee and mobs, washed off by water, rain or a cauldron, stored as FFEntityPainting paint on locked layers."
         },
         {
@@ -1116,7 +1152,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Tracks player fatigue from actions with configurable recovery and effects.",
       "tagline": "Tracks player fatigue from actions with configurable recovery and effects.",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffexhaustion",
       "icon": "icon.png",
@@ -1188,7 +1224,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Adds food spoilage stages, preservation modifiers, temperature, and eat effects.",
       "tagline": "Adds food spoilage stages, preservation modifiers, temperature, and eat effects.",
-      "version": "0.15.0",
+      "version": "0.16.0",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "fffoodspoilageandpreservation",
       "icon": "icon.png",
@@ -1217,7 +1253,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFFoodSpoilageAndPreservation features, requirements, and source version.",
-          "updated": "2026-12-22",
+          "updated": "2026-12-28",
           "searchExcerpt": "Food spoilage stages, preservation methods, storage rates, stacking, achievements, and requirements."
         },
         {
@@ -1233,7 +1269,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "03",
           "description": "FFFoodSpoilageAndPreservation API, events, and integration examples.",
-          "updated": "2026-12-22",
+          "updated": "2026-12-28",
           "searchExcerpt": "Food spoilage events, modifier definitions, custom inventory stacking, and integration examples."
         }
       ],
@@ -1252,7 +1288,7 @@ window.WIKI_DATA = {
         "26.3-neoforge"
       ],
       "curseforgeId": "1716349",
-      "updated": "2026-10-02"
+      "updated": "2026-12-28"
     },
     {
       "slug": "ffinjury",
@@ -1342,7 +1378,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Records who created an item, when, where, and how.",
       "tagline": "Records who created an item, when, where, and how.",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "minecraftVersion": "1.20.6-26.3",
       "modrinthSlug": "ffitemcreationtracker",
       "icon": "icon.png",
@@ -1371,7 +1407,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFItemCreationTracker features, requirements, and source version.",
-          "updated": "2026-10-09",
+          "updated": "2026-12-28",
           "searchExcerpt": "Records who created an item, when, where, and how."
         },
         {
@@ -1833,7 +1869,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge.",
       "tagline": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge.",
-      "version": "0.2.19",
+      "version": "0.2.20",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffutilities",
       "icon": "icon.png",
@@ -1866,7 +1902,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFUtilities features, requirements, and source version.",
-          "updated": "2026-10-08",
+          "updated": "2026-12-28",
           "searchExcerpt": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge."
         },
         {
@@ -1874,7 +1910,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "02",
           "description": "FFUtilities API, events, and integration examples.",
-          "updated": "2026-10-09",
+          "updated": "2026-12-28",
           "searchExcerpt": "FFUtilities public API and integration guide."
         }
       ],
@@ -1899,7 +1935,7 @@ window.WIKI_DATA = {
         "26.3-neoforge"
       ],
       "curseforgeId": "1716382",
-      "updated": "2026-10-02"
+      "updated": "2026-12-28"
     },
     {
       "slug": "ffwaterfalls",

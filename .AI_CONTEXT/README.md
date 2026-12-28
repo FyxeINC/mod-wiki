@@ -2,6 +2,8 @@
 
 Static HTML/CSS/JavaScript documentation for the workspace's mods and other projects. The [workspace rules](../../AGENTS.md) apply; read only relevant sections of the [maintainer README](../README.md).
 
+**Agents must never commit or push this repository, by any route. Only a human may.** No exceptions. Read-only Git commands (`status`, `diff`, `log`) are fine. Leave finished edits uncommitted and tell the user they are ready. "Before you commit" in the maintainer README addresses the human maintainer.
+
 ## Essential context
 
 - [wiki-data.js](../assets/js/wiki-data.js) owns project/page metadata and navigation. Edit project content under [projects](../projects/); common behavior/style lives in [assets](../assets/).
