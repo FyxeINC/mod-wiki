@@ -43,7 +43,9 @@ for project in projects:
         if not (folder / page["file"]).is_file():
             errors.append(f"Missing page: {folder / page['file']}")
 
-siblings = {path.name.removesuffix("_repo") for path in SITE.parent.glob("*_repo") if not path.name.startswith("MDK-")}
+# Development tools that players never install, so they have no page.
+NO_PAGE = {"fftestkit"}
+siblings = {path.name.removesuffix("_repo") for path in SITE.parent.glob("*_repo") if not path.name.startswith("MDK-")} - NO_PAGE
 if siblings:
     documented = {project["slug"] for project in projects if project["type"] == "mod"}
     for slug in sorted(siblings - documented):

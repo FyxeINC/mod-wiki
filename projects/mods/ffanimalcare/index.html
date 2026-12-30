@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Overview â€” FFAnimalCare â€” Fyxe's Mod Wiki</title>
-<meta name="description" content="Animal hunger, feeding and natural breeding.">
+<title>Overview — FFAnimalCare — Fyxe's Mod Wiki</title>
+<meta name="description" content="Animals remember how you treat them: care for them to get better loot, faster rides and babies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,90 +17,126 @@
 <div data-site-breadcrumb></div>
 <div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFAnimalCare</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
 <h2 id="overview">Overview</h2>
-<p>Animals need regular food after their first player feeding, and newborns start eating automatically. Hunger ranges from 0 (fully fed) to 1 (starving), reduces movement speed, and can cause damage. Feeding lowers hunger instead of immediately causing breeding; well-fed adults periodically enter love mode and need a compatible partner.</p>
-<figure class="figure figure--todo"><div class="figure__todo">A fenced cow pasture with a player feeding wheat to one cow, two nearby cows showing breeding hearts, and a calf beside them.</div></figure>
-<h2 id="checking-hunger">Checking hunger</h2>
-<p>Right-click an affected animal with an empty main hand. It plays its own ambient sound and a single status particle rises from eye height plus 0.25 blocks. Nearby players can see/hear the feedback. Silent animals remain silent, and animals without an ambient sound do not invent one. Normal mounting, sitting and other empty-hand actions still work. Excluded animals and spectators receive no feedback.</p>
-<p>A check never starts tracking or feeds the animal. Activated animals first catch up hunger to the current world tick; starvation damage is never caught up. Unfed animals show a neutral sparkle and the optional label &quot;not being tracked yet&quot;, rather than a misleading full heart.</p>
-<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Default hunger</th><th>Particle</th></tr></thead><tbody>
-<tr><td>Full</td><td>Below 0.1 (refuseFoodBelow)</td><td>Heart</td></tr>
-<tr><td>Content</td><td>0.1 to below 0.25</td><td>Happy villager sparkle</td></tr>
-<tr><td>Peckish</td><td>0.25 to below 0.5</td><td>Small cloud puff</td></tr>
-<tr><td>Hungry</td><td>0.5 to below 0.75</td><td>Blue splash/sweat droplet</td></tr>
-<tr><td>Very hungry</td><td>0.75 to below 1</td><td>Angry villager distress mark</td></tr>
-<tr><td>Starving</td><td>At or above 1 (starvationThreshold)</td><td>Dark damage-heart</td></tr>
+<p>Animals remember how you treat them. Feed them, pet them and look after them, and they repay you with better loot, faster rides and babies. Forget about them, and they will let you know.</p>
+<figure class="figure figure--todo"><div class="figure__todo">Seven cows side by side, labelled Level 0 to Level 6, each with the icon of its care level above its head (pics/care_levels.png in the mod).</div></figure>
+<p>All numbers on this page are the defaults. See <a href="configuration.html">Configuration</a> to change them.</p>
+<h2 id="care-levels">Care levels</h2>
+<p>Every animal has one care value, shared by all players, shown as a level from 0 to 6. New animals start at level 2, which plays just like vanilla. Max health never changes. An icon rises from an animal's head to show its level whenever the level changes or you pet it.</p>
+<p>An animal that was never fed or tamed cannot go above level 3, whatever other care it gets.</p>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Care XP</th><th>Particle</th><th>Loot</th><th>Riding speed</th><th>Attack damage</th></tr></thead><tbody>
+<tr><td>0</td><td>below 10</td><td>Soul</td><td>0.25x</td><td>0.8x</td><td>0.8x</td></tr>
+<tr><td>1</td><td>10</td><td>Small angry cloud</td><td>0.5x</td><td>0.9x</td><td>0.9x</td></tr>
+<tr><td>2 (vanilla)</td><td>80</td><td>Gold sparkles</td><td>1x</td><td>1x</td><td>1x</td></tr>
+<tr><td>3</td><td>210</td><td>Green sparkles</td><td>1.5x</td><td>1.1x</td><td>1.1x</td></tr>
+<tr><td>4</td><td>310</td><td>Small heart</td><td>2x</td><td>1.2x</td><td>1.2x</td></tr>
+<tr><td>5</td><td>380</td><td>Large heart</td><td>2.5x</td><td>1.3x</td><td>1.3x</td></tr>
+<tr><td>6</td><td>490</td><td>Large glowing star</td><td>3x</td><td>1.4x</td><td>1.4x</td></tr>
 </tbody></table></div>
-<p>Enable <code>showHungerActionBar</code> to show text only to the inspecting player; it is off by default. The default message is <code>{name} is {status}.</code>, for example &quot;Bessie is peckish.&quot; Custom mob names are preserved. Set the message template and each stage label to your preferred wording or language. Intermediate thresholds can be changed; reversed values are raised to the preceding threshold and capped at starvation. Fullness always follows food refusal and takes precedence when gameplay thresholds overlap.</p>
-<h2 id="feeding-and-hunger">Feeding and hunger</h2>
-<p>All Animal mobs are eligible, including modded animals using vanilla food and breeding behavior. Before first feeding, wild adults do not gain hunger, slow down, take starvation damage or breed. They can still follow food. Newborns start tracked and fully fed automatically. Exclusions retain all vanilla behavior.</p>
-<p>The first accepted meal begins at <code>initialHunger</code> and then subtracts <code>(nutrition + absolute saturation) * foodModifier</code>, clamped to 0–1. Subsequent meals use current hunger. Food without vanilla nutrition, such as wheat or seeds, uses fallbackNutrition and fallbackSaturation. For example, default wheat removes 0.05 hunger. Food is refused strictly below refuseFoodBelow, except the first meal. Feeding consumes one item outside Creative mode; containers come back: bowls, bottles, and a water bucket from any fish bucket.</p>
-<p>Horses can eat wheat, sugar, hay, apples and their breeding foods. Parrots can eat their usual seeds even though they cannot breed. Vanilla untamed cat/parrot feeding also attempts taming; wolf bones tame as usual and do not activate hunger. Hunger feeding of tamed animals replaces vanilla food healing and baby growth boosts.</p>
-<p>Hunger increases by hungerPerTick per world tick. Before care bonuses, default adult hunger goes from 0 to 1 in about one Minecraft day (20 minutes). Unloaded chunks catch up when the animal next ticks or is fed, adding at most maxHungerCatchUp (0.5) hunger per elapsed interval. Server shutdown time does not count. Starvation hits begin only after starvationIntervalTicks loaded ticks at or above starvationThreshold; reloading starts a fresh timer, with no accumulated damage.</p>
-<p>Movement multiplier is <code>1 - hunger * (1 - minSpeedMultiplier)</code>. The default is normal speed at 0 hunger and half speed at 1. It stacks multiplicatively with other attribute modifiers and is removed when disabled or excluded.</p>
-<h2 id="hunger-rate-modifiers">Hunger rate modifiers</h2>
-<p>Babies gain hunger <strong>25% faster</strong> by default. Set <code>babyHungerRateEnabled = false</code> to give them the ordinary rate, or change <code>babyHungerMultiplier</code> (default 1.25). The baby multiplier stops when the animal matures; feeding still does not accelerate baby growth.</p>
-<p>Optional individual appetite variation starts <strong>off</strong>. Enable <code>individualHungerRateEnabled</code> to give each activated animal a randomly chosen multiplier between <code>individualHungerMultiplierMin</code> and <code>individualHungerMultiplierMax</code> (default 0.8 and 1.2). Rolls are independent per animal and saved with it. Reversed bounds are swapped. Disabling variation ignores the roll without deleting it; re-enabling restores it. Changing the bounds affects newly assigned animals rather than rerolling existing ones. Animals already tracked before enabling receive a roll on their next hunger update. First feeding assigns a roll when variation is enabled; inspection alone never activates an animal.</p>
-<p>Effective hunger gain is <code>(hungerPerTick * baby multiplier * individual multiplier * matching datapack multipliers) / (1 + care level * careHungerReductionPerLevel)</code>, followed by any API rate adjustment. Baby/individual factors apply only when enabled. Pigs have a shipped 1.1 datapack multiplier. See <a href="datapacks.html">Datapacks</a> for entity, tag and regex selectors. The final rate is capped at 1 hunger per tick. Both modifiers also apply during chunk catch-up. Catch-up uses current age/config; vanilla age does not progress while the animal is unloaded. For example, a baby with the default 1.25 baby multiplier and a 1.2 individual roll gets hungry 1.5 times as fast as the base rate. Zero multipliers pause hunger gain; existing starvation damage settings still apply.</p>
-<h2 id="grass-and-recovery">Grass and recovery</h2>
-<p>Activated animals that finish naturally eating grass recover <strong>0.05 hunger</strong> by default. This covers sheep-style block eating and completed horse grazing, preserving vanilla wool/growth effects. Interrupted horse grazing gives no relief. Wild animals do not start hunger tracking from grass. No new grass-eating AI is added to cows, pigs or other animals; custom mods can report grazing through the API.</p>
-<p>When hunger actually drops, it rests for <strong>40 world ticks (2 seconds)</strong> before increasing again. This applies to feeding, grass and API reductions, and is saved across reloads. Catch-up includes only time after the recovery deadline. New reductions restart the pause; unchanged hunger does not extend it. Set <code>hungerRecoveryDelayTicks = 0</code> to disable the pause.</p>
-<h2 id="feeding-feedback">Feedback after feeding</h2>
-<p>Every successful meal shows one rising status particle for the hunger <strong>after</strong> the food is applied, using the same stages as empty-hand inspection. A meal that makes the animal too full for more food shows a heart. Refused food gives no feeding feedback. Untamed cat/parrot feeding completes its vanilla taming/food-consumption interaction before showing the result.</p>
-<p>Set <code>showFeedingActionBar = true</code> to also show the updated status to the feeding player. This starts false and is independent of <code>showHungerActionBar</code>. Both use the configured stage labels and <code>hungerActionBarFormat</code>. Feeding feedback does not play a second inspection ambient sound.</p>
-<h2 id="natural-breeding">Natural breeding</h2>
-<p>Feeding never directly starts love mode for affected animals, including the first feeding. Every breedingCheckTicks loaded ticks, an activated adult below breedingThreshold has breedingChance to enter vanilla love mode. Vanilla compatibility, taming, health, partner and pregnancy/egg requirements still apply. A fed animal cannot naturally breed with an unactivated animal, since the latter cannot enter love mode.</p>
-<p>Each parent records world time when vanilla finalizes offspring, or frog/turtle pregnancy. A random inclusive min/max breeding delay is saved independently per parent. Reversed bounds are swapped. The configured delay replaces vanilla's adult age cooldown; its elapsed time continues while unloaded, but missed breeding rolls do not accumulate. An animal leaves love mode if its hunger rises to the threshold. Newborns start tracked and fully fed. Unfed wild adults cannot breed or mate.</p>
-<h2 id="care-levels">Care levels and first feeding</h2>
-<p>Tracked animals earn care experience during loaded ticks when hunger is below 0.25 by default. Every 24000 experience gives a level, up to 10. Hunger gain is divided by 1 + level &times; 0.1, so level 10 halves appetite. Experience persists; lowering the cap retains it. Unloaded time awards no care. The first meal that activates a wild adult sends a one-time happy-villager burst around it. Newborns activate fully fed without a first meal or this burst.</p>
-<p>Hunger catch-up adds at most 0.5 hunger per elapsed interval by default, rather than limiting total hunger to 0.5. Excess elapsed time is consumed once; loaded tick gain is unchanged.</p>
-<h2 id="migration">Upgrading from FFAnimalsEat</h2>
-<p>Replace the old jar on both client and server. Existing saved animal hunger, breeding cooldowns and individual appetite are read automatically. Rename <code>config/ffanimalseat-common.toml</code> to <code>config/ffanimalcare-common.toml</code> to retain settings. Update custom datapack directories and resource IDs to <code>ffanimalcare</code>; developer integrations use the renamed package and API version 2. Do not keep both jars installed.</p>
+<p>With food and petting twice a day, a new animal reaches level 3 in about 2 days, level 4 in 5, level 5 in 7 and level 6 in 10. Without care it falls to level 1 after about 2 days and to level 0 after about 5.</p>
+<p>Animals start with 110 care XP and can hold at most 550.</p>
+<h2 id="feeding-and-hunger">Feeding and diets</h2>
+<p>A meal is worth 20 XP, plus 5 if it is the food Minecraft (or the animal's mod) already gave that animal. It counts once every half day, and every quarter day for pigs, so animals eat about twice a day and pigs up to four times. A meal always lifts an animal out of level 0.</p>
+<p>Animals eat anything that fits their diet, so a cow is happy with a carrot, and they follow a player who holds it. Hoglins are the exception: they eat, but do not follow food.</p>
+<ul>
+<li>A meal heals a hurt animal by 2 health per nutrition point of the food (foods without nutrition count as 1). Hurt animals can always eat, but only gain care when a meal is due.</li>
+<li>A counted meal helps a baby grow.</li>
+<li>Bowls, bottles and other containers are given back.</li>
+<li>A full animal refuses food, a puff of smoke shows it is not hungry, and you keep the item.</li>
+<li>An animal that has eaten before makes its usual sound twice when its next meal is due.</li>
+<li>Feeding by hand never starts breeding.</li>
+<li>Hungry animals walk to food lying on the ground within 8 blocks and eat one piece. It counts like a meal from a player, no matter who dropped it, so wild animals can come into your care this way and lose care later.</li>
+</ul>
+<p>Which foods belong to which diet can be changed with a <a href="datapacks.html">datapack</a>.</p>
+<h2 id="petting-and-other-care">Petting and other care</h2>
+<p>Each kind of care counts once every half day, on its own timer.</p>
+<div class="table-wrap"><table><thead><tr><th>Care</th><th>XP</th><th>How</th></tr></thead><tbody>
+<tr><td>Petting</td><td>5</td><td>Right-click with an empty main hand. It shows the level every time, and sitting, mounting and other normal clicks still work. Holding the animal's food in the off hand feeds it instead.</td></tr>
+<tr><td>Shearing</td><td>5</td><td>Shear an animal that is ready to be sheared.</td></tr>
+<tr><td>Milking</td><td>5</td><td>Use a bucket on an adult cow or goat, or a bowl on an adult mooshroom.</td></tr>
+<tr><td>Brushing</td><td>5</td><td>Brush an adult armadillo.</td></tr>
+<tr><td>Riding</td><td>5</td><td>Ride the animal.</td></tr>
+<tr><td>Grazing</td><td>3</td><td>The animal eats grass by itself, as sheep do. Counts only once a player has fed it.</td></tr>
+</tbody></table></div>
+<h2 id="losing-care">Losing care</h2>
+<p>Once a player has fed or tamed an animal, it loses 20 XP a day, also while its chunk is unloaded and through the hours you sleep. Petting and other work do not start this loss. Regular meals more than make up for it.</p>
+<p>Hitting an animal costs 2 XP per point of damage. The killing blow does not count, so it cannot lower the loot.</p>
+<h2 id="rewards">Rewards</h2>
+<ul>
+<li><strong>Loot:</strong> what the animal drops when it dies is multiplied by the factor in the table above. A half item has an even chance to drop.</li>
+<li><strong>Riding speed:</strong> rideable animals move faster or slower.</li>
+<li><strong>Attack damage:</strong> animals that attack hit harder or softer.</li>
+</ul>
+<h2 id="natural-breeding">Breeding</h2>
+<p>Food no longer starts breeding. Instead, an adult at level 3 or higher with a suitable partner within 8 blocks has a 25% chance each minute to look for one. Both parents must be looking at the same time. One of them is then <a href="#with-child">with child</a>.</p>
+<ul>
+<li>After breeding, an animal waits a day before it looks again. Vanilla's own breeding cooldown also applies.</li>
+<li>An animal does not look while 12 or more of its kind, itself included, are within 16 blocks.</li>
+<li>Species rules still apply: wolves and cats must be tamed and not sitting; horses, donkeys and llamas must be tamed, at full health, not ridden and not riding.</li>
+<li>Mules and parrots do not breed.</li>
+<li>A parent at level 5 or higher when the young are born has a 20% chance of twins and a 2% chance of triplets. When the young are born at once, the better cared for parent counts. Animals that lay eggs do not have twins by default.</li>
+<li>Newborns start at level 2. If a parent had been fed, the baby is in your care too and loses care over time.</li>
+</ul>
+<h2 id="with-child">With child</h2>
+<p>After mating, one parent, picked at random, carries the young for 1 to 2 Minecraft days. If the parents have several young, as with some mods, it carries them all and they are born together.</p>
+<ul>
+<li>It moves at 60% speed, also when ridden and on top of the riding speed of its care level.</li>
+<li>It loses care twice as fast, and can be fed twice as often.</li>
+<li>Every 1 to 2 minutes a few petals drift from its head.</li>
+<li>Time also passes while its chunk is unloaded and while you sleep. If the birth is overdue, the young is born when the animal loads, as a newborn.</li>
+<li>It cannot mate again until it has given birth and rested for a day. The other parent rests for a day after mating.</li>
+<li>If the parent dies, the young is lost.</li>
+</ul>
+<p>Animals that lay eggs skip this and breed as before: chickens, turtles, frogs, sniffers, and egg layers of other mods, which are recognised by their code. The <code>with_child</code> option turns it off for all animals or for single ones, and <code>ffanimalcare:lays_eggs</code> adds animals that were not recognised; see <a href="datapacks.html">Datapacks</a>.</p>
+<h2 id="taming">Taming</h2>
+<p>Each animal is still tamed its own way (bones, fish, seeds, riding, or winning an ocelot's trust), but only at level 3 or higher. Below that, a bone is not used up and the level is shown, a horse throws you off, and a cat, parrot or ocelot treats its food as an ordinary meal. Wild animals eat a meal first when they are due one, so give a hungry cat or parrot its food again to try taming it.</p>
+<h2 id="neglect">Neglect</h2>
+<p>An animal at level 0 shows a warning particle every 10 seconds. After 60 seconds it loses half a heart every 10 seconds until it dies. Only time spent loaded counts, and one meal saves it. Tamed and named animals are spared. Camels only count as tamed if named, because the game treats every camel as tamed.</p>
+<h2 id="checking-on-an-animal">Checking on an animal</h2>
+<p>Hold a heart of the sea in either hand and look at an animal within 8 blocks. A line above the hotbar shows its name, care level and XP, whether it is hungry, hurt or fed, whether it is not losing care yet, and its breeding state or the days until its young is due. It also says when the animal is weakening. The <code>care_readout</code> option turns this off.</p>
+<h2 id="advancements">Advancements</h2>
+<p>14 advancements walk you through what helps and what hurts, from petting your first animal to level 6, twins and neglect. The one for triplets is hidden until you earn it.</p>
+<h2 id="machines">Feeding machines</h2>
+<p>Troughs and feeding machines from other mods count as meals, but they cannot start breeding. Turn <code>count_automation</code> off if their meals should not count.</p>
+<h2 id="compatibility">Compatibility</h2>
+<p>Most animals from other mods work without setup: the mod guesses what they eat from the food their own mod gave them. An animal whose food nobody knows eats both plants and meat. Creatures that never have young and that nobody can own have no care level. Monsters and undead animals are left alone, as are polar bears; hoglins are included. Which animals take part can be changed with a <a href="datapacks.html">datapack</a>.</p>
+<p>Some mods let animals pick up dropped items in their own way, for example to be tamed by them. That still works: the food counts as a meal, and taming needs level 3 as always.</p>
+<p>With <a href="../ffentitydirt/index.html">FF Entity Dirt</a> 0.10.0 or newer installed, very dirty animals lose care faster over time. Its <code>animalCare</code> <a href="../ffentitydirt/configuration.html">server settings</a> tune this or turn it off.</p>
+<p>These mods change the same things in their own way. The game warns you when one is installed, and you can still continue. The warning appears at startup on NeoForge and Forge, and in the chat when you open a world on Fabric. A dedicated server writes it to the log:</p>
+<ul>
+<li>Genetic Animals</li>
+<li>Animal Husbandry</li>
+<li>DragN's Livestock Overhaul</li>
+<li>Auto Feed Animals</li>
+</ul>
+<p>Saved care that cannot be read, for example after changing the mod version, is not thrown away: it stays with the animal as <code>ffanimalcare:care_unreadable</code>.</p>
+<p>Known limit: an axolotl put in a bucket forgets its care.</p>
 <h2 id="configuration">Configuration</h2>
-<p>Settings live in <code>config/ffanimalcare-common.toml</code>. Keep client/server settings consistent; these common settings are not automatically synchronized. Twenty ticks are one second at normal server speed. Thresholds and hunger values range from 0 to 1.</p>
-<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>true</code></td><td>Enable hunger, feeding and natural breeding.</td></tr>
-<tr><td><code>hungerPerTick</code></td><td><code>0.0000416666666667</code></td><td>Hunger gained each world tick. Default: fully fed to starving in 24000 ticks (20 minutes). Unloaded time catches up; stopped-server time does not.</td></tr>
-<tr><td><code>initialHunger</code></td><td><code>0.5</code></td><td>Starting hunger immediately before the first player feeding.</td></tr>
-<tr><td><code>foodModifier</code></td><td><code>0.025</code></td><td>Hunger removed per nutrition plus absolute saturation point.</td></tr>
-<tr><td><code>fallbackNutrition</code></td><td><code>2.0</code></td><td>Nutrition used for accepted feeding items without vanilla food properties, including wheat and seeds.</td></tr>
-<tr><td><code>fallbackSaturation</code></td><td><code>0.0</code></td><td>Absolute saturation used for accepted feeding items without vanilla food properties.</td></tr>
-<tr><td><code>refuseFoodBelow</code></td><td><code>0.1</code></td><td>Activated animals below this hunger refuse food. First feeding always starts tracking.</td></tr>
-<tr><td><code>followFoodThreshold</code></td><td><code>0.2</code></td><td>Activated animals below this hunger do not follow held food. Unfed animals keep vanilla temptation.</td></tr>
-<tr><td><code>minSpeedMultiplier</code></td><td><code>0.5</code></td><td>Movement speed multiplier at hunger 1. Speed scales linearly from 1 at hunger 0.</td></tr>
-<tr><td><code>breedingThreshold</code></td><td><code>0.2</code></td><td>Natural breeding can begin only below this hunger, for activated adults eligible for vanilla breeding.</td></tr>
-<tr><td><code>breedingChance</code></td><td><code>0.05</code></td><td>Chance per breeding check to enter love mode when eligible. A nearby compatible partner is still required.</td></tr>
-<tr><td><code>breedingCheckTicks</code></td><td><code>200</code></td><td>Loaded ticks between natural breeding rolls. No rolls are caught up after unloading.</td></tr>
-<tr><td><code>minBreedingDelayTicks</code></td><td><code>6000</code></td><td>Minimum random cooldown after producing offspring, in world ticks. Reversed min/max values are swapped.</td></tr>
-<tr><td><code>maxBreedingDelayTicks</code></td><td><code>12000</code></td><td>Maximum random cooldown after producing offspring, in world ticks. Vanilla breeding cooldown is replaced for activated animals.</td></tr>
-<tr><td><code>starvationThreshold</code></td><td><code>1.0</code></td><td>Animals at or above this hunger receive starvation damage while loaded.</td></tr>
-<tr><td><code>starvationDamage</code></td><td><code>1.0</code></td><td>Health lost per starvation hit. Two health points equal one heart. Zero disables damage.</td></tr>
-<tr><td><code>starvationIntervalTicks</code></td><td><code>200</code></td><td>Loaded ticks between starvation hits. Unloaded time never produces damage catch-up.</td></tr><tr><td><code>excludedEntities</code></td><td><code>[]</code></td><td>Exact entity IDs excluded from every mod feature, for example minecraft:parrot or anothermod:animal. Excluded animals keep vanilla feeding and breeding.</td></tr><tr><td><code>showHungerActionBar</code></td><td><code>false</code></td><td>Enable an action-bar hunger report for the inspecting player.</td></tr>
-<tr><td><code>hungerActionBarFormat</code></td><td><code>{name} is {status}.</code></td><td>Message template with literal {name} and {status} placeholders; repeated placeholders are supported.</td></tr>
-<tr><td><code>statusContentBelow</code></td><td><code>0.25</code></td><td>Exclusive upper bound for content after full. Full uses refuseFoodBelow.</td></tr>
-<tr><td><code>statusPeckishBelow</code></td><td><code>0.5</code></td><td>Exclusive upper bound for peckish after content.</td></tr>
-<tr><td><code>statusHungryBelow</code></td><td><code>0.75</code></td><td>Exclusive upper bound for hungry after peckish. Very hungry lasts until starvationThreshold.</td></tr>
-<tr><td><code>statusUntrackedText</code></td><td><code>not being tracked yet</code></td><td>Configurable action-bar label for this stage.</td></tr>
-<tr><td><code>statusFullText</code></td><td><code>full</code></td><td>Configurable action-bar label for this stage.</td></tr>
-<tr><td><code>statusContentText</code></td><td><code>content</code></td><td>Configurable action-bar label for this stage.</td></tr>
-<tr><td><code>statusPeckishText</code></td><td><code>peckish</code></td><td>Configurable action-bar label for this stage.</td></tr>
-<tr><td><code>statusHungryText</code></td><td><code>hungry</code></td><td>Configurable action-bar label for this stage.</td></tr>
-<tr><td><code>statusVeryHungryText</code></td><td><code>very hungry</code></td><td>Configurable action-bar label for this stage.</td></tr>
-<tr><td><code>statusStarvingText</code></td><td><code>starving</code></td><td>Configurable action-bar label for this stage.</td></tr><tr><td><code>babyHungerRateEnabled</code></td><td><code>true</code></td><td>Enable the separate baby hunger multiplier.</td></tr>
-<tr><td><code>babyHungerMultiplier</code></td><td><code>1.25</code></td><td>Baby hunger rate relative to base. 1.25 is 25% faster; ignored when the baby toggle is off.</td></tr>
-<tr><td><code>individualHungerRateEnabled</code></td><td><code>false</code></td><td>Enable saved per-animal random appetite variation. Disabling ignores the saved roll; re-enabling retains it.</td></tr>
-<tr><td><code>individualHungerMultiplierMin</code></td><td><code>0.8</code></td><td>Lower bound for new individual rolls. Reversed bounds are swapped.</td></tr>
-<tr><td><code>individualHungerMultiplierMax</code></td><td><code>1.2</code></td><td>Upper bound for new individual rolls. Existing rolls are retained when bounds change.</td></tr>
-<tr><td><code>showFeedingActionBar</code></td><td><code>false</code></td><td>Show updated hunger text after successful feeding, independently of inspection text.</td></tr><tr><td><code>grassHungerReduction</code></td><td><code>0.05</code></td><td>Hunger removed after completed native grazing. Zero disables relief; never starts tracking wild animals.</td></tr>
-<tr><td><code>hungerRecoveryDelayTicks</code></td><td><code>40</code></td><td>World ticks before hunger gain resumes after an actual drop. Saved across reloads; zero disables the pause.</td></tr><tr><td><code>maxHungerCatchUp</code></td><td><code>0.5</code></td><td>Maximum additive hunger gain for an elapsed-time catch-up. Ordinary loaded ticks remain uncapped; zero disables only catch-up.</td></tr>
-<tr><td><code>careHungerThreshold</code></td><td><code>0.25</code></td><td>Earn care experience only while tracked hunger is strictly below this threshold.</td></tr>
-<tr><td><code>careExperiencePerTick</code></td><td><code>1.0</code></td><td>Experience per loaded, well-fed world tick. No unloaded-time awards. Zero disables gain.</td></tr>
-<tr><td><code>careExperiencePerLevel</code></td><td><code>24000</code></td><td>Experience per level, default 20 minutes of loaded well-fed care.</td></tr>
-<tr><td><code>maxCareLevel</code></td><td><code>10</code></td><td>Maximum effective level. Zero disables bonuses; lowering this retains saved experience.</td></tr>
-<tr><td><code>careHungerReductionPerLevel</code></td><td><code>0.1</code></td><td>Divide hunger gain by 1 + level times this value. Level 10 halves hunger gain with defaults.</td></tr>
+<p>Settings are in <code>config/ffanimalcare-common.toml</code>. On NeoForge 1.21.1 and newer they can also be edited from the Mods list, and on Fabric 1.21.1 and newer through Mod Menu. Every option is listed on <a href="configuration.html">Configuration</a>, and most can be set per animal with a <a href="datapacks.html">datapack</a>. There are no commands.</p>
+<h2 id="for-mod-developers">For mod developers</h2>
+<p>Other mods can read and change care, react to level changes and births, and change how fast care is gained and lost. See the <a href="api.html">Modding API guide</a>.</p>
+<h2 id="requirements-and-source-version">Requirements and source version</h2>
+<div class="table-wrap"><table><thead><tr><th>Minecraft</th><th>Loader</th><th>Requires</th></tr></thead><tbody>
+<tr><td>1.20.1</td><td>Fabric</td><td>Fabric Loader 0.15.0 or newer and Fabric API</td></tr>
+<tr><td>1.20.1</td><td>Forge</td><td>Forge 47.1 or newer</td></tr>
+<tr><td>1.20.6</td><td>Fabric</td><td>Fabric Loader 0.15.11 or newer and Fabric API</td></tr>
+<tr><td>1.20.6</td><td>NeoForge</td><td>NeoForge 20.6.141 or newer</td></tr>
+<tr><td>1.21.1</td><td>Fabric</td><td>Fabric Loader 0.16.1 or newer and Fabric API</td></tr>
+<tr><td>1.21.1</td><td>NeoForge</td><td>NeoForge 21.1.211 or newer</td></tr>
+<tr><td>1.21.11</td><td>Fabric</td><td>Fabric Loader 0.18.0 or newer and Fabric API</td></tr>
+<tr><td>1.21.11</td><td>NeoForge</td><td>NeoForge 21.11.45 or newer</td></tr>
+<tr><td>26.1</td><td>Fabric</td><td>Fabric Loader 0.18.4 or newer and Fabric API</td></tr>
+<tr><td>26.1</td><td>NeoForge</td><td>NeoForge 26.1.0.19-beta or newer</td></tr>
+<tr><td>26.1.1</td><td>Fabric</td><td>Fabric Loader 0.18.5 or newer and Fabric API</td></tr>
+<tr><td>26.1.1</td><td>NeoForge</td><td>NeoForge 26.1.1.15-beta or newer</td></tr>
+<tr><td>26.1.2</td><td>Fabric</td><td>Fabric Loader 0.19.2 or newer and Fabric API</td></tr>
+<tr><td>26.1.2</td><td>NeoForge</td><td>NeoForge 26.1.2.114 or newer</td></tr>
+<tr><td>26.2</td><td>Fabric</td><td>Fabric Loader 0.19.3 or newer and Fabric API</td></tr>
+<tr><td>26.2</td><td>NeoForge</td><td>NeoForge 26.2.0.88 or newer</td></tr>
+<tr><td>26.3</td><td>Fabric</td><td>Fabric Loader 0.19.5 or newer and Fabric API</td></tr>
+<tr><td>26.3</td><td>NeoForge</td><td>NeoForge 26.3.0.52-beta or newer</td></tr>
 </tbody></table></div>
-<p>NeoForge 1.21.1+ has a generated Mods config screen; Fabric 1.21.1+ uses Mod Menu. On other targets edit the config file. There are no commands.</p>
-<h2 id="compatibility">Compatibility and datapacks</h2>
-<p>Required on both server and client because hunger and activation use tracked entity data. FFUtilities 0.2.18 is bundled; Fabric also requires Fabric API. Modded Animal subclasses inherit hooks, but custom feeding, breeding or temptation implementations may bypass them. Exclude those entities if needed. There are no special named mod integrations. Hunger-rate rules are described on <a href="datapacks.html">Datapacks</a>; portable compatibility callbacks and custom feeding/grazing/breeding helpers are described on <a href="api.html">Modding API</a>. Vanilla animal food tags remain available where Minecraft uses them.</p>
-<h2 id="requirements-and-source-version">Requirements and source version</h2><div class="table-wrap"><table><thead><tr><th>Minecraft</th><th>Fabric</th><th>NeoForge</th><th>Forge</th></tr></thead><tbody><tr><td>1.20.1</td><td>Loader 0.14.21+ and Fabric API</td><td></td><td>47.1 or newer</td></tr><tr><td>1.20.6</td><td>Loader 0.15.11+ and Fabric API</td><td>20.6.141 or newer</td><td></td></tr><tr><td>1.21.1</td><td>Loader 0.16.1+ and Fabric API</td><td>21.1.211 or newer</td><td></td></tr><tr><td>1.21.11</td><td>Loader 0.18.0+ and Fabric API</td><td>21.11.45 or newer</td><td></td></tr></tbody></table></div><p>Source version: 0.3.2. FFUtilities 0.2.18 is bundled in every jar, so it needs no separate download.</p><p>The Modrinth button is enabled only when a published project link is configured. The source version above may be newer than the latest published file.</p>
+<p>Minecraft 26.x needs Java 25. NeoForge 26.1, 26.1.1 and 26.3 only have beta builds so far.</p>
+<p>Source version: 0.1.0. Install it on both the server and the client. FFUtilities is bundled, so it needs no separate download.</p>
 <div data-page-footer></div>
 </main></div><div data-site-footer></div>
 <script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>

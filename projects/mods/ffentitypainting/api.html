@@ -16,15 +16,15 @@
 <div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
 <div data-site-breadcrumb></div>
 <div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFEntityPainting</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
-<p>This guide describes the public API in the current source version <code>0.9.7</code>. The mod is an experimental checkpoint: the API compiles and its storage rules are covered by automated checks. Most of it has not been exercised by another mod in a running game yet; layer access and local layers were checked in single-player test clients.</p>
+<p>This guide describes the public API in the current source version <code>0.10.3</code>. The mod is an experimental checkpoint: the API compiles and its storage rules are covered by automated checks. Most of it has not been exercised by another mod in a running game yet; layer access and local layers were checked in single-player test clients.</p>
 <h2 id="ffentitypainting-modding-api">FFEntityPainting — Modding API</h2>
 <p>Use this guide when integrating another mod with <strong>FFEntityPainting</strong> (<code>ffentitypainting</code>).</p>
 <div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody>
 <tr><td><strong>Minecraft</strong></td><td>1.21.1, 1.21.11 and 26.x (Fabric 26.1 to 26.3, NeoForge 26.1.2 and 26.2)</td></tr>
-<tr><td><strong>Loader</strong></td><td>NeoForge (21.1.x, 21.11.x) and Fabric</td></tr>
+<tr><td><strong>Loader</strong></td><td>NeoForge (21.1.x, 21.11.x, 26.x) and Fabric</td></tr>
 <tr><td><strong>Mod ID</strong></td><td><code>ffentitypainting</code></td></tr>
-<tr><td><strong>API packages</strong></td><td><code>com.fyxe.ffentitypainting.api</code>, <code>.api.access</code>, <code>.api.event</code>, <code>.api.client</code>, <code>.api.shape</code></td></tr>
-<tr><td><strong>Source version</strong></td><td>0.9.7</td></tr>
+<tr><td><strong>API packages</strong></td><td><code>com.fyxe.ffentitypainting.api</code>, <code>.api.access</code>, <code>.api.event</code>, <code>.api.client</code>, <code>.api.shape</code>, <code>.api.timer</code>, <code>.api.convert</code></td></tr>
+<tr><td><strong>Source version</strong></td><td>0.10.3</td></tr>
 <tr><td><strong>Maven</strong></td><td>One artifact per target on the Fyxe Gitea registry: <code>com.fyxe.ffentitypainting:ffentitypainting-1.21.1-neoforge:0.9.1</code>, <code>...-1.21.1-fabric</code>, <code>...-1.21.11-neoforge</code> and <code>...-1.21.11-fabric</code>. The 1.21.1 NeoForge jar is also published as <code>com.fyxe.ffentitypainting:ffentitypainting:0.9.1</code>, the coordinate older consumers use.</td></tr>
 </tbody></table></div>
 <p>Dependency (optional), NeoForge <code>neoforge.mods.toml</code>:</p>
@@ -36,7 +36,7 @@
     side=&quot;BOTH&quot;</code></pre>
 <p>Fabric <code>fabric.mod.json</code> (put it under <code>suggests</code> for an optional dependency, or <code>depends</code> for a required one):</p>
 <pre><code class="language-json">&quot;depends&quot;: { &quot;ffentitypainting&quot;: &quot;&gt;=0.9.0&quot; }</code></pre>
-<p>Use <code>0.9.1</code> as the lower bound if you use the opt-out API (<code>excludeEntities</code>, <code>isPaintable</code>, <code>UNPAINTABLE</code>, <code>excludeModel(s)</code>), or <code>0.8.0</code> if you use nothing from 0.9.0 (layer access, local layers). Use <code>0.9.7</code> for layer owners, bands, data tags, combined access rules and rules that see their layer. The <code>unpaintable</code> tag file needs no dependency at all. Compile against the artifact for your target without bundling it (players install this mod separately): <code>compileOnly</code> on NeoForge, <code>modCompileOnly</code> on Fabric.</p>
+<p>Use <code>0.9.1</code> as the lower bound if you use the opt-out API (<code>excludeEntities</code>, <code>isPaintable</code>, <code>UNPAINTABLE</code>, <code>excludeModel(s)</code>), or <code>0.8.0</code> if you use nothing from 0.9.0 (layer access, local layers). Use <code>0.9.7</code> for layer owners, bands, data tags, combined access rules and rules that see their layer. Use <code>0.10.3</code> for refusal reasons, timed layers, conversion rules and the fill and pick tool methods. The <code>unpaintable</code> tag file needs no dependency at all. Compile against the artifact for your target without bundling it (players install this mod separately): <code>compileOnly</code> on NeoForge, <code>modCompileOnly</code> on Fabric.</p>
 <pre><code class="language-kotlin">// NeoForge
 compileOnly(&quot;com.fyxe.ffentitypainting:ffentitypainting-1.21.11-neoforge:0.9.2&quot;)
 // Fabric
@@ -57,7 +57,9 @@ modCompileOnly(&quot;com.fyxe.ffentitypainting:ffentitypainting-1.21.11-fabric:0
 <tr><td>Read paint back (renderers, maps, exports)</td><td><code>EntityPaintingAPI.view</code></td></tr>
 <tr><td>Refresh client-side effects when paint changes</td><td><code>PaintUpdatedEvent</code> (synced paint), <code>LocalPaintEvent.Changed</code> (local layers)</td></tr>
 <tr><td>Veto or react to a click on a local layer</td><td><code>LocalPaintEvent.Stamp</code></td></tr>
-<tr><td>Keep paint through a mob conversion or clone</td><td><code>EntityPaintingAPI.copyPaint</code></td></tr>
+<tr><td>Keep paint when your mob turns into another, or on a clone</td><td><a href="#mob-conversions"><code>PaintConversions</code></a>; <code>EntityPaintingAPI.copyPaint</code> for clones</td></tr>
+<tr><td>Layers that fade, pulse or end by themselves</td><td><a href="#timed-layers"><code>PaintEditor.setTimer</code></a></td></tr>
+<tr><td>Know why paint was refused</td><td><a href="#refusal-reasons"><code>PaintRefusal</code></a></td></tr>
 <tr><td>Know where each paintable spot sits on the body, on the server (paint the feet, the side facing a hit)</td><td><code>BodyShapes</code></td></tr>
 <tr><td>Keep your mobs from being painted</td><td>The <code>ffentitypainting:unpaintable</code> entity type tag (no code), or <code>EntityPaintingAPI.excludeEntities</code> (see <a href="#opting-out">Opting mobs out</a>)</td></tr>
 <tr><td>Paint from a keybind or menu</td><td><code>EntityPaintingClientAPI.requestPaint</code></td></tr>
@@ -108,6 +110,14 @@ public class SprayCanItem extends Item implements PaintTool {
         return Optional.of(LayerTarget.ownedOrCreate(TATTOOS, "Tattoos"));
     }
     @Override public Optional&lt;StrokeMask&gt; stroke(ItemStack stack) { return Optional.of(CROSS); }
+}</code></pre>
+<h4 id="fill-and-pick-tools">Filling parts and picking colors (0.10.3)</h4>
+<p><code>fillsPart(stack)</code> makes a stroke cover the whole part with <code>paintColor</code>; the brush radius and stroke mask are then ignored. <code>picksColor(stack)</code> makes a click pick up the color under the crosshair instead of painting, and <code>onColorPicked</code> receives it on the client, so send it to your server yourself if the stack should keep it. A <code>PlayerStamp</code> or, on local layers, <code>LocalPaintEvent.Stamp</code> listener can read and change filling with <code>isFill()</code>/<code>setFill()</code>. <code>PaintEditor.stampHit</code> also takes a <code>StrokeMask</code> in place of a radius.</p>
+<pre><code class="language-java">public class BucketItem extends Item implements PaintTool {
+    public BucketItem(Properties p) { super(p); }
+
+    @Override public int paintColor(ItemStack stack) { return 0xFF3366CC; }
+    @Override public boolean fillsPart(ItemStack stack) { return true; } // one click paints the whole limb
 }</code></pre>
 <hr>
 <h3 id="blend-and-pixel-modes">Blend modes and pixel modes (0.9.4)</h3>
@@ -190,10 +200,10 @@ EntityPaintingAPI.edit(mob, editor -&gt; {
         return PixelMode.BLEND.apply(old, (alpha &lt;&lt; 24) | 0x664422);
     });
 });</code></pre>
-<p>Pixel methods return <code>false</code> only when the layer needs a new canvas for the part and the entity&#x27;s texel budget is full. Unknown layer IDs or part keys and out-of-range values throw <code>IllegalArgumentException</code>. API edits skip player rules (held tool, reach, rate limit, <code>maxLayers</code>, locks) but never the hard limits.</p>
+<p>Pixel methods return <code>false</code> only when the layer needs a new canvas for the part and the entity&#x27;s texel budget is full. Unknown layer IDs or part keys and out-of-range values throw <code>IllegalArgumentException</code>. API edits skip player rules (held tool, reach, rate limit, <code>maxLayers</code>, locks) but never the hard limits. Since 0.10.3 a canvas with no paint left is freed when the batch commits: <code>hasCanvas</code> turns false and <code>canvas</code> empty, while the part, its rectangle and size stay.</p>
 <p>One-liners:</p>
 <pre><code class="language-java">EntityPaintingAPI.fillAllParts(mob, &quot;Frost&quot;, 0x4080C0FF, PixelMode.BLEND); // a layer without an owner, found by name
-EntityPaintingAPI.copyPaint(oldZombieVillager, newVillager); // conversions and clones
+EntityPaintingAPI.copyPaint(original, clone); // exact copy; for a different kind of mob see convertPaint
 EntityPaintingAPI.clearPaint(mob);</code></pre>
 <p><strong>Returning a value (0.9.7).</strong> <code>EntityPaintingAPI.editResult(entity, editor -&gt; value)</code> works like <code>edit</code> but returns an <code>EditResult&lt;T&gt;</code> with <code>changed()</code>, <code>revision()</code> (the new revision, or the current one when nothing changed) and <code>value()</code>, whatever your callback returned. The value is also returned when nothing changed; it is <code>null</code> only when the callback did not run (on a client, or when the entity&#x27;s revision counter is used up). It has its own name rather than an <code>edit</code> overload so that <code>editor -&gt; editor.clearAll()</code> stays unambiguous. <code>EntityPaintingClientAPI.editLocalResult</code> does the same for local layers.</p>
 <pre><code class="language-java">var result = EntityPaintingAPI.editResult(mob, editor -&gt; {
@@ -206,6 +216,15 @@ EntityPaintingAPI.clearPaint(mob);</code></pre>
 log(result.value() + &quot; spots, revision &quot; + result.revision());</code></pre>
 <p><strong>Looking parts up (0.9.7).</strong> <code>editor.part(surfaceId, partName)</code>, <code>editor.partsOnSurface(surfaceId)</code> and <code>view.part(surfaceId, partName)</code> save building the key with <code>EntityPaintingAPI.partKey</code> first.</p>
 <p><strong>Keep edits occasional.</strong> Every commit is a new revision. A player whose click was captured against the previous revision has that stroke rejected as stale and must click again. Per-tick effects belong in your renderer, not in paint data.</p>
+<hr>
+<h3 id="mob-conversions">Mob conversions (0.10.3)</h3>
+<p>With the server's <code>carryPaintOnConversion</code> on, paint follows a mob the game converts. Vanilla look-alikes are built in: zombie to drowned, husk to zombie, villager and zombie villager both ways, piglin and brute to zombified piglin, hoglin to zoglin, skeleton to stray and sheared mooshroom to cow. Slimes that split do not pass their paint on. Rules you add win over the built-in ones. For your own mobs, <code>PaintConversions.surfaces(targetType, fromSurface, toSurface, exceptions)</code> is enough when both models share a texture layout; <code>PaintConversions.register</code> adds a rule that decides part by part (the last one registered is asked first, before <code>surfaces</code> declarations).</p>
+<p>A <code>PaintPlacement</code> says where a part's paint goes: <code>on(surfaceId)</code>, narrowed with <code>part(name)</code>, <code>at(minU, minV, maxU, maxV)</code> and <code>texels(map)</code> (<code>mirrorBox(width, depth)</code> handles a mirrored box), or <code>KEEP</code> and <code>DROP</code>. A part no rule places is kept, and shows again if the mob turns back.</p>
+<pre><code class="language-java">// Same texture layout: everything moves over, except the tail paint, which is thrown away.
+PaintConversions.surfaces(&quot;mymod:drowned_golem&quot;, GOLEM_SURFACE, DROWNED_GOLEM_SURFACE,
+        Map.of(&quot;tail&quot;, PaintPlacement.DROP));</code></pre>
+<p><code>EntityPaintingAPI.convertPaint(source, target)</code> applies the rules for a transformation that does not go through the game's mob conversion. It replaces the target's paint, reports <code>Cause.CONVERSION</code> and returns false when there is nothing to carry or a listener refused.</p>
+<pre><code class="language-java">EntityPaintingAPI.convertPaint(grub, moth); // server thread, both entities loaded</code></pre>
 <hr>
 <h3 id="painting-your-own-entity-from-the-server">Painting your own entity from the server</h3>
 <p>If you know your model&#x27;s class, texture and part layout, establish parts yourself. The surface ID must match what the client capture builds: the model&#x27;s fully qualified class name and the texture it actually binds. Pass the class name as a string so server code never loads client classes.</p>
@@ -254,6 +273,31 @@ PaintEvents.register(PaintEvent.Changed.class, e -&gt; {
         tag.putLong(&quot;expires&quot;, e.getEntity().level().getGameTime() + 6000);
         editor.setData(layer.id(), FADE, tag, false);
     }));
+});</code></pre>
+<hr>
+<h3 id="timed-layers">Timed layers (0.10.3)</h3>
+<p><code>PaintEditor.setTimer(layerId, timer)</code> makes a layer temporary or changes its look over time; <code>removeTimer</code> and <code>timer</code> stop and read it. A <code>LayerTimer</code> (<code>api.timer</code>) has a duration in ticks (or none, with <code>forever()</code>), up to 8 effects applied in order and a <code>TimerEnd</code>: <code>REMOVE</code> (default), <code>CLEAR</code>, <code>HIDE</code> or <code>KEEP</code>. Built-in effects are <code>LayerEffects.FadeIn</code>, <code>FadeOut</code> and <code>Pulse</code>; the fades take an <code>Easing</code>. Timers are saved with the layer and run on game time. Clients work the look out themselves, so a running fade sends no packets. <code>PaintView.timer</code>, <code>timerAge</code> and <code>look</code> read the state; <code>PaintView.Layer</code> keeps the unchanged properties.</p>
+<pre><code class="language-java">EntityPaintingAPI.edit(mob, editor -&gt; {
+    String layer = editor.getOrCreateLayer(MUD_LAYER, &quot;Mud&quot;, true).orElseThrow();
+    editor.setTimer(layer, LayerTimer.lasting(600).fadeOut(100).build()); // gone after 30 seconds
+});</code></pre>
+<p>For your own effect, implement <code>LayerEffect</code> (a pure function of its values, <code>age</code> and <code>duration</code>; a record works) and register it once at mod setup on <strong>both client and server</strong> with <code>LayerEffects.register(id, mapCodec)</code>. Where the type is not registered, for example because the mod was removed, the effect is stored and sent on unchanged and does nothing.</p>
+<pre><code class="language-java">public record Blink(int period) implements LayerEffect {
+    public static final LayerEffectType&lt;Blink&gt; TYPE = LayerEffects.register(
+            ResourceLocation.fromNamespaceAndPath(&quot;mymod&quot;, &quot;blink&quot;),
+            Codec.intRange(2, 1200).fieldOf(&quot;period&quot;).xmap(Blink::new, Blink::period));
+
+    /** Call from common setup so the type is registered on both sides. */
+    public static void init() {}
+
+    @Override public LayerEffectType&lt;?&gt; type() { return TYPE; }
+    @Override public LayerLook apply(LayerLook look, long age, long duration) {
+        return look.withVisible(age % period &lt; period / 2);
+    }
+}</code></pre>
+<p>When a synced layer's timer runs out, the server posts <code>PaintEvent.TimerEnded</code>. A listener can change the end with <code>setEnd</code>, edit the entity instead (the end is then skipped), or cancel, which only removes the timer. If a listener refuses the resulting edit instead, the layer also stays without its timer. The change is reported with <code>Cause.TIMER</code>. Timers also work on local layers, which post <code>LocalPaintEvent.Changed</code> with cause <code>TIMER</code> and no <code>TimerEnded</code>.</p>
+<pre><code class="language-java">PaintEvents.register(PaintEvent.TimerEnded.class, e -&gt; {
+    if (e.getLayer().isOwnedBy(MUD_LAYER)) e.setEnd(TimerEnd.HIDE); // keep the paint, hidden
 });</code></pre>
 <hr>
 <h3 id="layer-access">Who sees and paints a layer</h3>
@@ -311,20 +355,28 @@ LayerRules.register(&quot;mymod:squad_member&quot;, (player, entity, layer, argu
 });</code></pre>
 <p><code>PaintView</code> is an immutable snapshot: <code>revision()</code>, <code>layers()</code>, <code>parts()</code> (key, surface hash, part name, UV rectangle, canvas size), <code>pixel(layer, part, x, y)</code>, <code>composite(part, x, y)</code>, <code>compositeCanvas(part)</code> (every texel at once), <code>canvas(layer, part)</code> and <code>partsOnSurface(surfaceId)</code>. Each <code>PaintView.Part</code> converts between texture UV and canvas texels with <code>contains(u, v)</code>, <code>texelX(u)</code>, <code>texelY(v)</code>, <code>textureU(x)</code> and <code>textureV(y)</code>. <code>hasPaint</code> and <code>revision</code> are cheap checks that do not copy anything; <code>EntityPaintingAPI.surfaceHash(surfaceId)</code> gives the prefix a surface&#x27;s part keys share.</p>
 <hr>
+<h3 id="refusal-reasons">Refusal reasons (0.10.3)</h3>
+<p>Every refusal has a <code>PaintRefusal</code> with a <code>key()</code> and a translatable <code>message()</code>; more may be added, so give a <code>switch</code> a default branch. <code>EditResult.refusal()</code> and <code>message()</code> are null when nothing was refused, and <code>PaintEditor.refusal()</code> tells why a method in the batch returned false or empty. <code>EntityPaintingAPI.checkStroke(player, entity, hand)</code> says why a player could not paint right now (the layer is a separate question, <code>canPaint</code>). In <code>PlayerStamp</code>, <code>PlayerLayerEdit</code>, <code>ApiEdit</code> and <code>TimerEnded</code>, <code>refuse(Component)</code> cancels with your own reason, which the player or API caller gets.</p>
+<pre><code class="language-java">EntityPaintingAPI.checkStroke(player, mob, InteractionHand.MAIN_HAND)
+        .ifPresent(why -&gt; player.displayClientMessage(why.message(), true));
+
+var result = EntityPaintingAPI.editResult(mob, editor -&gt; editor.addLayer(&quot;Mud&quot;).orElse(null));
+if (result.refusal() != null) player.displayClientMessage(result.message(), true); // e.g. the layer limit</code></pre>
+<hr>
 <h3 id="events-server-only">Events (server only)</h3>
 <p>Events are delivered to every listener added with <code>PaintEvents.register(Class, Consumer)</code>, on any loader. On NeoForge they are also posted on <code>NeoForge.EVENT_BUS</code>, so <code>@SubscribeEvent</code> methods work as before. On Fabric, use <code>PaintEvents.register</code>. Since 0.9.6, a listener that throws is logged once and skipped: the change it reacted to stays committed, and the other listeners still run.</p>
 <div class="table-wrap"><table><thead><tr><th>Event</th><th>Cancelable</th><th>When</th></tr></thead><tbody>
-<tr><td><code>PaintEvent.PlayerStamp</code></td><td>Yes</td><td>A player stroke passed every built-in check (including layer access) and is about to apply. Color, mode and radius can be changed, and the access of the layer it creates when <code>getLayerId()</code> is empty. Since 0.9.7 it says where: <code>getLocalU()</code>/<code>getLocalV()</code> (0 to 1 across the part&#x27;s canvas, the coordinates <code>PaintEditor.stamp</code> takes), <code>getTextureU()</code>/<code>getTextureV()</code> (the same spot on the entity&#x27;s original texture, inside the part&#x27;s rectangle) and <code>getHand()</code>.</td></tr>
-<tr><td><code>PaintEvent.ApiEdit</code></td><td>Yes</td><td>0.9.7: another mod, or an <code>/entitypaint</code> command, is about to commit an <code>EntityPaintingAPI</code> batch (<code>edit</code>, <code>editResult</code>, <code>copyPaint</code>, <code>clearPaint</code>, <code>fillAllParts</code>). It fires after the callback ran on its private copy and before the commit, only when something would change. Cancel to refuse the whole batch: nothing is committed or sent, no revision is used and no <code>Changed</code> follows. <code>getChange()</code>, <code>isStructural()</code>, <code>getTouchedLayers()</code> and <code>getTouchedParts()</code> say what it would change; <code>getCause()</code> is <code>API</code> or <code>COMMAND</code> (with <code>getSource()</code>). It does not say which mod made the edit, and a listener cannot start an edit of the same entity.</td></tr>
+<tr><td><code>PaintEvent.PlayerStamp</code></td><td>Yes</td><td>A player stroke passed every built-in check (including layer access) and is about to apply. Color, mode and radius can be changed, and the access of the layer it creates when <code>getLayerId()</code> is empty. Since 0.9.7 it says where: <code>getLocalU()</code>/<code>getLocalV()</code> (0 to 1 across the part&#x27;s canvas, the coordinates <code>PaintEditor.stamp</code> takes), <code>getTextureU()</code>/<code>getTextureV()</code> (the same spot on the entity&#x27;s original texture, inside the part&#x27;s rectangle) and <code>getHand()</code>. Since 0.10.3 <code>isFill()</code> tells whether it covers the whole part.</td></tr>
+<tr><td><code>PaintEvent.ApiEdit</code></td><td>Yes</td><td>0.9.7: another mod, or an <code>/entitypaint</code> command, is about to commit an <code>EntityPaintingAPI</code> batch (<code>edit</code>, <code>editResult</code>, <code>copyPaint</code>, <code>clearPaint</code>, <code>fillAllParts</code>). It fires after the callback ran on its private copy and before the commit, only when something would change. Cancel to refuse the whole batch: nothing is committed or sent, no revision is used and no <code>Changed</code> follows. <code>getChange()</code>, <code>isStructural()</code>, <code>getTouchedLayers()</code> and <code>getTouchedParts()</code> say what it would change; <code>getCause()</code> is <code>API</code>, <code>COMMAND</code> (with <code>getSource()</code>), <code>TIMER</code> or <code>CONVERSION</code>. It does not say which mod made the edit, and a listener cannot start an edit of the same entity.</td></tr>
 <tr><td><code>PaintEvent.PlayerLayerEdit</code></td><td>Yes</td><td>A layer-manager action (<code>ADD</code>, <code>BLEND_MODE</code>, <code>VISIBILITY</code>, <code>CLEAR</code>, <code>OPACITY</code>, <code>REMOVE</code>, <code>MOVE</code>, <code>RENAME</code>) is about to apply. <code>getValue()</code> is the blend mode, opacity percent, <code>up</code>/<code>down</code> or new name. For <code>ADD</code>, <code>setNewLayerView</code>/<code>setNewLayerPaint</code> set the new layer&#x27;s access.</td></tr>
-<tr><td><code>PaintEvent.Changed</code></td><td>No</td><td>Any committed change, after clients were sent it (or it was queued). <code>getCause()</code> is <code>PLAYER_STAMP</code>, <code>PLAYER_LAYER_EDIT</code>, <code>API</code>, <code>COMMAND</code> (an <code>/entitypaint</code> command; <code>getSource()</code> is its <code>CommandSourceStack</code>) or <code>RESPAWN</code> (a player kept their paint through death, see <code>keepPlayerPaintOnDeath</code>; posted while the new player entity is being created). <code>getPlayer()</code> is the painting player for the two player causes and null otherwise. More causes may be added, so give a <code>switch</code> a default branch. An edit you make here follows in order as its own revision. Since 0.9.7 it also says what changed: <code>isStructural()</code> is true when layers, parts or properties may have changed and not only texels (re-read everything you derive from paint), and <code>getTouchedLayers()</code>, <code>getTouchedParts()</code> and <code>getTouched()</code> (layer ID to part keys) list the texels written. A stroke that fills an existing canvas is not structural; a respawn copy, a layer-manager change and <code>clearAll</code> are.</td></tr>
+<tr><td><code>PaintEvent.Changed</code></td><td>No</td><td>Any committed change, after clients were sent it (or it was queued). <code>getCause()</code> is <code>PLAYER_STAMP</code>, <code>PLAYER_LAYER_EDIT</code>, <code>API</code>, <code>COMMAND</code> (an <code>/entitypaint</code> command; <code>getSource()</code> is its <code>CommandSourceStack</code>) or <code>RESPAWN</code> (a player kept their paint through death, see <code>keepPlayerPaintOnDeath</code>; posted while the new player entity is being created), <code>TIMER</code> (a layer timer ran out) or <code>CONVERSION</code> (paint came along to a converted mob). <code>getPlayer()</code> is the painting player for the two player causes and null otherwise. More causes may be added, so give a <code>switch</code> a default branch. An edit you make here follows in order as its own revision. Since 0.9.7 it also says what changed: <code>isStructural()</code> is true when layers, parts or properties may have changed and not only texels (re-read everything you derive from paint), and <code>getTouchedLayers()</code>, <code>getTouchedParts()</code> and <code>getTouched()</code> (layer ID to part keys) list the texels written. A stroke that fills an existing canvas is not structural; a respawn copy, a layer-manager change and <code>clearAll</code> are.</td></tr>
+<tr><td><code>PaintEvent.TimerEnded</code></td><td>Yes</td><td>0.10.3: a synced layer's timer ran out and its end is about to apply. See <a href="#timed-layers">Timed layers</a>.</td></tr>
 </tbody></table></div>
 <p><code>PlayerLayerEdit</code> still has <code>getValue()</code> as a string, and since 0.9.7 typed getters so you do not parse it: <code>getNewOpacity()</code> (an <code>OptionalDouble</code>, 0 to 1), <code>getMoveDirection()</code> (<code>PaintEvent.MoveDirection.UP</code> or <code>DOWN</code>), <code>getNewBlendMode()</code> and <code>getNewName()</code>. Each is empty unless the action matches.</p>
 <pre><code class="language-java">@SubscribeEvent
 public void onStamp(PaintEvent.PlayerStamp e) {
     if (!Claims.canBuild(e.getPlayer(), e.getEntity().blockPosition())) {
-        e.setCanceled(true);
-        e.getPlayer().displayClientMessage(Component.literal(&quot;You can&#x27;t paint here.&quot;), true);
+        e.refuse(Component.literal(&quot;You can&#x27;t paint here.&quot;)); // cancels and tells the player
     }
 }
 
@@ -336,7 +388,7 @@ public void onChanged(PaintEvent.Changed e) {
 PaintEvents.register(PaintEvent.PlayerStamp.class, e -&gt; {
     if (!Claims.canBuild(e.getPlayer(), e.getEntity().blockPosition())) e.setCanceled(true);
 });</code></pre>
-<p>Canceling sends no message by itself, so tell the player why if it helps them. Strokes on a player&#x27;s local layers never reach the server; the client posts <code>LocalPaintEvent</code> for those (below).</p>
+<p>A plain <code>setCanceled(true)</code> on <code>PlayerStamp</code> or <code>PlayerLayerEdit</code> shows the player no message; use <code>refuse(Component)</code> to tell them why. Strokes on a player&#x27;s local layers never reach the server; the client posts <code>LocalPaintEvent</code> for those (below).</p>
 <p>Region protection, symmetry and logging use the stroke position and the new pre-event for everyone else&#x27;s edits:</p>
 <pre><code class="language-java">PaintEvents.register(PaintEvent.PlayerStamp.class, e -&gt; {
     // Keep painters off the face of a player skin: the head&#x27;s front is u 8..16, v 8..16 of 64x64.
@@ -364,7 +416,7 @@ public void onPaint(PaintUpdatedEvent e) {
 
 // Any loader:
 PaintUpdatedEvent.register(e -&gt; GlowMasks.invalidate(e.getEntity()));</code></pre>
-<p><code>api.client.LocalPaintEvent</code> (0.9.7) covers the player&#x27;s <a href="#local-layers">local layers</a>, which <code>PaintUpdatedEvent</code> never reports. Listen with <code>LocalPaintEvent.register(Class, Consumer)</code> on any loader, or on <code>NeoForge.EVENT_BUS</code>. <code>LocalPaintEvent.Changed</code> fires after every local stroke, <code>editLocal</code> batch that changed something, layer-manager change and <code>clearLocalPaint</code>; it carries <code>getCause()</code> (<code>STROKE</code>, <code>API</code>, <code>LAYER_MANAGER</code>, <code>CLEARED</code>), <code>getRevision()</code> and the same <code>isStructural()</code> / <code>getTouchedLayers()</code> / <code>getTouchedParts()</code> / <code>getTouched()</code> as the server event. <code>LocalPaintEvent.Stamp</code> is cancelable and fires when the player clicks with a paint tool on a local layer, before the stroke: it has the layer, part, <code>getLocalU/V</code>, <code>getTextureU/V</code>, hand and tool, and can change the color, mode and radius. Edits made with <code>editLocal</code> are not clicks, so they fire only <code>Changed</code>. Local paint loaded from disk, or dropped when its entity dies, fires nothing.</p>
+<p><code>api.client.LocalPaintEvent</code> (0.9.7) covers the player&#x27;s <a href="#local-layers">local layers</a>, which <code>PaintUpdatedEvent</code> never reports. Listen with <code>LocalPaintEvent.register(Class, Consumer)</code> on any loader, or on <code>NeoForge.EVENT_BUS</code>. <code>LocalPaintEvent.Changed</code> fires after every local stroke, <code>editLocal</code> batch that changed something, layer-manager change and <code>clearLocalPaint</code>; it carries <code>getCause()</code> (<code>STROKE</code>, <code>API</code>, <code>LAYER_MANAGER</code>, <code>CLEARED</code>, <code>TIMER</code>), <code>getRevision()</code> and the same <code>isStructural()</code> / <code>getTouchedLayers()</code> / <code>getTouchedParts()</code> / <code>getTouched()</code> as the server event. <code>LocalPaintEvent.Stamp</code> is cancelable and fires when the player clicks with a paint tool on a local layer, before the stroke: it has the layer, part, <code>getLocalU/V</code>, <code>getTextureU/V</code>, hand and tool, and can change the color, mode and radius. Edits made with <code>editLocal</code> are not clicks, so they fire only <code>Changed</code>. Local paint loaded from disk, or dropped when its entity dies, fires nothing.</p>
 <pre><code class="language-java">LocalPaintEvent.register(LocalPaintEvent.Stamp.class, e -&gt; {
     if (Cosmetics.isLocked(e.getEntity())) e.setCanceled(true);
 });
@@ -469,6 +521,7 @@ EntityPaintingClientAPI.captureGeometry(mob, 1f).ifPresent(geometry -&gt; {
 <hr>
 <h3 id="compatibility-notes">Compatibility notes</h3>
 <ul>
+<li>0.10.3 uses network protocol 10, so server and clients need the same version. Its API changes are additions (refusal reasons, timed layers, conversion rules, <code>fillsPart</code>/<code>picksColor</code>/<code>onColorPicked</code>, <code>isFill</code>/<code>setFill</code>, <code>stampHit</code> with a mask), so code built for 0.10.x keeps working. Canvases with no paint left are now freed. Older saves load; an older version drops timers.</li>
 <li>0.9.9 changes no API, protocol or save format (protocol 9, so it plays with 0.9.8); it adds Epic Fight support on NeoForge 1.21.1. Entities Epic Fight draws keep their vanilla surface IDs and part names. <code>CapturedGeometry.Part</code> vertices from those draws are triangles given as quads whose last two vertices are the same, and a mesh piece that can&#x27;t be matched to one vanilla part (mirrored spider legs) is named <code>epicfight/&lt;mesh part&gt;</code>.</li>
 <li>0.9.7 changes the network protocol (8: layers now travel with their owner, band, priority and synced data), so clients and servers must both run 0.9.7. Saves carry over both ways: layers gain optional <code>owner</code>, <code>band</code>, <code>priority</code> and <code>data</code> fields that an older version ignores. Its API changes are additions: <code>EditResult</code> with <code>editResult</code> and <code>editLocalResult</code>, <code>PaintEditor.stampHit</code> and <code>establishPart(Surface, Part)</code>, part lookup by surface and name, typed <code>PlayerLayerEdit</code> getters, layer owners (<code>getOrCreateLayer(owner, displayName, locked)</code>, <code>layersOwnedBy</code>), <code>LayerBand</code> with <code>setBand</code>, layer data tags (<code>setData</code>, <code>removeData</code>), <code>LayerAccess.anyOf</code>/<code>allOf</code>/<code>not</code> and <code>LayerRule.ForLayer</code>. <code>PaintView.Layer</code> gained <code>owner</code>, <code>band</code>, <code>priority</code> and <code>data</code> (the earlier constructors still work), <code>LayerAccess.MAX_ARGUMENT</code> went from 256 to 1024, and <code>getOrCreateLayer(name, locked)</code> and <code>fillAllParts</code> skip layers that have an owner. Layers now stay ordered by band and priority, which only differs from before for layers that declare a band.</li>
 <li>0.9.6 keeps the 0.9.4 network protocol and save format. API changes: listeners that throw no longer break painting; edits off the server thread (local edits off the client main thread) throw; <code>PaintEvent.Cause</code> gains <code>COMMAND</code> and <code>RESPAWN</code> (so <code>Changed</code> now fires for <code>/entitypaint</code> and for paint kept through death), with <code>Changed.getSource()</code>; <code>SurfaceShape.Part</code> copies its arrays and adds <code>cells</code>, <code>rawHeight</code>, <code>rawX</code>, <code>rawZ</code>, <code>packedNormal</code> and <code>withHeights</code>. The internal bridges <code>PaintView.local</code> and <code>PaintEditor.runLocal</code> were removed; use <code>EntityPaintingClientAPI.localView</code> and <code>editLocal</code>. Code built against 0.9.x keeps working unless it called those two or edits paint off-thread.</li>

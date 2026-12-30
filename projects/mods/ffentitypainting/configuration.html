@@ -40,7 +40,7 @@
 <tr>
 <td><code>paintReach</code></td>
 <td>5</td>
-<td>Maximum distance to entity bounds, with line of sight required</td>
+<td>Maximum distance to entity bounds; some part of the mob must be in sight</td>
 </tr>
 <tr>
 <td><code>requireCreative</code></td>
@@ -51,6 +51,11 @@
 <td><code>keepPlayerPaintOnDeath</code></td>
 <td>false</td>
 <td>Players keep their paint when they die and respawn</td>
+</tr>
+<tr>
+<td><code>carryPaintOnConversion</code></td>
+<td>true</td>
+<td>A mob keeps its paint when it turns into another mob, such as a zombie drowning or a zombie villager being cured</td>
 </tr>
 <tr>
 <td><code>paintOpaqueOnly</code></td>
@@ -81,6 +86,23 @@
 <td><code>shapes.maxReportDistance</code></td>
 <td>128</td>
 <td>Farthest away, in blocks, a player's game may report a mob from</td>
+</tr>
+</tbody>
+</table></div>
+<p>Client <code>brush</code> section:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>brushPreview</code></td>
+<td>true</td>
+<td>Show on the mob what a click with the paint tool in your hand would change</td>
 </tr>
 </tbody>
 </table></div>
@@ -148,7 +170,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Each entity has a hard budget of 196,608 paint texels across its layers, so a 256x256 surface allows three layers. Smaller surfaces allow more, up to <code>maxLayers</code>. Locked layers from other mods don't count toward <code>maxLayers</code> but share the texel budget and the hard limit of 16 layers. The first stamp fixes the resolution. Edits are limited to ten per second per player.</p>
+<p>Each entity has a hard budget of 196,608 paint texels across its layers, so a 256x256 surface allows three layers. Smaller surfaces allow more, up to <code>maxLayers</code>. Locked layers from other mods don't count toward <code>maxLayers</code> but share the texel budget and the hard limit of 16 layers. The first stamp fixes the resolution. Erasing or clearing all the paint on a part gives its budget back. Edits are limited to ten per second per player.</p>
 <p>Diagnostics default off: <code>debugUvLog</code>, <code>debugDrawRay</code>, <code>debugDrawHitPoint</code>, <code>debugDrawHitTriangle</code>, <code>debugLineDuration</code> (3 seconds) and <code>debugLogShapeReports</code>. The retained <code>debugForceAabb</code> option disables painting instead of making approximate edits.</p>
 <h2 id="commands">Commands</h2>
 <p>Operators (permission level 2) can inspect and edit paint with <code>/entitypaint</code>. Targets are ordinary entity selectors; non-living entities are skipped. Layers are picked by name (the first layer with that name), and names with spaces go in quotes, like <code>"Layer 1"</code>. Commands can change locked layers from other mods, so be careful with those.</p>
@@ -174,7 +196,7 @@
 </tr>
 <tr>
 <td><code>/entitypaint fill &lt;targets&gt; &lt;layer&gt; &lt;color&gt; [blend\|replace\|erase\|atop\|behind\|multiply\|screen\|add\|subtract\|darken\|lighten\|difference\|dodge\|burn\|invert\|saturate\|desaturate]</code></td>
-<td>Paints every established part of a layer (created if missing) with <code>#RRGGBB</code> or <code>#AARRGGBB</code></td>
+<td>Paints every established part of a layer (created if missing) with <code>#RRGGBB</code> or <code>#AARRGGBB</code>, with or without the <code>#</code>; quotes around the color are optional</td>
 </tr>
 <tr>
 <td><code>/entitypaint copy &lt;source&gt; &lt;targets&gt;</code></td>

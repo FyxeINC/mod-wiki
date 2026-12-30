@@ -18,6 +18,42 @@ window.WIKI_DATA = {
     },
     "recentUpdates": [
       {
+        "date": "2026-12-29",
+        "project": "ffentitydirt",
+        "page": "index.html",
+        "change": "0.10.0: with FFAnimalCare 0.1.0 or newer, very dirty animals lose care faster."
+      },
+      {
+        "date": "2026-12-29",
+        "project": "ffanimalcare",
+        "page": "index.html",
+        "change": "0.1.0: first release, with care levels, diets, eating from the ground, care-based loot, speed and damage, breeding with young carried for a while, taming by care and datapack profiles. Fabric and NeoForge 1.20.6, 1.21.1, 1.21.11 and 26.x; Fabric and Forge 1.20.1. Also twins and triplets, a care readout with a heart of the sea, advancements and a modding API."
+      },
+      {
+        "date": "2026-12-29",
+        "project": "ffutilities",
+        "page": "api.html",
+        "change": "0.2.21: AnimalUtil for taming and owners, ElapsedTicks for unloaded chunks, and RegistryMatcher and RegistryValues for datapack JSON. Also AdvancementUtil, PlayerUtil.actionBar and PlayerUtil.lookedAtEntity."
+      },
+      {
+        "date": "2026-12-28",
+        "project": "ffentitydirt",
+        "page": "index.html",
+        "change": "0.9.4: needs FF Entity Painting 0.10.3; dirt stays on mobs that turn into others, and rain no longer makes water wash higher than it reaches."
+      },
+      {
+        "date": "2026-12-28",
+        "project": "ffentitypainting",
+        "page": "index.html",
+        "change": "0.10.3: Custom Paint in any color with fill and pick, a brush preview, paint survives mob conversions, and HD resource packs stay sharp. Server and clients need the same version."
+      },
+      {
+        "date": "2026-12-28",
+        "project": "ffentitypainting",
+        "page": "api.html",
+        "change": "0.10.3: refusal reasons, timed layers, mob conversion rules, and fill and pick methods for paint tools."
+      },
+      {
         "date": "2026-12-28",
         "project": "ffentitydirt",
         "page": "index.html",
@@ -163,12 +199,6 @@ window.WIKI_DATA = {
       },
       {
         "date": "2026-10-09",
-        "project": "ffanimalcare",
-        "page": "index.html",
-        "change": "0.3.2: fixed off-hand double feeding; bowls, bottles and a water bucket (from any fish bucket) are returned for diet-only foods; much less network traffic. Bundles FFUtilities 0.2.18."
-      },
-      {
-        "date": "2026-10-09",
         "project": "ffutilities",
         "page": "api.html",
         "change": "0.2.18: new item.ItemUtil.useRemainder(stack) returns what is left after one item is used up (bowls, bottles, use remainders, water bucket for fish buckets, crafting remainders)."
@@ -262,30 +292,6 @@ window.WIKI_DATA = {
         "project": "ffcropevaporation",
         "page": "index.html",
         "change": "0.3.0: now on Fabric 26.1 to 26.3 and NeoForge 26.1.2 and 26.2 (Java 25), with FFUtilities 0.2.15 bundled on 26.x."
-      },
-      {
-        "date": "2026-10-05",
-        "project": "ffanimalcare",
-        "page": "index.html",
-        "change": "0.2.0: datapack hunger rates, pig appetite, grass relief, saved recovery pause and a portable modding API."
-      },
-      {
-        "date": "2026-10-05",
-        "project": "ffanimalcare",
-        "page": "index.html",
-        "change": "0.1.2: faster baby hunger, optional saved individual appetite variation, and updated particles/text after feeding."
-      },
-      {
-        "date": "2026-10-05",
-        "project": "ffanimalcare",
-        "page": "index.html",
-        "change": "0.1.1: empty-hand hunger checks with animal sounds, rising status particles and configurable optional action-bar text."
-      },
-      {
-        "date": "2026-10-05",
-        "project": "ffanimalcare",
-        "page": "index.html",
-        "change": "0.1.0: animal hunger, nutrition-based feeding, natural breeding, movement and starvation settings."
       },
       {
         "date": "2026-10-05",
@@ -848,7 +854,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Paint living entities, modded and GeckoLib mobs included, with shared, team-restricted and local layers, with a mod API for brushes, layer access rules and server-side painting.",
       "tagline": "Add a splash of color to living entities.",
-      "version": "0.10.2",
+      "version": "0.10.3",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "ffentitypainting",
       "icon": "icon.png",
@@ -877,7 +883,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFEntityPainting features, requirements, and source version.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-28",
           "searchExcerpt": "Paint living entities with layers, blend modes and brush opacity, local layers and team layers, modded and GeckoLib mobs, and 3D Skin Layers on players."
         },
         {
@@ -885,7 +891,7 @@ window.WIKI_DATA = {
           "title": "Configuration",
           "index": "02",
           "description": "Every FFEntityPainting server and client option with its default, and the /entitypaint operator commands.",
-          "updated": "2026-10-02",
+          "updated": "2026-12-28",
           "searchExcerpt": "ffentitypainting-server.toml and ffentitypainting-client.toml options and defaults, armor painting paintArmor excludedItems, /entitypaint commands for layers, paint, teams and locks."
         },
         {
@@ -901,7 +907,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "04",
           "description": "Java API for paint tools, server-side paint edits, locked, owned and stacked layers with data tags, layer access rules (combinable, layer-aware), local layers, events, snapshots, body shapes, geometry capture, the painted texture for other renderers, preview paint and opting mobs out.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-28",
           "searchExcerpt": "EntityPaintingAPI, PaintEditor, PaintView, PaintTool, PixelMode opacity, BlendMode, LayerBand owner stacking band priority layer data tag, LayerAccess anyOf allOf not LayerRules LayerRule ForLayer team tag view paint access, editLocal paintLocal local layers raycast, PaintEvent, PaintUpdatedEvent, UNPAINTABLE excludeEntities isPaintable excludeModel excludeModels GeckoLib surfaces bones, captureGeometry CapturedGeometry rasterize, BodyShapes SurfaceShape canvasCells BodyFrame measureShapes, paintedTexture PaintedTexture statue mannequin portrait, preview previewFor previewHit clearPreview ghost brush, surfaces aliases exclusions datapack resource pack."
         }
       ],
@@ -928,7 +934,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Entities pick up dirt from the ground, soot, snow and damage marks, and wash it all off in water, rain or a cauldron.",
       "tagline": "Mobs that look like they've been somewhere.",
-      "version": "0.9.3",
+      "version": "0.10.0",
       "minecraftVersion": "1.21.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
@@ -957,7 +963,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFEntityDirt features, requirements, and source version.",
-          "updated": "2026-12-28",
+          "updated": "2026-12-29",
           "searchExcerpt": "Dirt from walking, falls and mining, honey and slime smears, sculk stains, powder snow and lava char, soot from fire and explosions, snow, weapon wounds from projectiles, melee and mobs, washed off by water, rain or a cauldron, stored as FFEntityPainting paint on locked layers."
         },
         {
@@ -965,7 +971,7 @@ window.WIKI_DATA = {
           "title": "Configuration",
           "index": "02",
           "description": "Every FFEntityDirt server and client option with its default: dirt, damage marks, snow, cleaning and drips.",
-          "updated": "2026-10-02",
+          "updated": "2026-12-29",
           "searchExcerpt": "ffentitydirt-server.toml and ffentitydirt-client.toml options and defaults: dirt rates and colors, damage wounds, snow, cleaning, debug, drip particle paint."
         },
         {
@@ -1869,7 +1875,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge.",
       "tagline": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge.",
-      "version": "0.2.20",
+      "version": "0.2.21",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffutilities",
       "icon": "icon.png",
@@ -1902,7 +1908,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFUtilities features, requirements, and source version.",
-          "updated": "2026-12-28",
+          "updated": "2026-12-29",
           "searchExcerpt": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge."
         },
         {
@@ -1910,7 +1916,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "02",
           "description": "FFUtilities API, events, and integration examples.",
-          "updated": "2026-12-28",
+          "updated": "2026-12-29",
           "searchExcerpt": "FFUtilities public API and integration guide."
         }
       ],
@@ -2355,12 +2361,12 @@ window.WIKI_DATA = {
       "name": "FFAnimalCare",
       "index": "A",
       "status": "active",
-      "description": "Feed animals to manage hunger, health and natural breeding.",
-      "tagline": "Full bellies, healthy herds and natural breeding.",
-      "version": "0.3.2",
-      "minecraftVersion": "1.20.1-1.21.11",
+      "description": "Animals remember how you treat them: care for them to get better loot, faster rides and babies.",
+      "tagline": "Animals remember how you treat them: care for them to get better loot, faster rides and babies.",
+      "version": "0.1.0",
+      "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "",
-      "icon": "",
+      "icon": "icon.png",
       "tags": [
         {
           "label": "Fabric",
@@ -2375,7 +2381,7 @@ window.WIKI_DATA = {
           "class": "tag--forge"
         },
         {
-          "label": "MC 1.20.1-1.21.11",
+          "label": "MC 1.20.1-26.3",
           "class": ""
         }
       ],
@@ -2389,25 +2395,33 @@ window.WIKI_DATA = {
           "file": "index.html",
           "title": "Overview",
           "index": "01",
-          "description": "Care levels, hunger, feeding, natural breeding and every configuration default.",
-          "updated": "2026-10-09",
-          "searchExcerpt": "Animal hunger, starvation, movement, feeding and natural breeding."
+          "description": "Care levels, feeding, petting, rewards, breeding, taming and neglect.",
+          "updated": "2026-12-29",
+          "searchExcerpt": "Care levels, diets, petting, loot, riding speed, breeding, taming and neglect."
+        },
+        {
+          "file": "configuration.html",
+          "title": "Configuration",
+          "index": "02",
+          "description": "Every config option with its default and range.",
+          "updated": "2026-12-29",
+          "searchExcerpt": "Care XP, delays, breeding, taming, dying, loot, speed and attack settings."
         },
         {
           "file": "datapacks.html",
           "title": "Datapacks",
-          "index": "02",
-          "description": "Animal diets, food effectiveness, hunger-rate rules and reload examples.",
-          "updated": "2026-10-05",
-          "searchExcerpt": "Datapack hunger rates, pig multiplier, entity tags, regex and reload."
+          "index": "03",
+          "description": "Animal profiles, entity and food tags, diets and the loot modifier.",
+          "updated": "2026-12-29",
+          "searchExcerpt": "Per-animal settings, diet tags, food tags and the care_level loot modifier."
         },
         {
           "file": "api.html",
           "title": "Modding API",
-          "index": "03",
-          "description": "Portable hunger, feeding, breeding and starvation integration callbacks.",
-          "updated": "2026-10-09",
-          "searchExcerpt": "AnimalHungerApi snapshots, custom feeding, grazing, breeding and cancellable callbacks."
+          "index": "04",
+          "description": "Java API: read and change care, care events, gain and loss modifiers.",
+          "updated": "2026-12-29",
+          "searchExcerpt": "AnimalCareAPI, CareEvents, GainModifier, LossModifier, LossCause."
         }
       ],
       "targets": [
@@ -2418,7 +2432,17 @@ window.WIKI_DATA = {
         "1.21.1-fabric",
         "1.21.1-neoforge",
         "1.21.11-fabric",
-        "1.21.11-neoforge"
+        "1.21.11-neoforge",
+        "26.1-fabric",
+        "26.1-neoforge",
+        "26.1.1-fabric",
+        "26.1.1-neoforge",
+        "26.1.2-fabric",
+        "26.1.2-neoforge",
+        "26.2-fabric",
+        "26.2-neoforge",
+        "26.3-fabric",
+        "26.3-neoforge"
       ]
     },
     {
@@ -2431,8 +2455,8 @@ window.WIKI_DATA = {
       "tagline": "Soil quality varies across the land in smooth patches, speeding up or slowing down crop growth and tinting grass to match.",
       "version": "0.4.2",
       "minecraftVersion": "1.20.1-26.3",
-      "modrinthSlug": "",
-      "icon": "",
+      "modrinthSlug": "ffsoilfertility",
+      "icon": "icon.png",
       "tags": [
         {
           "label": "Fabric",

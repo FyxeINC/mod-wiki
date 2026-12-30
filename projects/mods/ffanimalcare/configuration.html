@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuration — FFAnimalCare — Fyxe's Mod Wiki</title>
+<meta name="description" content="Every FFAnimalCare config option with its default and range.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFAnimalCare</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<h2 id="configuration">Configuration</h2>
+<p>Settings are in <code>config/ffanimalcare-common.toml</code>. On NeoForge 1.21.1 and newer they can also be edited from the Mods list, and on Fabric 1.21.1 and newer through Mod Menu. There are no commands.</p>
+<p>Options marked <strong>per animal</strong> can also be set for single animals, groups or whole mods with a <a href="datapacks.html">datapack</a> profile, which wins over the config. The shipped pig profile already sets <code>feeding_delay_days</code> to 0.25 for pigs, so changing that option does not affect them. Options marked <strong>overall only</strong> exist only in this file.</p>
+<p>A day is 24000 ticks (20 minutes).</p>
+<h2 id="general">General</h2>
+<p>These options are at the top of the file and are overall only.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td>Overall only</td><td>Turns the whole mod on or off. Off, animals behave like vanilla.</td></tr>
+<tr><td><code>count_sleep</code></td><td><code>true</code></td><td>Overall only</td><td>Whether the hours players sleep through count as time for care, feeding and breeding.</td></tr>
+<tr><td><code>level_particles</code></td><td><code>["minecraft:soul", "minecraft:angry_villager", "minecraft:wax_on", "minecraft:happy_villager", "minecraft:heart", "minecraft:heart", "minecraft:glow"]</code></td><td>Overall only</td><td>Particles that show care levels 0 to 6. Only particles without extra data work.</td></tr>
+<tr><td><code>level_particle_sizes</code></td><td><code>[1.0, 0.75, 1.0, 1.0, 0.75, 1.5, 4.0]</code></td><td>Overall only</td><td>Sizes of those particles for care levels 0 to 6; 1 is the particle's normal size. Above 0, up to 10.</td></tr>
+<tr><td><code>with_child_particle</code></td><td><code>minecraft:cherry_leaves</code></td><td>Overall only</td><td>Particle that now and then shows an animal is with child. Only particles without extra data work.</td></tr>
+<tr><td><code>with_child_particle_size</code></td><td><code>1.0</code></td><td>Overall only</td><td>Size of that particle, 0.1 to 10; 1 is its normal size.</td></tr>
+<tr><td><code>not_hungry_particle</code></td><td><code>minecraft:smoke</code></td><td>Overall only</td><td>Particle shown when food is offered to an animal that is not hungry. Only particles without extra data work.</td></tr>
+<tr><td><code>care_readout</code></td><td><code>true</code></td><td>Overall only</td><td>Holding a heart of the sea and looking at an animal shows its care above the hotbar.</td></tr>
+</tbody></table></div>
+<h2 id="care-levels">Care levels</h2>
+<p>Section <code>[levels]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>level_1_xp</code></td><td><code>10</code></td><td>0 to 1000000</td><td>Per animal</td><td>Total care xp for level 1.</td></tr>
+<tr><td><code>level_2_xp</code></td><td><code>80</code></td><td>0 to 1000000</td><td>Per animal</td><td>Total care xp for level 2, which plays like vanilla.</td></tr>
+<tr><td><code>level_3_xp</code></td><td><code>210</code></td><td>0 to 1000000</td><td>Per animal</td><td>Total care xp for level 3.</td></tr>
+<tr><td><code>level_4_xp</code></td><td><code>310</code></td><td>0 to 1000000</td><td>Per animal</td><td>Total care xp for level 4.</td></tr>
+<tr><td><code>level_5_xp</code></td><td><code>380</code></td><td>0 to 1000000</td><td>Per animal</td><td>Total care xp for level 5.</td></tr>
+<tr><td><code>level_6_xp</code></td><td><code>490</code></td><td>0 to 1000000</td><td>Per animal</td><td>Total care xp for level 6.</td></tr>
+<tr><td><code>max_xp</code></td><td><code>550</code></td><td>0 to 1000000</td><td>Per animal</td><td>Most care xp an animal can have.</td></tr>
+<tr><td><code>starting_xp</code></td><td><code>110</code></td><td>0 to 1000000</td><td>Per animal</td><td>Care xp of animals nobody has cared for, and of newborns.</td></tr>
+<tr><td><code>unfed_max_level</code></td><td><code>3</code></td><td>0 to 6</td><td>Per animal</td><td>Highest care level an animal can reach before it was ever fed or tamed.</td></tr>
+</tbody></table></div>
+<h2 id="losing-care">Losing care</h2>
+<p>Section <code>[loss]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>xp_lost_per_day</code></td><td><code>20</code></td><td>0 to 1000000</td><td>Per animal</td><td>Care xp lost per day once a player has fed or tamed the animal.</td></tr>
+<tr><td><code>catch_up_days</code></td><td><code>0</code></td><td>0 to 100000</td><td>Per animal</td><td>Most days of loss applied at once after a chunk was unloaded; 0 for no limit.</td></tr>
+<tr><td><code>xp_lost_per_damage</code></td><td><code>2</code></td><td>0 to 10000</td><td>Per animal</td><td>Care xp lost per point of damage dealt by a player.</td></tr>
+</tbody></table></div>
+<h2 id="feeding">Feeding</h2>
+<p>Section <code>[feeding]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>feeding_xp</code></td><td><code>20</code></td><td>0 to 1000000</td><td>Per animal</td><td>Care xp per counted meal.</td></tr>
+<tr><td><code>favorite_food_bonus</code></td><td><code>5</code></td><td>0 to 1000000</td><td>Per animal</td><td>Extra care xp when the meal is the food Minecraft or its mod gave this animal.</td></tr>
+<tr><td><code>feeding_delay_days</code></td><td><code>0.5</code></td><td>0 to 1000</td><td>Per animal</td><td>Days until the animal can be fed again.</td></tr>
+<tr><td><code>health_per_nutrition</code></td><td><code>2</code></td><td>0 to 1000</td><td>Per animal</td><td>Health restored per point of nutrition when an injured animal eats; foods without nutrition count as 1.</td></tr>
+<tr><td><code>ground_feeding</code></td><td><code>true</code></td><td>true / false</td><td>Per animal</td><td>Hungry animals walk to food lying on the ground and eat it. It counts like a meal from a player.</td></tr>
+<tr><td><code>ground_feeding_range</code></td><td><code>8</code></td><td>1 to 32</td><td>Per animal</td><td>How far animals look for food on the ground, in blocks.</td></tr>
+<tr><td><code>count_automation</code></td><td><code>true</code></td><td>true / false</td><td>Per animal</td><td>Feeding by troughs and machines of other mods counts as a meal. They never start breeding.</td></tr>
+<tr><td><code>hunger_call</code></td><td><code>true</code></td><td>true / false</td><td>Per animal</td><td>An animal makes its sound twice when it becomes hungry again.</td></tr>
+</tbody></table></div>
+<h2 id="petting-and-other-care">Petting and other care</h2>
+<p>Section <code>[actions]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>petting_xp</code></td><td><code>5</code></td><td>0 to 1000000</td><td>Per animal</td><td>Care xp for petting.</td></tr>
+<tr><td><code>petting_delay_days</code></td><td><code>0.5</code></td><td>0 to 1000</td><td>Per animal</td><td>Days until petting counts again.</td></tr>
+<tr><td><code>shearing_xp</code></td><td><code>5</code></td><td>0 to 1000000</td><td>Per animal</td><td>Care xp for shearing.</td></tr>
+<tr><td><code>shearing_delay_days</code></td><td><code>0.5</code></td><td>0 to 1000</td><td>Per animal</td><td>Days until shearing counts again.</td></tr>
+<tr><td><code>milking_xp</code></td><td><code>5</code></td><td>0 to 1000000</td><td>Per animal</td><td>Care xp for milking, and for stew from a mooshroom.</td></tr>
+<tr><td><code>milking_delay_days</code></td><td><code>0.5</code></td><td>0 to 1000</td><td>Per animal</td><td>Days until milking counts again.</td></tr>
+<tr><td><code>brushing_xp</code></td><td><code>5</code></td><td>0 to 1000000</td><td>Per animal</td><td>Care xp for brushing.</td></tr>
+<tr><td><code>brushing_delay_days</code></td><td><code>0.5</code></td><td>0 to 1000</td><td>Per animal</td><td>Days until brushing counts again.</td></tr>
+<tr><td><code>riding_xp</code></td><td><code>5</code></td><td>0 to 1000000</td><td>Per animal</td><td>Care xp for being ridden.</td></tr>
+<tr><td><code>riding_delay_days</code></td><td><code>0.5</code></td><td>0 to 1000</td><td>Per animal</td><td>Days until riding counts again.</td></tr>
+<tr><td><code>grazing_xp</code></td><td><code>3</code></td><td>0 to 1000000</td><td>Per animal</td><td>Care xp for eating grass.</td></tr>
+<tr><td><code>grazing_delay_days</code></td><td><code>0.5</code></td><td>0 to 1000</td><td>Per animal</td><td>Days until grazing counts again.</td></tr>
+</tbody></table></div>
+<h2 id="breeding">Breeding</h2>
+<p>Section <code>[breeding]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>breeding</code></td><td><code>true</code></td><td>true / false</td><td>Per animal</td><td>Animals breed by themselves when cared for, and food no longer starts it. Off brings back breeding by food.</td></tr>
+<tr><td><code>breeding_level</code></td><td><code>3</code></td><td>0 to 6</td><td>Per animal</td><td>Care level needed to breed.</td></tr>
+<tr><td><code>breeding_chance</code></td><td><code>0.25</code></td><td>0 to 1</td><td>Per animal</td><td>Chance per check to look for a partner; both animals must be looking at the same time.</td></tr>
+<tr><td><code>breeding_check_minutes</code></td><td><code>1</code></td><td>0.05 to 10000</td><td>Per animal</td><td>Minutes between checks.</td></tr>
+<tr><td><code>breeding_delay_days</code></td><td><code>1</code></td><td>0 to 1000</td><td>Per animal</td><td>Days until an animal that has bred looks for a partner again.</td></tr>
+<tr><td><code>crowd_limit</code></td><td><code>12</code></td><td>0 to 10000</td><td>Per animal</td><td>Animals do not look for a partner with this many of their kind near, themselves included; 0 for no limit.</td></tr>
+<tr><td><code>crowd_radius</code></td><td><code>16</code></td><td>1 to 64</td><td>Per animal</td><td>How far to count animals of the same kind, in blocks.</td></tr>
+<tr><td><code>twins_level</code></td><td><code>5</code></td><td>0 to 6</td><td>Per animal</td><td>Care level a parent needs at birth for twins or triplets.</td></tr>
+<tr><td><code>twins_chance</code></td><td><code>0.2</code></td><td>0 to 1</td><td>Per animal</td><td>Chance of twins.</td></tr>
+<tr><td><code>triplets_chance</code></td><td><code>0.02</code></td><td>0 to 1</td><td>Per animal</td><td>Chance of triplets.</td></tr>
+</tbody></table></div>
+<h2 id="with-child">With child</h2>
+<p>Section <code>[with_child]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>with_child</code></td><td><code>true</code></td><td>true / false</td><td>Per animal</td><td>After mating, one parent carries the young for a while instead of having it at once.</td></tr>
+<tr><td><code>with_child_egg_layers</code></td><td><code>false</code></td><td>true / false</td><td>Per animal</td><td>Animals that lay eggs carry young too.</td></tr>
+<tr><td><code>with_child_min_days</code></td><td><code>1</code></td><td>0 to 1000</td><td>Per animal</td><td>Shortest time until birth, in days.</td></tr>
+<tr><td><code>with_child_max_days</code></td><td><code>2</code></td><td>0 to 1000</td><td>Per animal</td><td>Longest time until birth, in days.</td></tr>
+<tr><td><code>with_child_speed</code></td><td><code>0.6</code></td><td>0 to 10</td><td>Per animal</td><td>Speed while with child; 1 is unchanged.</td></tr>
+<tr><td><code>with_child_loss</code></td><td><code>2</code></td><td>0 to 1000</td><td>Per animal</td><td>How many times as fast care is lost while with child.</td></tr>
+<tr><td><code>with_child_appetite</code></td><td><code>2</code></td><td>0.01 to 1000</td><td>Per animal</td><td>How many times as often the animal can be fed while with child.</td></tr>
+<tr><td><code>with_child_particle_min_minutes</code></td><td><code>1</code></td><td>0.05 to 10000</td><td>Per animal</td><td>Shortest time between particles that show an animal is with child, in minutes.</td></tr>
+<tr><td><code>with_child_particle_max_minutes</code></td><td><code>2</code></td><td>0.05 to 10000</td><td>Per animal</td><td>Longest time between those particles, in minutes.</td></tr>
+</tbody></table></div>
+<h2 id="taming">Taming</h2>
+<p>Section <code>[taming]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>taming_level</code></td><td><code>3</code></td><td>0 to 6</td><td>Per animal</td><td>Care level needed before an animal can be tamed.</td></tr>
+</tbody></table></div>
+<h2 id="dying">Dying</h2>
+<p>Section <code>[dying]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>dying</code></td><td><code>true</code></td><td>true / false</td><td>Per animal</td><td>Animals at level 0 weaken and die when nobody feeds them.</td></tr>
+<tr><td><code>dying_warning_seconds</code></td><td><code>60</code></td><td>0 to 1000000</td><td>Per animal</td><td>Seconds at level 0 before the animal starts to lose health; only time spent loaded counts.</td></tr>
+<tr><td><code>dying_particle_seconds</code></td><td><code>10</code></td><td>1 to 1000000</td><td>Per animal</td><td>Seconds between warning particles before a level 0 animal starts to lose health.</td></tr>
+<tr><td><code>dying_damage_seconds</code></td><td><code>10</code></td><td>1 to 1000000</td><td>Per animal</td><td>Seconds between losses of health.</td></tr>
+<tr><td><code>dying_damage</code></td><td><code>1</code></td><td>0 to 10000</td><td>Per animal</td><td>Health lost each time; 1 is half a heart.</td></tr>
+<tr><td><code>spare_tamed</code></td><td><code>true</code></td><td>true / false</td><td>Per animal</td><td>Tamed animals never die of neglect.</td></tr>
+<tr><td><code>spare_named</code></td><td><code>true</code></td><td>true / false</td><td>Per animal</td><td>Animals with a name tag never die of neglect.</td></tr>
+</tbody></table></div>
+<h2 id="loot">Loot</h2>
+<p>Section <code>[loot]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>loot_level_0</code></td><td><code>0.25</code></td><td>0 to 100</td><td>Per animal</td><td>Amount of loot at level 0; 1 is vanilla.</td></tr>
+<tr><td><code>loot_level_1</code></td><td><code>0.5</code></td><td>0 to 100</td><td>Per animal</td><td>Amount of loot at level 1.</td></tr>
+<tr><td><code>loot_level_2</code></td><td><code>1</code></td><td>0 to 100</td><td>Per animal</td><td>Amount of loot at level 2.</td></tr>
+<tr><td><code>loot_level_3</code></td><td><code>1.5</code></td><td>0 to 100</td><td>Per animal</td><td>Amount of loot at level 3.</td></tr>
+<tr><td><code>loot_level_4</code></td><td><code>2</code></td><td>0 to 100</td><td>Per animal</td><td>Amount of loot at level 4.</td></tr>
+<tr><td><code>loot_level_5</code></td><td><code>2.5</code></td><td>0 to 100</td><td>Per animal</td><td>Amount of loot at level 5.</td></tr>
+<tr><td><code>loot_level_6</code></td><td><code>3</code></td><td>0 to 100</td><td>Per animal</td><td>Amount of loot at level 6.</td></tr>
+</tbody></table></div>
+<h2 id="riding-speed">Riding speed</h2>
+<p>Section <code>[speed]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>speed_level_0</code></td><td><code>0.8</code></td><td>0 to 10</td><td>Per animal</td><td>Speed of rideable animals at level 0; 1 is vanilla.</td></tr>
+<tr><td><code>speed_level_1</code></td><td><code>0.9</code></td><td>0 to 10</td><td>Per animal</td><td>Speed of rideable animals at level 1.</td></tr>
+<tr><td><code>speed_level_2</code></td><td><code>1</code></td><td>0 to 10</td><td>Per animal</td><td>Speed of rideable animals at level 2.</td></tr>
+<tr><td><code>speed_level_3</code></td><td><code>1.1</code></td><td>0 to 10</td><td>Per animal</td><td>Speed of rideable animals at level 3.</td></tr>
+<tr><td><code>speed_level_4</code></td><td><code>1.2</code></td><td>0 to 10</td><td>Per animal</td><td>Speed of rideable animals at level 4.</td></tr>
+<tr><td><code>speed_level_5</code></td><td><code>1.3</code></td><td>0 to 10</td><td>Per animal</td><td>Speed of rideable animals at level 5.</td></tr>
+<tr><td><code>speed_level_6</code></td><td><code>1.4</code></td><td>0 to 10</td><td>Per animal</td><td>Speed of rideable animals at level 6.</td></tr>
+</tbody></table></div>
+<h2 id="attack-damage">Attack damage</h2>
+<p>Section <code>[attack]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Scope</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>attack_level_0</code></td><td><code>0.8</code></td><td>0 to 10</td><td>Per animal</td><td>Attack damage at level 0; 1 is vanilla.</td></tr>
+<tr><td><code>attack_level_1</code></td><td><code>0.9</code></td><td>0 to 10</td><td>Per animal</td><td>Attack damage at level 1.</td></tr>
+<tr><td><code>attack_level_2</code></td><td><code>1</code></td><td>0 to 10</td><td>Per animal</td><td>Attack damage at level 2.</td></tr>
+<tr><td><code>attack_level_3</code></td><td><code>1.1</code></td><td>0 to 10</td><td>Per animal</td><td>Attack damage at level 3.</td></tr>
+<tr><td><code>attack_level_4</code></td><td><code>1.2</code></td><td>0 to 10</td><td>Per animal</td><td>Attack damage at level 4.</td></tr>
+<tr><td><code>attack_level_5</code></td><td><code>1.3</code></td><td>0 to 10</td><td>Per animal</td><td>Attack damage at level 5.</td></tr>
+<tr><td><code>attack_level_6</code></td><td><code>1.4</code></td><td>0 to 10</td><td>Per animal</td><td>Attack damage at level 6.</td></tr>
+</tbody></table></div>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

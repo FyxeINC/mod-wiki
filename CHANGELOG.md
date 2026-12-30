@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 (FFSoilFertility store page)
+
+- Added the FFSoilFertility icon and Modrinth link.
+
 ## 2026-12-22 (newly published store pages)
 
 - Added Modrinth links for FFEntityPainting, FFExpandedBiomeTint, FFItemCreationTracker, FFItemRarityModifiers, FFMobSunBurnAngle, FFUtilities and Fyxe's Classic+.

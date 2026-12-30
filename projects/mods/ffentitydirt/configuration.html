@@ -504,6 +504,34 @@
 </tr>
 </tbody>
 </table></div>
+<h3 id="server-animal-care">Server: animal care</h3>
+<p>Used with <a href="../ffanimalcare/index.html">FFAnimalCare</a> 0.1.0 or newer.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>animalCare.enabled</code></td>
+<td>true</td>
+<td>Whether dirt makes animals lose care faster. Does nothing without FFAnimalCare</td>
+</tr>
+<tr>
+<td><code>animalCare.dirtThreshold</code></td>
+<td>0.35</td>
+<td>The share of the body the Dirt layer must cover, 0 to 1, before care is lost faster</td>
+</tr>
+<tr>
+<td><code>animalCare.lossMultiplier</code></td>
+<td>1.5</td>
+<td>How many times as fast a dirty animal loses care over time, 1 to 100. Loss from damage is unchanged</td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="client-drips-particlepaint">Client: drips (<code>particlePaint</code>)</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -577,7 +605,7 @@
 <td><code>layerName</code></td>
 <td><code>Wet</code></td>
 <td><code>Scorch</code></td>
-<td>The local layer it paints on</td>
+<td>The name of the local layer it paints on. A layer of your own with the same name is left alone (since 0.9.4)</td>
 </tr>
 <tr>
 <td><code>color</code></td>

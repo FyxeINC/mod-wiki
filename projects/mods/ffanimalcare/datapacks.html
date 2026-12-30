@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Overview â€” FFAnimalCare â€” Fyxe's Mod Wiki</title>
-<meta name="description" content="Animal hunger, feeding and natural breeding.">
+<title>Datapacks — FFAnimalCare — Fyxe's Mod Wiki</title>
+<meta name="description" content="Per-animal care profiles, tags and diets of FFAnimalCare.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,73 +16,71 @@
 <div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
 <div data-site-breadcrumb></div>
 <div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFAnimalCare</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
-<h2 id="hunger-rate-rules">Hunger-rate rules</h2>
-<p>FFAnimalCare 0.3.0 adds server datapack rules that multiply hunger gain for eligible animals. Files live at <code>data/&lt;namespace&gt;/ffanimalcare/hunger_rates/&lt;name&gt;.json</code>, with the same custom directory on every supported version. Use a <code>pack.mcmeta</code> appropriate for your Minecraft version.</p>
-<p>The file ID is its namespace and relative filename, for example <code>my_pack:farms</code>. Rules apply only to animals already covered by the mod and do not activate wild animals or override exclusions.</p>
-<h2 id="schema">JSON schema</h2>
-<pre><code class="language-json">{
-  "entities": ["minecraft:pig"],
-  "tags": ["my_pack:farm_animals"],
-  "regex": ["examplemod:.*"],
-  "multiplier": 0.75,
-  "enabled": true
-}</code></pre>
-<div class="table-wrap"><table><thead><tr><th>Field</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>entities</code></td><td><code>[]</code></td><td>Explicit entity IDs. Missing optional mods are allowed and simply do not match.</td></tr>
-<tr><td><code>tags</code></td><td><code>[]</code></td><td>Entity-type tag IDs without a leading #. Membership comes from the current server tags.</td></tr>
-<tr><td><code>regex</code></td><td><code>[]</code></td><td>Java regex patterns matched against the entire namespace:path entity ID.</td></tr>
-<tr><td><code>multiplier</code></td><td>Required</td><td>Finite number from 0 to 100. 1 is unchanged, 1.1 is 10% faster, 0.75 is 25% slower, 0 stops hunger gain.</td></tr>
-<tr><td><code>enabled</code></td><td><code>true</code></td><td>Set false to disable this rule while keeping a valid definition.</td></tr>
+<h2 id="overview">Overview</h2>
+<p>Datapacks can change almost every <a href="configuration.html">setting</a> for single animals, groups of animals or whole mods, decide which animals take part, what they eat and which foods belong to each diet. Profiles and tags reload with <code>/reload</code>.</p>
+<h2 id="animal-profiles">Animal profiles</h2>
+<p>Put JSON files in <code>data/&lt;namespace&gt;/ffanimalcare/animals/</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Required</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>animals</code></td><td>Yes</td><td>List of entity type ids (<code>minecraft:cow</code>), tags (<code>#minecraft:undead</code>) or whole namespaces (<code>somemod:*</code>).</td></tr>
+<tr><td><code>settings</code></td><td>Yes</td><td>Object that maps setting names to numbers, or to <code>true</code> / <code>false</code> for switches.</td></tr>
 </tbody></table></div>
-<p>At least one selector is required. Selectors within a file are ORed: a match in any list applies that file once. Every matching file multiplies together, in deterministic file-ID order. There is no exact-ID priority over tags or regex. Zero stops gain even if other matching rules increase it; it does not disable starvation damage for an animal already at the damage threshold.</p>
-<h2 id="default-pigs">Default pig rule and overrides</h2>
-<p>The shipped <code>ffanimalcare:pigs</code> rule is:</p>
+<p>Setting names are the option names on the <a href="configuration.html">Configuration</a> page without their section, such as <code>feeding_xp</code> or <code>spare_tamed</code>. <code>enabled</code>, <code>count_sleep</code>, <code>level_particles</code>, <code>level_particle_sizes</code>, <code>with_child_particle</code>, <code>with_child_particle_size</code>, <code>not_hungry_particle</code> and <code>care_readout</code> cannot be set in a profile.</p>
 <pre><code class="language-json">{
-  "entities": ["minecraft:pig"],
-  "multiplier": 1.1
+  "animals": ["minecraft:cow", "#minecraft:horses", "somemod:*"],
+  "settings": {
+    "feeding_delay_days": 1,
+    "crowd_limit": 6,
+    "dying": false
+  }
 }</code></pre>
-<p>Replace <code>data/ffanimalcare/ffanimalcare/hunger_rates/pigs.json</code> in a higher-priority datapack to change it. To disable it:</p>
+<h3 id="which-value-wins">Which value wins</h3>
+<ul>
+<li>Each setting is resolved on its own, so several profiles can shape one animal.</li>
+<li>The most specific match wins: an id, then a tag, then a namespace. If no profile sets it, the config value is used.</li>
+<li>Between two equally specific matches, the profile whose file id sorts first (by path, then namespace) wins.</li>
+<li>Numbers outside the option's range are moved to the nearest limit.</li>
+<li>An unknown setting name is reported as an error in the log and ignored. The rest of the file still applies, so check the log for typos.</li>
+</ul>
+<h3 id="shipped-profile">Shipped profile</h3>
+<p>The mod ships <code>data/ffanimalcare/ffanimalcare/animals/pig.json</code>, which lets pigs eat four times a day:</p>
 <pre><code class="language-json">{
-  "entities": ["minecraft:pig"],
-  "multiplier": 1.1,
-  "enabled": false
+  "animals": [
+    "minecraft:pig"
+  ],
+  "settings": {
+    "feeding_delay_days": 0.25
+  }
 }</code></pre>
-<p>Adding a different file stacks with the default rather than replacing it. For example, a new pig multiplier of 2 produces a combined 2.2; replace the shipped file if you want exactly 2.</p>
-<h2 id="tags-and-regex">Tags and regex examples</h2>
-<p>For Minecraft 1.21.1 and 1.21.11, define <code>data/my_pack/tags/entity_type/farm_animals.json</code>. On 1.20.1 and 1.20.6, the folder is <code>tags/entity_types</code>.</p>
-<pre><code class="language-json">{
-  "values": ["minecraft:cow", "minecraft:pig", "minecraft:sheep"]
-}</code></pre>
-<p>Then create <code>data/my_pack/ffanimalcare/hunger_rates/farms.json</code>:</p>
-<pre><code class="language-json">{
-  "tags": ["my_pack:farm_animals"],
-  "multiplier": 0.75
-}</code></pre>
-<p>Cows and sheep get 0.75 of their previous rate; pigs get 1.1 * 0.75 = 0.825 because their default rule also matches. For optional mod animals, a full-match pattern can select a whole namespace:</p>
-<pre><code class="language-json">{
-  "regex": ["examplemod:.*"],
-  "multiplier": 1.25
-}</code></pre>
-<p><code>minecraft:pig</code> matches pigs, <code>.*pig.*</code> matches IDs containing pig, and <code>pig</code> alone does not match <code>minecraft:pig</code>. Standard Java regex syntax is supported; escape backslashes using normal JSON escaping.</p>
-<h2 id="reload-and-rate-composition">Reload and rate composition</h2>
-<p>Use <code>/reload</code> to update rules and entity tags. Each reload replaces the previous table; malformed IDs, patterns, selectors or multipliers are logged and skipped per file. Higher-priority packs replace files with the same ID according to normal datapack rules.</p>
-<p>Effective rate combines the base config, optional baby and saved individual multipliers, all matching datapack rules, and the API rate callback. Final gain is capped at 1 hunger per world tick. Rules affect hunger gain only, not the food reduction amount or movement modifier formula.</p>
-<p>Chunk catch-up uses current rules, age and config when the animal resumes. It excludes the saved recovery pause and never catches up damage. Rules are server-only; clients receive the resulting hunger through normal mod synchronization. For custom grazing or feeding logic see <a href="api.html">Modding API</a>.</p>
-<h2 id="diet-types">Diet types and food effectiveness</h2>
-<p>Put diet files at <code>data/&lt;namespace&gt;/ffanimalcare/diet_types/&lt;name&gt;.json</code>. These server-only rules reload with <code>/reload</code>. No built-in diet changes vanilla foods. Top-level <code>entities</code>, <code>tags</code> (entity-type tags, without #) and <code>regex</code> select mobs; at least one selector is required. Selectors are ORed and regex matches the full entity ID. Optional <code>enabled</code> defaults true.</p>
-<p><code>foods</code> is a required array. Each entry accepts lists of <code>items</code>, <code>tags</code> (item tags, without #) and <code>regex</code>; at least one food selector is required. Multiple IDs/selectors per entry are ORed. <code>multiplier</code> defaults 1 and must be finite, between 0 and 100. It scales hunger <em>relief</em>: 2 means twice as filling, 0.5 half as filling, and 0 consumes food without hunger relief. Unknown but valid mod IDs are allowed; malformed IDs, patterns or values reject the file.</p>
-<pre><code class="language-json">{
-  "entities": ["minecraft:cow", "minecraft:sheep"],
-  "tags": ["my_pack:herbivores"],
-  "regex": ["othermod:.*_deer"],
-  "foods": [
-    {"items": ["minecraft:wheat", "minecraft:carrot"], "multiplier": 1.5},
-    {"tags": ["my_pack:animal_snacks"], "multiplier": 0.5},
-    {"regex": ["minecraft:.*_seeds"], "multiplier": 0.75}
-  ]
-}</code></pre>
-<p>For covered animals, matching diets replace vanilla feeding foods. All matching diets contribute accepted foods; when entries overlap, the highest matching multiplier wins, with no stacking. Empty <code>foods</code> accepts no meals. Disabled diets do not cover animals. Animals with no matching diet keep vanilla food acceptance, including supported horse/parrot extras.</p>
-<p>Relief is <code>(nutrition + saturation) &times; foodModifier &times; multiplier</code>; items without food properties use fallback nutrition/saturation. Refusal and first-feed activation still apply. Diet-only foods can be fed even if vanilla does not recognize them. Vanilla cat/parrot foods retain taming; added foods feed without attempting taming. Diets do not change grazing, temptation foods, or custom API feeding. Custom mod interactions may require integration or exclusions.</p>
+<p>Because it names pigs by id, it beats tag and namespace profiles and the config. To change how often pigs eat, ship a file at the same path, which replaces it.</p>
+<h2 id="entity-tags">Entity type tags</h2>
+<p>Files go in <code>data/ffanimalcare/tags/entity_type/</code> (<code>tags/entity_types/</code> before Minecraft 1.21). Add to a tag as usual, or set <code>"replace": true</code> to remove the defaults.</p>
+<div class="table-wrap"><table><thead><tr><th>Tag</th><th>Purpose</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>ffanimalcare:managed</code></td><td>Always takes part, although it is a monster or can neither breed nor be tamed. It must still be an animal (extend the game's animal class).</td><td><code>minecraft:hoglin</code></td></tr>
+<tr><td><code>ffanimalcare:unmanaged</code></td><td>Always left alone. Wins over <code>managed</code>.</td><td><code>#minecraft:undead</code>, <code>minecraft:skeleton_horse</code>, <code>minecraft:zombie_horse</code>, <code>minecraft:polar_bear</code></td></tr>
+<tr><td><code>ffanimalcare:diet/herbivore</code></td><td>Also eats the herbivore foods.</td><td>some animals of popular mods</td></tr>
+<tr><td><code>ffanimalcare:diet/carnivore</code></td><td>Also eats the carnivore foods.</td><td>some animals of popular mods</td></tr>
+<tr><td><code>ffanimalcare:diet/omnivore</code></td><td>Also eats the herbivore, carnivore and omnivore foods.</td><td><code>minecraft:wolf</code>, <code>minecraft:fox</code>, some animals of popular mods</td></tr>
+<tr><td><code>ffanimalcare:diet/own_food_only</code></td><td>Eats only its own food.</td><td>empty</td></tr>
+<tr><td><code>ffanimalcare:milkable</code></td><td>Milking with a bucket counts as care, for animals that are neither cows nor goats. The tag does not make an animal give milk.</td><td>empty</td></tr>
+<tr><td><code>ffanimalcare:rideable</code></td><td>Gets the riding speed of its care level although it cannot be saddled.</td><td>empty</td></tr>
+<tr><td><code>ffanimalcare:lays_eggs</code></td><td>Lays eggs, so it never carries young. Most egg layers of other mods are recognised without it.</td><td><code>minecraft:chicken</code>, <code>minecraft:frog</code>, <code>minecraft:sniffer</code>, <code>minecraft:turtle</code></td></tr>
+<tr><td><code>ffanimalcare:never_breeds</code></td><td>Never looks for a partner.</td><td><code>minecraft:mule</code>, <code>minecraft:parrot</code></td></tr>
+<tr><td><code>ffanimalcare:not_tamed_by_food</code></td><td>Its own food never tames it.</td><td><code>minecraft:wolf</code></td></tr>
+</tbody></table></div>
+<p>Animals are managed when they extend the game's animal class, are not monsters, and have young or can be owned, so most modded animals need no tag.</p>
+<h2 id="diets">Diets and food tags</h2>
+<p>An animal's own food always works. Its diet adds more, and is found like this:</p>
+<ol>
+<li>A diet tag from the table above. If an animal is in several, the first of herbivore, carnivore, omnivore and own food only counts.</li>
+<li>Otherwise it is guessed from the animal's own food: if it likes anything in the herbivore foods it is a herbivore, in the carnivore foods a carnivore, in both an omnivore, and in neither it eats only its own food. An animal without any known food is an omnivore.</li>
+</ol>
+<p>Item tags go in <code>data/ffanimalcare/tags/item/</code>, or <code>tags/items/</code> before Minecraft 1.21. The <code>#c:</code> tags do not all exist on older versions, so the foods of the game are also listed one by one.</p>
+<div class="table-wrap"><table><thead><tr><th>Tag</th><th>Purpose</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>ffanimalcare:foods/herbivore</code></td><td>Plant foods.</td><td><code>#c:crops</code>, <code>#c:seeds</code>, <code>#c:foods/vegetable</code>, <code>#c:foods/fruit</code>, <code>#c:foods/berry</code>, <code>minecraft:wheat</code>, <code>minecraft:hay_block</code></td></tr>
+<tr><td><code>ffanimalcare:foods/carnivore</code></td><td>Meat and fish.</td><td><code>#c:foods/raw_meat</code>, <code>#c:foods/cooked_meat</code>, <code>#c:foods/raw_fish</code>, <code>#c:foods/cooked_fish</code></td></tr>
+<tr><td><code>ffanimalcare:foods/omnivore</code></td><td>Dishes that mix both, or that only an omnivore would touch.</td><td><code>#c:foods/bread</code>, <code>#c:foods/soup</code>, <code>#c:foods/pie</code>, <code>minecraft:baked_potato</code></td></tr>
+<tr><td><code>ffanimalcare:taming_items</code></td><td>Items that tame without being food. They are not used up on a wild animal below its taming level.</td><td><code>minecraft:bone</code></td></tr>
+</tbody></table></div>
 <div data-page-footer></div>
 </main></div><div data-site-footer></div>
 <script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
