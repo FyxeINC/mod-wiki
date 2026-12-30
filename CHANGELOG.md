@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 (FFAnimalCare store page)
+
+- Added the FFAnimalCare Modrinth link.
+
 ## 2026-12-29 (FFSoilFertility store page)
 
 - Added the FFSoilFertility icon and Modrinth link.

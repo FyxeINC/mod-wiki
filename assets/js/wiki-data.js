@@ -2365,7 +2365,7 @@ window.WIKI_DATA = {
       "tagline": "Animals remember how you treat them: care for them to get better loot, faster rides and babies.",
       "version": "0.1.0",
       "minecraftVersion": "1.20.1-26.3",
-      "modrinthSlug": "",
+      "modrinthSlug": "ffanimalcare",
       "icon": "icon.png",
       "tags": [
         {
