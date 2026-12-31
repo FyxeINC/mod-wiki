@@ -7,7 +7,7 @@
   <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Fyxe</name></author>
   <entry>
-    <title>FF Better Sleep: Overview</title>
+    <title>FFBetterSleep: Overview</title>
     <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffbettersleep/index.html"/>
     <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-31-ffbettersleep-131</id>
     <updated>2026-12-31T00:00:00Z</updated>
@@ -18,14 +18,14 @@
     <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffinjury/index.html"/>
     <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-31-ffinjury-130</id>
     <updated>2026-12-31T00:00:00Z</updated>
-    <summary>0.10.3: with FF Better Sleep installed, how well you slept changes how many injury tiers a night heals.</summary>
+    <summary>0.11.0: with FFBetterSleep installed, how well you slept changes how many injury tiers a night heals.</summary>
   </entry>
   <entry>
     <title>FFExhaustion: Overview</title>
     <link href="https://fyxeinc.github.io/mod-wiki/projects/mods/ffexhaustion/index.html"/>
     <id>https://fyxeinc.github.io/mod-wiki/#update-2026-12-31-ffexhaustion-129</id>
     <updated>2026-12-31T00:00:00Z</updated>
-    <summary>0.12.2: with FF Better Sleep installed, how well you slept changes how much exhaustion a night removes.</summary>
+    <summary>0.13.0: with FFBetterSleep installed, how well you slept changes how much exhaustion a night removes.</summary>
   </entry>
   <entry>
     <title>FFExpandedBiomeTint: Overview</title>
