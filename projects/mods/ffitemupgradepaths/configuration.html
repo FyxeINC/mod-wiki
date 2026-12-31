@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuration — FFItemUpgradePaths — Fyxe's Mod Wiki</title>
+<meta name="description" content="Every FFItemUpgradePaths config option with its default and range.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFItemUpgradePaths</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<h2 id="configuration">Configuration</h2>
+<p>Settings are in <code>config/ffitemupgradepaths-common.toml</code>. On NeoForge 1.21.1 and newer they can also be edited from the Mods list, and on Fabric 1.21.1 and newer through Mod Menu. There are no commands.</p>
+<p>Everything that shapes paths and costs is read when recipes load. After changing <code>enabled</code> or anything under <code>paths</code> or <code>cost</code>, run <code>/reload</code> or restart.</p>
+<h2 id="general">General</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td>Turns the mod's features on or off.</td></tr>
+</tbody></table></div>
+<h2 id="paths">Paths</h2>
+<p>These options are in the <code>[paths]</code> section.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>autoPlaceModdedGear</code></td><td><code>true</code></td><td>Finds a place for armor and tools of other mods that no datapack or config line mentions, by comparing durability.</td></tr>
+<tr><td><code>keepNormalRecipes</code></td><td><code>false</code></td><td>Keeps the normal crafting recipes next to the upgrades.</td></tr>
+<tr><td><code>excludedItems</code></td><td><code>[]</code></td><td>Items this mod never changes: ids, <code>#tags</code> or <code>namespace:*</code>.</td></tr>
+<tr><td><code>upgrades</code></td><td><code>[]</code></td><td>Your own upgrades, one per line. See <a href="#own-upgrades">Own upgrades</a>.</td></tr>
+<tr><td><code>tierPaths</code></td><td><code>[]</code></td><td>Changes which tiers a tier is upgraded from, as <code>tier=tier,tier</code>.</td></tr>
+<tr><td><code>tierStations</code></td><td><code>[]</code></td><td>Changes where a tier is made: <code>tier=crafting</code>, <code>tier=anvil</code> or <code>tier=smithing</code>.</td></tr>
+</tbody></table></div>
+<h3 id="tier-paths-and-stations">Tier paths and stations</h3>
+<p>The mod's own tiers are <code>wood</code>, <code>leather</code>, <code>stone</code>, <code>copper</code>, <code>iron</code>, <code>gold</code>, <code>diamond</code> and <code>netherite</code>. Write tiers added by a datapack with their namespace, such as <code>examplepack:steel</code>. A line with nothing after the <code>=</code> makes that tier craftable again.</p>
+<pre><code class="language-toml">[paths]
+# Diamond from gold only
+tierPaths = ["diamond=gold"]
+# Make iron upgrades at the crafting table
+tierStations = ["iron=crafting"]</code></pre>
+<p>Use <code>tierPaths = ["diamond="]</code> to craft diamond gear the normal way again.</p>
+<h3 id="own-upgrades">Own upgrades</h3>
+<p>A line in <code>upgrades</code> reads <code>result = old item + materials @ station</code>. It replaces every other path to the same result.</p>
+<ul>
+<li>Items can be ids, <code>#tags</code> or <code>namespace:*</code>. Separate several choices with <code>|</code>.</li>
+<li>Write a count as <code>2x material</code> (1 to 64). Add more materials with further <code>+</code> parts. Leave the materials out to use those of the normal recipe.</li>
+<li>The station is <code>crafting</code>, <code>anvil</code> or <code>smithing</code>. Without one, the material decides.</li>
+</ul>
+<pre><code class="language-toml">[paths]
+upgrades = ["examplemod:steel_sword = minecraft:iron_sword + 2x #c:ingots/steel @ anvil"]</code></pre>
+<p>The anvil and the smithing table hold only one kind of material, so an upgrade with several materials is made at the crafting table. A smithing upgrade takes one item of its material, and a config line cannot name a smithing template; use a <a href="datapacks.html#upgrade-files">datapack</a> for that.</p>
+<h2 id="cost">Cost</h2>
+<p>These options are in the <code>[cost]</code> section.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>materialMultiplier</code></td><td><code>1.0</code></td><td>0.1 to 8</td><td>Multiplies the materials taken from normal recipes and from tier materials, rounded up. Counts that you write into an upgrade line or file stay as written.</td></tr>
+<tr><td><code>anvilLevelCost</code></td><td><code>0</code></td><td>0 to 39</td><td>Experience levels an anvil upgrade costs, unless its datapack says otherwise.</td></tr>
+<tr><td><code>handleMaterials</code></td><td><code>["minecraft:stick", "#c:rods/wooden", "#forge:rods/wooden"]</code></td><td>Ids, tags, namespaces</td><td>Ingredients of normal recipes that an upgrade does not need again, because the old item already has them.</td></tr>
+<tr><td><code>craftingTableMaterials</code></td><td><code>["#minecraft:planks", "#minecraft:logs", "#minecraft:stone_tool_materials", "#minecraft:wool", "#c:leathers", "#c:stones", "#c:cobblestones", "#forge:leather", "#forge:stone", "#forge:cobblestone", "minecraft:leather", "minecraft:rabbit_hide", "minecraft:flint", "minecraft:bone", "minecraft:string"]</code></td><td>Ids, tags, namespaces</td><td>Upgrades that need only these materials are made at the crafting table when nothing else sets the station. All others use an anvil.</td></tr>
+</tbody></table></div>
+<h2 id="result">Result</h2>
+<p>These options are in the <code>[result]</code> section. Netherite upgrades at the smithing table stay vanilla and ignore them.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>durability</code></td><td><code>PERCENT</code></td><td>What happens to wear. <code>PERCENT</code>: a half worn item stays half worn. <code>REPAIRED</code>: the result is as good as new. <code>POINTS</code>: the same number of lost points, like netherite upgrades.</td></tr>
+<tr><td><code>keepEnchantments</code></td><td><code>true</code></td><td>Moves enchantments to the upgraded item.</td></tr>
+</tbody></table></div>
+<h2 id="anvil">Anvil</h2>
+<p>This option is in the <code>[anvil]</code> section.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>anvilDamageChance</code></td><td><code>0.08</code></td><td>0 to 1</td><td>Chance that one upgrade wears the anvil down by a stage. 0.12 is how fast vanilla anvils wear (about 25 uses), 0.08 lasts about 37 upgrades and 0 never breaks it. Repairs and renaming stay as in vanilla.</td></tr>
+</tbody></table></div>
+<h2 id="tooltip">Tooltip</h2>
+<p>This option is in the <code>[tooltip]</code> section.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>tooltipMode</code></td><td><code>ALT</code></td><td>When an item's upgrades show in its tooltip. <code>BASIC</code>: always. <code>ALT</code>: while holding Shift. <code>NEITHER</code>: never.</td></tr>
+</tbody></table></div>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

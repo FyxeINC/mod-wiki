@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datapacks — FFMiningNuggets — Fyxe's Mod Wiki</title>
+<meta name="description" content="Strength files, drop files and tags of FFMiningNuggets, with examples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFMiningNuggets</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<h2 id="overview">Overview</h2>
+<p>Datapacks can set how strong tools and blocks are, and choose what drops. Changes load with <code>/reload</code>. A mistake in a file is written to the log when the next block is mined.</p>
+<div class="table-wrap"><table><thead><tr><th>Folder</th><th>Contains</th></tr></thead><tbody>
+<tr><td><code>data/&lt;namespace&gt;/ffminingnuggets/strength/</code></td><td><a href="#strength-files">Strength</a> of tools and blocks.</td></tr>
+<tr><td><code>data/&lt;namespace&gt;/ffminingnuggets/drops/</code></td><td><a href="#drop-files">Rules</a> for drops.</td></tr>
+</tbody></table></div>
+<p>File names are up to you, and all files are used together. Write a tag with <code>#</code> in front. Items and blocks of mods that are not installed are skipped.</p>
+<p>A datapack cannot create a new nugget. Use the <a href="configuration.html#materials-file">materials file</a> for that.</p>
+<h2 id="strength-files">Strength files</h2>
+<p>Levels are 0 for wood and gold, 1 stone, 2 iron, 3 diamond and 4 netherite. Higher numbers are allowed. You only need these files where the <a href="index.html#mining-strength">automatic result</a> is not what you want; <code>/ffminingnuggets inspect</code> shows it.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>tools</code></td><td>Maps an item or item tag to its level. The highest match counts.</td></tr>
+<tr><td><code>blocks</code></td><td>Maps a block or block tag to the level it needs. The highest match counts.</td></tr>
+<tr><td><code>tiers</code></td><td>Maps a level to a block tag, or a list of them, whose blocks need that level. Tools are tried on these blocks as well, if a pickaxe mines them.</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{
+  "tools": { "examplemod:mining_laser": 5 },
+  "blocks": { "#examplemod:hard_ores": 3 },
+  "tiers": { "5": "#examplemod:needs_mythril_tool" }
+}</code></pre>
+<h2 id="drop-files">Drop files</h2>
+<p>A drop file has a list of <code>rules</code>. They apply when the tool is barely strong enough, and the first rule that fits a dropped item is used.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>blocks</code></td><td>Ores and natural stone</td><td>A block, a block tag or a list. Blocks named here are changed even if they are neither ore nor natural stone, as long as they need the right tool to drop anything.</td></tr>
+<tr><td><code>items</code></td><td>Everything the block drops</td><td>An item, an item tag or a list of dropped items. A rule needs <code>blocks</code>, <code>items</code> or both.</td></tr>
+<tr><td><code>small</code></td><td>None</td><td>Item that replaces the drop.</td></tr>
+<tr><td><code>min</code>, <code>max</code></td><td>The config amounts</td><td>How many small items each normal item becomes.</td></tr>
+<tr><td><code>keep</code></td><td><code>false</code></td><td>Leaves the drop as it is.</td></tr>
+<tr><td><code>share</code></td><td>The <code>otherDrops</code> option</td><td>Without <code>small</code> and <code>keep</code>, the share of the count that is left, from 0 to 1. At least 1 item drops.</td></tr>
+<tr><td><code>priority</code></td><td><code>0</code></td><td>Rules with a higher number are tried first.</td></tr>
+</tbody></table></div>
+<h3 id="example-drops">Example: three rules</h3>
+<p>Coal drops as 1 or 2 small pieces from another mod, lapis is left alone, and quartz drops as gold nuggets. Save it as <code>data/examplepack/ffminingnuggets/drops/my_rules.json</code>.</p>
+<pre><code class="language-json">{
+  "rules": [
+    { "items": "minecraft:coal", "small": "examplemod:tiny_coal", "min": 1, "max": 2 },
+    { "blocks": "#minecraft:lapis_ores", "keep": true },
+    { "blocks": "minecraft:nether_quartz_ore", "small": "minecraft:gold_nugget" }
+  ]
+}</code></pre>
+<p>The mod ships one file, <code>data/ffminingnuggets/ffminingnuggets/drops/normal_drops.json</code>, which keeps coal, quartz and ancient debris at priority -100.</p>
+<h2 id="tags">Tags</h2>
+<div class="table-wrap"><table><thead><tr><th>Tag</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>ffminingnuggets:ores</code></td><td>Block</td><td>Ores. Includes the common ore tags. Blocks whose id ends in <code>_ore</code> always count too.</td></tr>
+<tr><td><code>ffminingnuggets:natural_stone</code></td><td>Block</td><td>Stone that drops pebbles.</td></tr>
+<tr><td><code>ffminingnuggets:unaffected</code></td><td>Block</td><td>Blocks that only change through a drop rule naming them.</td></tr>
+<tr><td><code>ffminingnuggets:full_drops</code></td><td>Item</td><td>Tools that always get normal drops.</td></tr>
+<tr><td><code>ffminingnuggets:reduced_drops</code></td><td>Item</td><td>Tools that always get small drops.</td></tr>
+<tr><td><code>ffminingnuggets:pebbles</code>, <code>shards</code>, <code>nuggets</code></td><td>Item</td><td>All small items of that kind. Pebbles are used by the arrow recipe.</td></tr>
+<tr><td><code>ffminingnuggets:button_pebbles</code></td><td>Item</td><td>Pebbles that make a stone button.</td></tr>
+</tbody></table></div>
+<h2 id="replacing-recipes-and-textures">Replacing recipes and textures</h2>
+<p>The mod makes its recipes, tags, models and textures when the game loads. Any datapack or resource pack can replace one with a file at the same path. Recipe ids are <code>ffminingnuggets:&lt;small item&gt;</code> for unpacking and <code>ffminingnuggets:&lt;small item&gt;_packing</code> for packing. The texture of a small item is <code>assets/ffminingnuggets/textures/item/&lt;small item&gt;.png</code>.</p>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

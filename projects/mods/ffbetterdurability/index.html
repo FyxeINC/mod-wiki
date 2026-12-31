@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview — FFBetterDurability — Fyxe's Mod Wiki</title>
+<meta name="description" content="Durability stages, broken items, compatibility, known limits and supported versions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFBetterDurability</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<p class="lead">Your favorite pickaxe does not deserve to vanish in a puff of particles. Tools, weapons and armor wear down through stages instead, and even a broken one stays with you until you can patch it up.</p>
+<figure class="figure figure--todo"><div class="figure__todo">Six close-ups of an iron chestplate icon, labeled Pristine, Good, Worn, Damaged, Failing and Broken, with the wear texture growing from one to the next.</div></figure>
+<h2 id="what-changes-in-game">What changes in game</h2>
+<ul>
+<li><strong>Your gear no longer breaks.</strong> At zero durability it is broken, but it stays in your inventory, ready to be repaired. Simple items that an enchanting table refuses, such as flint and steel, shears and brushes, still break.</li>
+<li>Every item with durability has a stage, shown in color and italics directly under its name.</li>
+<li>From Worn onward its stats drop: attack damage and speed, armor and toughness, mining speed, and the power of bows, crossbows and tridents. They never reach zero.</li>
+<li>Items show their wear with a texture that spreads over them as they get worse, in your inventory and in your hand (in your hand from Minecraft 1.21.1 on). Items the game draws as 3D models, such as shields, have no wear texture.</li>
+<li>Items wear down more slowly the higher your level, faster when used for the wrong task, and get <a href="#wear-and-growth">tougher with use</a>.</li>
+<li>To make up for all that, every item has 20% more durability than usual.</li>
+</ul>
+<h2 id="durability-stages">Durability stages</h2>
+<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Durability left</th><th>Stats kept</th></tr></thead><tbody>
+<tr><td>Pristine</td><td>100%</td><td>100%</td></tr>
+<tr><td>Good</td><td>75% to below 100%</td><td>100%</td></tr>
+<tr><td>Worn</td><td>50% to below 75%</td><td>90%</td></tr>
+<tr><td>Damaged</td><td>25% to below 50%</td><td>75%</td></tr>
+<tr><td>Failing</td><td>above 0%, below 25%</td><td>60%</td></tr>
+<tr><td>Broken</td><td>0%</td><td>35%</td></tr>
+</tbody></table></div>
+<p>These are the default numbers. Datapacks can <a href="datapacks.html#stage-sets">change them or add new stages</a>.</p>
+<p>Lowered stats are the bonuses an item gives. Drawbacks an item has stay as they are, although the attack speed of a worn weapon still drops.</p>
+<figure class="figure figure--todo"><div class="figure__todo">Six iron sword tooltips, one per stage, showing the colored italic stage directly under the name and the attack damage dropping from Worn onward.</div></figure>
+<h2 id="wear-and-growth">Wear and growth</h2>
+<ul>
+<li><strong>Your level:</strong> items you use or wear lose 1% less durability per experience level, up to 50% less at level 50.</li>
+<li><strong>The wrong task</strong> costs twice the usual durability. That is hitting something with a pickaxe, shovel or hoe, mining a block that another tool is made for, and mining with a weapon. Blocks without a right tool, such as glass, are fine for tools.</li>
+<li><strong>Growth:</strong> for every 20 points of durability an item loses, its maximum rises by 1, up to 50% more. What is left does not change, so you notice it after a repair. Combining two items keeps the higher gain.</li>
+</ul>
+<p>Every number can be <a href="configuration.html#common-options">changed or turned off</a>, also per item. Unbreaking works on top of all this.</p>
+<h2 id="repairs">Repairs with simple materials</h2>
+<p>Put a worn item and one or more pieces of its material into any crafting grid, even the one in your inventory. Each piece gives back 25% of the durability, up to 75%. Enchantments and names stay. Anvils take the same materials, for the usual levels, and repair completely.</p>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Material</th></tr></thead><tbody>
+<tr><td>Bow, crossbow</td><td>String</td></tr>
+<tr><td>Fishing rod, carrot on a stick, warped fungus on a stick</td><td>Stick</td></tr>
+<tr><td>Flint and steel</td><td>Flint</td></tr>
+<tr><td>Brush</td><td>Feather</td></tr>
+<tr><td>Shears</td><td>Iron nugget</td></tr>
+<tr><td>Trident</td><td>Prismarine shard</td></tr>
+<tr><td>Wooden and stone tools, shields, leather armor, elytra, turtle helmet, wolf armor, mace</td><td>The material anvils already take, such as planks, cobblestone, leather or phantom membranes</td></tr>
+</tbody></table></div>
+<p>Tools, weapons and armor made of metal, diamond or netherite still need an anvil. A grid with more pieces than the item can use gives nothing, so no material is wasted. Recipe viewers do not list these repairs.</p>
+<p><strong>Modded items</strong> can be repaired in a crafting grid with their own anvil material, unless it is an ingot or a gem. Modded bows, crossbows, fishing rods, carrot-on-a-stick items, shears, brushes, tridents, shields and flint and steel that no anvil can repair take the same material as the vanilla item. Anything else can be added in the <a href="configuration.html#common-options">config</a> or with a <a href="datapacks.html#item-profiles">datapack</a>.</p>
+<h2 id="broken-items">Broken items</h2>
+<p>Broken items lose their abilities until repaired. Shields cannot block, elytra cannot glide, fishing rods cannot cast and turtle helmets give no breath. The same goes for shears, flint and steel or wolf armor if you set them not to break. Dispensers will not use them either, but still throw out items they have no use for, such as a pickaxe.</p>
+<p>Broken weapons, tools and armor still work, just badly, and a broken pickaxe still harvests the same blocks. Bows, crossbows and tridents still shoot, only much weaker. You can still put broken armor on and reel in a line that is already cast.</p>
+<p>Both rules can be <a href="configuration.html#common-options">turned off</a>, and datapacks can change them per item.</p>
+<h2 id="compatibility">Compatibility</h2>
+<ul>
+<li><strong>Modded items</strong> work on their own: anything with durability gets stages, and the bonuses modded gear gives get worse too.</li>
+<li><strong><a href="../ffitemraritymodifiers/index.html">FFItemRarityModifiers</a>:</strong> rarity and stage share one tooltip, with the stage directly under the name line. Extra durability from a rarity is multiplied too.</li>
+<li><strong>Tooltip mods:</strong> lines from other mods are left as they are.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li>Helmets of mobs that burn in daylight still break from the sunlight as in vanilla.</li>
+<li>Attributes that come from enchantments are not lowered.</li>
+<li>Firework rockets, and custom projectiles that are not arrows, are only weakened if their mod uses the <a href="api.html">Modding API</a>.</li>
+<li>Items you already have equipped pick up new attribute values when the item changes, not the moment you change the config or reload datapacks.</li>
+</ul>
+<h2 id="versions-and-requirements">Versions and requirements</h2>
+<p>FF Better Durability <code data-project-code="version">0.1.0</code> supports:</p>
+<div class="table-wrap"><table><thead><tr><th>Minecraft</th><th>Loaders</th></tr></thead><tbody>
+<tr><td>1.20.1</td><td>Fabric, Forge</td></tr>
+<tr><td>1.20.6, 1.21.1, 1.21.11</td><td>Fabric, NeoForge</td></tr>
+<tr><td>26.1, 26.1.1, 26.1.2, 26.2, 26.3</td><td>Fabric, NeoForge</td></tr>
+</tbody></table></div>
+<p>FFUtilities is bundled in the mod JAR, so there is nothing extra to download apart from Fabric API on Fabric. Install the mod on the server and on every client. Gameplay and datapack files are the same on every version and loader.</p>
+<p>The mod is not published yet, so there are no downloads for now. It has no commands.</p>
+<h2 id="for-datapack-makers">For datapack makers</h2>
+<p>Datapacks can define their own stages and give single items, tags or whole mods their own durability, stat changes, broken behavior, wrong-task cost, growth, repair materials and wear texture. See the <a href="datapacks.html">Datapacks</a> page.</p>
+<h2 id="for-mod-developers">For mod developers</h2>
+<p>Other mods can ask for an item's stage, how much of a stat it has left and whether it is broken. See the <a href="api.html">Modding API guide</a>.</p>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

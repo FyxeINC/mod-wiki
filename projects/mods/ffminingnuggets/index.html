@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview — FFMiningNuggets — Fyxe's Mod Wiki</title>
+<meta name="description" content="Ores and stone drop nuggets, shards and pebbles when your tool is barely strong enough to mine them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFMiningNuggets</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<h2 id="overview">Overview</h2>
+<p>A tool that is only just strong enough for a block does not do a clean job. Ores then drop nuggets or shards, and natural stone drops pebbles. Nine of them make the full item again.</p>
+<figure class="figure figure--todo"><div class="figure__todo">A player with a stone pickaxe in front of a broken iron ore vein, with iron nuggets lying on the cave floor.</div></figure>
+<p>This page describes the default settings. See <a href="configuration.html">Configuration</a> to change them.</p>
+<h2 id="drops">What drops</h2>
+<p>Each normal item turns into 1 to 4 small ones, so Fortune still helps.</p>
+<div class="table-wrap"><table><thead><tr><th>Block</th><th>Barely strong enough</th><th>Drops</th><th>Normal drops from</th></tr></thead><tbody>
+<tr><td>Iron ore</td><td>Stone</td><td>Iron nuggets</td><td>Iron</td></tr>
+<tr><td>Copper ore</td><td>Stone</td><td>Copper nuggets</td><td>Iron</td></tr>
+<tr><td>Gold ore</td><td>Iron</td><td>Gold nuggets</td><td>Diamond</td></tr>
+<tr><td>Diamond and emerald ore</td><td>Iron</td><td>Diamond and emerald shards</td><td>Diamond</td></tr>
+<tr><td>Lapis ore</td><td>Stone</td><td>About a third of the lapis</td><td>Iron</td></tr>
+<tr><td>Redstone ore</td><td>Iron</td><td>About a third of the redstone</td><td>Diamond</td></tr>
+<tr><td>Natural stone</td><td>Wood, gold</td><td>Pebbles of that stone</td><td>Stone</td></tr>
+</tbody></table></div>
+<p>Coal, nether quartz and ancient debris drop as usual, and so does nether gold ore, which already drops nuggets. So do cobblestone, bricks and other building blocks.</p>
+<p>The game does not know who placed a block. Granite that you placed yourself also breaks into pebbles with a wooden pickaxe.</p>
+<p>Silk Touch still drops the whole block. Explosions and machines that mine without a tool are not changed.</p>
+<h2 id="mining-strength">Mining strength</h2>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Tools</th></tr></thead><tbody>
+<tr><td>0</td><td>Wood, gold</td></tr>
+<tr><td>1</td><td>Stone, copper</td></tr>
+<tr><td>2</td><td>Iron</td></tr>
+<tr><td>3</td><td>Diamond</td></tr>
+<tr><td>4</td><td>Netherite</td></tr>
+</tbody></table></div>
+<p>A block's level comes from the game's own tags. A tool's level comes from what it can really mine: the mod tries it on pickaxe blocks of every level. That is why tools of other mods, including modular ones, work without a list.</p>
+<h2 id="small-items">Small items</h2>
+<ul>
+<li><strong>Nuggets:</strong> copper, on versions before 1.21.11. Later versions use Minecraft's own copper nugget.</li>
+<li><strong>Shards:</strong> diamond and emerald.</li>
+<li><strong>Pebbles:</strong> stone, deepslate, granite, diorite, andesite, tuff, calcite, dripstone, blackstone, basalt and end stone.</li>
+</ul>
+<p>Stone pebbles make cobblestone and deepslate pebbles make cobbled deepslate.</p>
+<h2 id="recipes">Recipes</h2>
+<div class="table-wrap"><table><thead><tr><th>Result</th><th>Ingredients</th></tr></thead><tbody>
+<tr><td>Full item or block</td><td>9 of the same small item</td></tr>
+<tr><td>9 small items</td><td>1 full item or block</td></tr>
+<tr><td>1 arrow</td><td>Any pebble, stick and feather in a column</td></tr>
+<tr><td>1 stone button</td><td>4 pebbles in a square, any kind except blackstone</td></tr>
+<tr><td>1 polished blackstone button</td><td>4 blackstone pebbles in a square</td></tr>
+<tr><td>1 slab</td><td>5 pebbles of the same stone</td></tr>
+<tr><td>2 andesite pebbles</td><td>1 stone pebble and 1 diorite pebble</td></tr>
+<tr><td>8 diorite pebbles</td><td>8 stone pebbles around nether quartz</td></tr>
+<tr><td>8 granite pebbles</td><td>8 diorite pebbles around nether quartz</td></tr>
+<tr><td>1 chain</td><td>6 iron nuggets, 2 wide and 3 high</td></tr>
+<tr><td>1 lightning rod</td><td>5 copper nuggets: middle column and bottom row</td></tr>
+</tbody></table></div>
+<p>Slabs work for every stone whose block has one. Tuff has one from Minecraft 1.21 on. Each group of extra recipes has its own <a href="configuration.html#recipes">switch</a>.</p>
+<h2 id="commands">Commands</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>/ffminingnuggets inspect</code></td><td>Shows the strength of the tool in your hand, what the block you look at needs, and whether the drops change</td></tr>
+<tr><td><code>/ffminingnuggets materials</code></td><td>Lists every small item and what nine of them make</td></tr>
+</tbody></table></div>
+<p>Everyone can use both.</p>
+<h2 id="compatibility">Compatibility</h2>
+<p>When the game starts, the mod looks through all installed items:</p>
+<ul>
+<li>A metal with an ingot and a raw item or ore gets a nugget.</li>
+<li>An ore with a gem of the same name gets a shard.</li>
+<li>Common modded stones, such as limestone and marble, get a pebble. Other modded natural stone drops stone pebbles.</li>
+<li>If Minecraft or another mod already has the nugget or shard, that one is used, with the recipes it already has. Pebbles always come from this mod.</li>
+</ul>
+<p>Names and colors are made to match. Alloys without an ore, such as steel, get nothing. <a href="configuration.html#materials-file">The materials file</a> can add, change or remove any of this. The server and all clients need the same mods and the same materials file.</p>
+<h2 id="for-mod-developers">For mod developers</h2>
+<p>There is no Java modding API. Mods can ship the same <a href="datapacks.html">data files</a> as datapacks.</p>
+<h2 id="requirements-and-source-version">Requirements and source version</h2>
+<div class="table-wrap"><table><thead><tr><th>Minecraft</th><th>Loader</th><th>Requires</th></tr></thead><tbody>
+<tr><td>1.20.1</td><td>Fabric</td><td>Fabric Loader 0.14.21 or newer and Fabric API</td></tr>
+<tr><td>1.20.1</td><td>Forge</td><td>Forge 47.1 or newer</td></tr>
+<tr><td>1.20.6</td><td>Fabric</td><td>Fabric Loader 0.15.11 or newer and Fabric API</td></tr>
+<tr><td>1.20.6</td><td>NeoForge</td><td>NeoForge 20.6.141 or newer</td></tr>
+<tr><td>1.21.1</td><td>Fabric</td><td>Fabric Loader 0.16.1 or newer and Fabric API</td></tr>
+<tr><td>1.21.1</td><td>NeoForge</td><td>NeoForge 21.1.211 or newer</td></tr>
+<tr><td>1.21.11</td><td>Fabric</td><td>Fabric Loader 0.18.0 or newer and Fabric API</td></tr>
+<tr><td>1.21.11</td><td>NeoForge</td><td>NeoForge 21.11.45 or newer</td></tr>
+<tr><td>26.1</td><td>Fabric</td><td>Fabric Loader 0.18.4 or newer and Fabric API</td></tr>
+<tr><td>26.1</td><td>NeoForge</td><td>NeoForge 26.1.0.19-beta or newer</td></tr>
+<tr><td>26.1.1</td><td>Fabric</td><td>Fabric Loader 0.18.5 or newer and Fabric API</td></tr>
+<tr><td>26.1.1</td><td>NeoForge</td><td>NeoForge 26.1.1.15-beta or newer</td></tr>
+<tr><td>26.1.2</td><td>Fabric</td><td>Fabric Loader 0.19.2 or newer and Fabric API</td></tr>
+<tr><td>26.1.2</td><td>NeoForge</td><td>NeoForge 26.1.2.114 or newer</td></tr>
+<tr><td>26.2</td><td>Fabric</td><td>Fabric Loader 0.19.3 or newer and Fabric API</td></tr>
+<tr><td>26.2</td><td>NeoForge</td><td>NeoForge 26.2.0.88 or newer</td></tr>
+<tr><td>26.3</td><td>Fabric</td><td>Fabric Loader 0.19.5 or newer and Fabric API</td></tr>
+<tr><td>26.3</td><td>NeoForge</td><td>NeoForge 26.3.0.52-beta or newer</td></tr>
+</tbody></table></div>
+<p>Minecraft 26.x needs Java 25. NeoForge 26.1, 26.1.1 and 26.3 use beta builds.</p>
+<p>Source version: 0.1.0. Install it on both the server and the client. FFUtilities is bundled, so it needs no separate download.</p>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

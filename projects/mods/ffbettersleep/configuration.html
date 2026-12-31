@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuration — FF Better Sleep — Fyxe's Mod Wiki</title>
+<meta name="description" content="Every FF Better Sleep config option with its default and range.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FF Better Sleep</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<p>Settings are in <code>config/ffbettersleep-common.toml</code>.</p>
+<h2 id="general">General</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td>true / false</td><td>Turns sleep scores, their effects and the streak on or off. <code>disablePhantoms</code> works on its own.</td></tr>
+<tr><td><code>disablePhantoms</code></td><td><code>true</code></td><td>true / false</td><td>Stops phantoms from appearing when players have not slept. Spawn eggs and commands still work.</td></tr>
+<tr><td><code>ratingMessage</code></td><td><code>true</code></td><td>true / false</td><td>Tells players in chat how they slept. Only they see it.</td></tr>
+</tbody></table></div>
+<h2 id="results-of-sleep">Results of sleep</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>giveBuffs</code></td><td><code>true</code></td><td>true / false</td><td>Good sleep gives helpful effects.</td></tr>
+<tr><td><code>giveDebuffs</code></td><td><code>true</code></td><td>true / false</td><td>Bad sleep gives harmful effects.</td></tr>
+<tr><td><code>heal</code></td><td><code>true</code></td><td>true / false</td><td>Good sleep restores health.</td></tr>
+<tr><td><code>shortenHarmfulEffects</code></td><td><code>true</code></td><td>true / false</td><td>Good sleep shortens harmful effects the player already has; the best sleep removes them.</td></tr>
+</tbody></table></div>
+<h2 id="score">Score</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>goodPointsMultiplier</code></td><td><code>1.0</code></td><td>0 to 10</td><td>Multiplies everything that raises the sleep score. Higher is easier.</td></tr>
+<tr><td><code>badPointsMultiplier</code></td><td><code>1.0</code></td><td>0 to 10</td><td>Multiplies everything that lowers the sleep score. Higher is harder.</td></tr>
+<tr><td><code>disabledFactors</code></td><td><code>[]</code></td><td>list of factor names</td><td>Factors that do not count, by file name in the datapack, for example <code>"light"</code> or <code>"mypack:altitude"</code>. A name without a namespace means one of the built-in factors.</td></tr>
+<tr><td><code>levelCap</code></td><td><code>60</code></td><td>0 to 1000</td><td>Experience level after which more levels no longer raise the sleep score.</td></tr>
+</tbody></table></div>
+<h2 id="effect-time">Effect time</h2>
+<p>The formula is on <a href="datapacks.html#effect-time">Datapacks</a>.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>minEffectSeconds</code></td><td><code>120</code></td><td>1 to 86400</td><td>How long effects last after sleep that was only just good or bad.</td></tr>
+<tr><td><code>maxEffectSeconds</code></td><td><code>360</code></td><td>1 to 86400</td><td>How long effects last after the best or worst sleep.</td></tr>
+<tr><td><code>durationExponent</code></td><td><code>1.5</code></td><td>0.1 to 10</td><td>How the time grows between the two. 1 is a straight line; above 1 it stays short and rises steeply near the extremes.</td></tr>
+<tr><td><code>durationStartScore</code></td><td><code>15.0</code></td><td>0 to 100</td><td>Score, good or bad, up to which effects last <code>minEffectSeconds</code>.</td></tr>
+<tr><td><code>durationFullScore</code></td><td><code>70.0</code></td><td>1 to 100</td><td>Score, good or bad, from which effects last <code>maxEffectSeconds</code>.</td></tr>
+</tbody></table></div>
+<h2 id="streak">Streak</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>streakEnabled</code></td><td><code>true</code></td><td>true / false</td><td>Counts nights slept in a row, which raise the sleep score.</td></tr>
+<tr><td><code>streakLimit</code></td><td><code>14</code></td><td>1 to 1000</td><td>Nights in a row after which the streak stops raising the score. The count itself goes on, but advancements for longer streaks cannot be earned.</td></tr>
+<tr><td><code>streakMessage</code></td><td><code>true</code></td><td>true / false</td><td>Tells players in chat when their streak grows or ends. Only they see it.</td></tr>
+<tr><td><code>deathEndsStreak</code></td><td><code>true</code></td><td>true / false</td><td>Dying ends the streak.</td></tr>
+<tr><td><code>missedNightEndsStreak</code></td><td><code>true</code></td><td>true / false</td><td>A night without sleep ends the streak, even when other players skipped it. Nights spent offline never count, and neither does a night you leave before it is over.</td></tr>
+</tbody></table></div>
+<h2 id="other-mods">Other mods</h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>temperatureMods</code></td><td><code>true</code></td><td>true / false</td><td>Sleeping too hot or too cold lowers the score with Cold Sweat, Tough As Nails or Thermoo (Frostiful, Scorchful).</td></tr>
+<tr><td><code>entityDirt</code></td><td><code>true</code></td><td>true / false</td><td>Going to bed dirty lowers the score with FF Entity Dirt.</td></tr>
+<tr><td><code>scaleRecovery</code></td><td><code>true</code></td><td>true / false</td><td>The score changes how much a night heals with FF Injury and how much exhaustion it removes with FF Exhaustion.</td></tr>
+</tbody></table></div>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

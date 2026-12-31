@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview — FF Better Sleep — Fyxe's Mod Wiki</title>
+<meta name="description" content="Where and how you sleep decides how you feel in the morning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FF Better Sleep</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<h2 id="overview">Overview</h2>
+<p>A cold floor under a torch, next to six cows? You'll feel that tomorrow. FF Better Sleep rates every night's sleep and lets you wake up refreshed, groggy or anything in between.</p>
+<figure class="figure figure--todo"><div class="figure__todo">A cozy, dim bedroom at night: a red bed beside a second one, bookshelves, a loom, carpets and flower pots, and a cat sitting next to the bed (pics/cover.png in the mod).</div></figure>
+<p>All numbers on this page are the defaults. See <a href="configuration.html">Configuration</a> and <a href="datapacks.html">Datapacks</a> to change them.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>Every completed night gets a sleep score from -100 to 100. A night is complete when you have been in bed for the full sleep time (100 ticks, 5 seconds) and the night ends: the server skips it, or you are still in bed when morning comes. The score puts you in one of seven ratings:</p>
+<div class="table-wrap"><table><thead><tr><th>Rating</th><th>Score</th><th>Effects</th><th>Healing</th><th>Harmful effects</th></tr></thead><tbody>
+<tr><td>Terrible</td><td>below -65</td><td>Slowness II, Weakness, Mining Fatigue, Hunger</td><td>-</td><td>-</td></tr>
+<tr><td>Bad</td><td>-65 to -40</td><td>Slowness, Weakness</td><td>-</td><td>-</td></tr>
+<tr><td>Poor</td><td>-40 to -15</td><td>Slowness</td><td>-</td><td>-</td></tr>
+<tr><td>Neutral</td><td>-15 to 15</td><td>none</td><td>-</td><td>-</td></tr>
+<tr><td>Good</td><td>15 to 35</td><td>Haste</td><td>35% of missing health</td><td>35% shorter</td></tr>
+<tr><td>Great</td><td>35 to 55</td><td>Haste, Speed</td><td>70% of missing health</td><td>70% shorter</td></tr>
+<tr><td>Perfect</td><td>55 or more</td><td>Haste II, Speed, Strength, Absorption</td><td>all</td><td>removed</td></tr>
+</tbody></table></div>
+<p>A score exactly on a border counts for the higher rating. Effects last 2 to 6 minutes, longer the further the score is from zero; in a terrible night Mining Fatigue lasts half and Hunger a quarter of that. Players with fewer than 7 food points do not get Hunger, so it cannot starve them. Terrible sleep leaves you slow and weak, but it never hurts you directly. Endless effects are not shortened.</p>
+<h2 id="what-changes-your-score">What changes your score</h2>
+<figure class="figure figure--todo"><div class="figure__todo">Labelled sheet with four places to sleep: under the stars, a cramped dirt hut with a torch, a plain bedroom, and a large decorated bedroom (pics/bedrooms.png in the mod).</div></figure>
+<p>A plain bedroom is not quite enough: with a torch by the pillow in a small room, expect to wake up a little slow.</p>
+<ul>
+<li><strong>Helps:</strong> a dark, closed room with some space, different decorations around the bed, a full stomach, pets, a second bed or other players sleeping nearby, your usual bed, rain on the roof and your experience level (up to level 60).</li>
+<li><strong>Hurts:</strong> bright light, tiny rooms, sleeping outdoors, going to bed hungry, hurt, in armor or with harmful effects, farm animals, monsters, noisy machines, creepy blocks, rain on the bed and thunder.</li>
+</ul>
+<p>Doors, trapdoors and fence gates count as walls, open or not. A space of 1000 or more open blocks is not a room. The exact points are on <a href="datapacks.html">Datapacks</a>.</p>
+<h2 id="sleep-streaks">Sleep streaks</h2>
+<p>Each night in a row improves your sleep, up to two weeks. Missing a night or dying starts the streak over. Nights you spend offline never count. Only you see the messages about your streak.</p>
+<h2 id="phantoms">Phantoms</h2>
+<p>Phantoms no longer bother players who stay up. Spawn eggs and commands still work, and you can turn the natural spawning back on with the <code>disablePhantoms</code> option.</p>
+<h2 id="advancements">Advancements</h2>
+<p>13 advancements show you what makes a good night. They are earned when you sleep through a whole night.</p>
+<div class="table-wrap"><table><thead><tr><th>Advancement</th><th>How to earn it</th></tr></thead><tbody>
+<tr><td>Better Sleep</td><td>Sleep through a whole night.</td></tr>
+<tr><td>Wrong Side of the Bed</td><td>Get the rating terrible.</td></tr>
+<tr><td>Under the Stars</td><td>Sleep outdoors, with no roof over an open space.</td></tr>
+<tr><td>Lights Out</td><td>Sleep with a block light of 3 or less at your pillow.</td></tr>
+<tr><td>Room to Breathe</td><td>Sleep in a closed room with 60 to 150 open blocks.</td></tr>
+<tr><td>Cozy Corner</td><td>Sleep with four different decorations near your bed.</td></tr>
+<tr><td>Cuddle Buddy</td><td>Sleep with a pet close by.</td></tr>
+<tr><td>Sleepover</td><td>Sleep near another sleeping player.</td></tr>
+<tr><td>Sweet Dreams</td><td>Get the rating good or great.</td></tr>
+<tr><td>Best Sleep of Your Life</td><td>Get the rating perfect.</td></tr>
+<tr><td>Creature of Habit</td><td>Sleep 3 nights in a row.</td></tr>
+<tr><td>Well-Rested Week</td><td>Sleep 7 nights in a row.</td></tr>
+<tr><td>Early to Bed</td><td>Sleep 14 nights in a row.</td></tr>
+</tbody></table></div>
+<h2 id="commands">Commands</h2>
+<ul>
+<li><code>/ffbettersleep streak</code>: shows your nights in a row. Everyone can use it.</li>
+<li><code>/ffbettersleep score [player]</code>: operators (permission level 2) see the score of a player and what every factor adds, with the measured amount. A player who is awake is rated where they stand.</li>
+</ul>
+<h2 id="compatibility">Compatibility</h2>
+<p>These mods are optional. FF Better Sleep works with them when they are installed.</p>
+<ul>
+<li><strong>Cold Sweat, Tough As Nails and Thermoo (Frostiful, Scorchful):</strong> a comfortable temperature helps, freezing or sweating in bed hurts.</li>
+<li><strong><a href="../ffentitydirt/index.html">FF Entity Dirt</a>:</strong> you sleep worse when you go to bed dirty. It is only available for some Minecraft versions and loaders.</li>
+<li><strong><a href="../ffinjury/index.html">FF Injury</a> 0.10.3 or newer:</strong> the better you sleep, the more injuries a night heals.</li>
+<li><strong><a href="../ffexhaustion/index.html">FF Exhaustion</a> 0.12.2 or newer:</strong> the better you sleep, the more exhaustion a night takes off.</li>
+</ul>
+<p>With FF Injury and FF Exhaustion the night's recovery is multiplied by 0.5 (terrible), 0.75 (bad), 1 (poor, neutral, good), 1.25 (great) or 1.5 (perfect).</p>
+<p>Beds, pets, animals and monsters from other mods count without any setup, and so do blocks that other mods add to common groups such as bookshelves, candles and carpets.</p>
+<h2 id="configuration">Configuration</h2>
+<p>Settings are in <code>config/ffbettersleep-common.toml</code>. On NeoForge and Fabric 1.21.1 and newer they can also be edited in game (on Fabric through Mod Menu). Every option is listed on <a href="configuration.html">Configuration</a>.</p>
+<h2 id="for-mod-developers">For mod developers</h2>
+<p>Other mods can read a player's sleep score and streak, scale their own overnight recovery with it, and add new things to measure. See the <a href="api.html">Modding API guide</a>.</p>
+<h2 id="requirements-and-source-version">Requirements and source version</h2>
+<div class="table-wrap"><table><thead><tr><th>Minecraft</th><th>Loader</th><th>Requires</th></tr></thead><tbody>
+<tr><td>1.20.1</td><td>Fabric</td><td>Fabric Loader 0.14.21 or newer and Fabric API</td></tr>
+<tr><td>1.20.1</td><td>Forge</td><td>Forge 47.1 or newer</td></tr>
+<tr><td>1.20.6</td><td>Fabric</td><td>Fabric Loader 0.15.11 or newer and Fabric API</td></tr>
+<tr><td>1.20.6</td><td>NeoForge</td><td>NeoForge 20.6.141 or newer</td></tr>
+<tr><td>1.21.1</td><td>Fabric</td><td>Fabric Loader 0.16.1 or newer and Fabric API</td></tr>
+<tr><td>1.21.1</td><td>NeoForge</td><td>NeoForge 21.1.211 or newer</td></tr>
+<tr><td>1.21.11</td><td>Fabric</td><td>Fabric Loader 0.18.0 or newer and Fabric API</td></tr>
+<tr><td>1.21.11</td><td>NeoForge</td><td>NeoForge 21.11.45 or newer</td></tr>
+<tr><td>26.1</td><td>Fabric</td><td>Fabric Loader 0.18.4 or newer and Fabric API</td></tr>
+<tr><td>26.1</td><td>NeoForge</td><td>NeoForge 26.1.0.19-beta or newer</td></tr>
+<tr><td>26.1.1</td><td>Fabric</td><td>Fabric Loader 0.18.5 or newer and Fabric API</td></tr>
+<tr><td>26.1.1</td><td>NeoForge</td><td>NeoForge 26.1.1.15-beta or newer</td></tr>
+<tr><td>26.1.2</td><td>Fabric</td><td>Fabric Loader 0.19.2 or newer and Fabric API</td></tr>
+<tr><td>26.1.2</td><td>NeoForge</td><td>NeoForge 26.1.2.114 or newer</td></tr>
+<tr><td>26.2</td><td>Fabric</td><td>Fabric Loader 0.19.3 or newer and Fabric API</td></tr>
+<tr><td>26.2</td><td>NeoForge</td><td>NeoForge 26.2.0.88 or newer</td></tr>
+<tr><td>26.3</td><td>Fabric</td><td>Fabric Loader 0.19.5 or newer and Fabric API</td></tr>
+<tr><td>26.3</td><td>NeoForge</td><td>NeoForge 26.3.0.52-beta or newer</td></tr>
+</tbody></table></div>
+<p>Minecraft 26.x needs Java 25.</p>
+<p>Source version: 0.1.0. Install it on both the server and the client. FFUtilities is bundled, so it needs no separate download.</p>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

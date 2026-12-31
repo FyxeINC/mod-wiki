@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datapacks — FF Better Sleep — Fyxe's Mod Wiki</title>
+<meta name="description" content="FF Better Sleep datapack formats: sleep factors, rating tiers, measures and block tags.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FF Better Sleep</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<p>Everything that counts for the sleep score, and every rating, is a small data file. Datapacks can change the points, add new blocks and creatures that matter, and decide what each rating does. The files reload with <code>/reload</code>.</p>
+<p>Put your files in <code>data/&lt;namespace&gt;/ffbettersleep/factors/&lt;name&gt;.json</code> and <code>data/&lt;namespace&gt;/ffbettersleep/tiers/&lt;name&gt;.json</code>. A file with the same id in a higher pack replaces the default completely; the built-in files use the namespace <code>ffbettersleep</code>.</p>
+<h2 id="factors">Factors</h2>
+<p>A factor names something to measure and says how many points each amount is worth. The score is the sum of all factors, limited to -100 to 100.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>measure</code></td><td>required</td><td>What is measured, see <a href="#measures">Measures</a>. A factor with an unknown measure is logged as a warning and does not count.</td></tr>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td><code>false</code> turns the factor off.</td></tr>
+<tr><td><code>curve</code></td><td>none</td><td>List of <code>[amount, points]</code> pairs with rising amounts. Straight lines between them, flat before the first and after the last.</td></tr>
+<tr><td><code>points</code></td><td><code>0</code></td><td>Without a curve, the points for each unit of the amount.</td></tr>
+<tr><td><code>radius</code></td><td><code>5</code></td><td>0 to 16. How far from the pillow blocks, creatures and sleepers are looked for, to each side.</td></tr>
+<tr><td><code>height</code></td><td><code>3</code></td><td>0 to 16. The same, up and down.</td></tr>
+<tr><td><code>blocks</code></td><td><code>[]</code></td><td>For the measure <code>blocks</code>: ids (<code>minecraft:bell</code>), tags (<code>#minecraft:candles</code>) or namespaces (<code>somemod:*</code>).</td></tr>
+<tr><td><code>distinct</code></td><td><code>false</code></td><td>For <code>blocks</code>: count the different blocks instead of every block.</td></tr>
+<tr><td><code>kind</code></td><td><code>any</code></td><td>For <code>entities</code>: <code>pet</code> (tamed), <code>wild_animal</code> (untamed animal), <code>monster</code> or <code>any</code>.</td></tr>
+<tr><td><code>entities</code></td><td><code>[]</code></td><td>For <code>entities</code>: entity type ids, tags or namespaces. Empty means every entity of the kind.</td></tr>
+<tr><td><code>advancements</code></td><td><code>[]</code></td><td>Objects with <code>advancement</code> and optional <code>min</code> and <code>max</code>: given after a full night when the measured amount is within the limits. The advancement needs a criterion named <code>done</code>.</td></tr>
+</tbody></table></div>
+<p>To turn a default off, replace its file; <code>measure</code> is still required. This is <code>data/ffbettersleep/ffbettersleep/factors/thunder.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;measure&quot;: &quot;thunder&quot;,
+  &quot;enabled&quot;: false
+}</code></pre>
+<p>The <code>disabledFactors</code> <a href="configuration.html">config option</a> does the same without a datapack, and the two point multipliers there apply to all factors.</p>
+<h2 id="default-factors">Default factors</h2>
+<p>Between the listed amounts the points change in straight lines.</p>
+<div class="table-wrap"><table><thead><tr><th>Factor</th><th>Measure</th><th>Points</th></tr></thead><tbody>
+<tr><td><code>base</code></td><td>constant</td><td>-18 every night</td></tr>
+<tr><td><code>light</code></td><td>light</td><td>block light 3 or less +8, 7: 0, 10: -6, 14 or more -12</td></tr>
+<tr><td><code>shelter</code></td><td>shelter</td><td>open sky -25, under a roof -10, closed room 0</td></tr>
+<tr><td><code>room_size</code></td><td>room_size</td><td>open blocks: 8 or less -12, 18: -6, 36: 0, 60 to 150: +8, 400 or more 0; only in closed rooms</td></tr>
+<tr><td><code>hunger</code></td><td>food</td><td>food level 0: -20, 6: -12, 14: 0, 20: +6</td></tr>
+<tr><td><code>health</code></td><td>health</td><td>no health -10, half -4, full 0</td></tr>
+<tr><td><code>armor</code></td><td>armor</td><td>none 0, four pieces -8</td></tr>
+<tr><td><code>harmful_effects</code></td><td>harmful_effects</td><td>none 0, three or more -9</td></tr>
+<tr><td><code>pets</code></td><td>entities (pet), radius 6, height 3</td><td>none 0, one +6, three or more +10</td></tr>
+<tr><td><code>livestock</code></td><td>entities (wild_animal), radius 8, height 4</td><td>none 0, one -4, six or more -16</td></tr>
+<tr><td><code>monsters</code></td><td>entities (monster), radius 12, height 6</td><td>none 0, one -6, four or more -18</td></tr>
+<tr><td><code>bed_next_door</code></td><td>neighbor_beds</td><td>a bed touching yours +5</td></tr>
+<tr><td><code>company</code></td><td>sleepers, radius 6, height 3</td><td>one other sleeper +6, three or more +10</td></tr>
+<tr><td><code>cozy</code></td><td>blocks (#ffbettersleep:cozy), radius 4, height 3</td><td>different kinds: none 0, six or more +14</td></tr>
+<tr><td><code>noise</code></td><td>blocks (#ffbettersleep:noisy), radius 5, height 3</td><td>none 0, six or more -12</td></tr>
+<tr><td><code>creepy</code></td><td>blocks (#ffbettersleep:creepy), radius 5, height 3</td><td>none 0, three or more -12</td></tr>
+<tr><td><code>rain_on_bed</code></td><td>rain_on_bed</td><td>rain or snow falls on the bed -15</td></tr>
+<tr><td><code>rain_on_roof</code></td><td>rain_on_roof</td><td>under a roof in the rain +3</td></tr>
+<tr><td><code>thunder</code></td><td>thunder</td><td>thunderstorm -4</td></tr>
+<tr><td><code>familiar_bed</code></td><td>familiar_bed</td><td>the same bed as last time +3</td></tr>
+<tr><td><code>level</code></td><td>level</td><td>level 0: 0, level 60 or more +10</td></tr>
+<tr><td><code>streak</code></td><td>streak</td><td>1 night 0, 3: +4, 7: +10, 14 or more +15</td></tr>
+<tr><td><code>temperature</code></td><td>temperature</td><td>-1 (freezing) -16, -0.5: -8, -0.2 to 0.2: +4, 0.5: -8, 1 (burning) -16; only with a temperature mod</td></tr>
+<tr><td><code>dirt</code></td><td>dirt</td><td>clean +2, 10% dirty 0, 50%: -10, 100%: -16; only with FF Entity Dirt</td></tr>
+</tbody></table></div>
+<h2 id="measures">Measures</h2>
+<div class="table-wrap"><table><thead><tr><th>Measure</th><th>Amount</th></tr></thead><tbody>
+<tr><td><code>constant</code></td><td>Always 1.</td></tr>
+<tr><td><code>light</code></td><td>Block light at the pillow, 0 to 15.</td></tr>
+<tr><td><code>shelter</code></td><td>1 in a closed room, 0.5 under a roof, 0 under the open sky.</td></tr>
+<tr><td><code>room_size</code></td><td>Open blocks in the room. Left out when the space is not closed.</td></tr>
+<tr><td><code>food</code></td><td>Food level, 0 to 20.</td></tr>
+<tr><td><code>health</code></td><td>Health as a share, 0 to 1.</td></tr>
+<tr><td><code>armor</code></td><td>Armor pieces worn, 0 to 4.</td></tr>
+<tr><td><code>harmful_effects</code></td><td>Number of harmful effects.</td></tr>
+<tr><td><code>level</code></td><td>Experience level, up to <code>levelCap</code>.</td></tr>
+<tr><td><code>streak</code></td><td>Nights in a row including tonight, up to <code>streakLimit</code>; 0 with streaks off.</td></tr>
+<tr><td><code>familiar_bed</code></td><td>1 in the same bed as last time, else 0.</td></tr>
+<tr><td><code>blocks</code></td><td>Matching blocks nearby.</td></tr>
+<tr><td><code>entities</code></td><td>Matching living entities nearby.</td></tr>
+<tr><td><code>neighbor_beds</code></td><td>Beds touching your own.</td></tr>
+<tr><td><code>sleepers</code></td><td>Other sleeping players nearby.</td></tr>
+<tr><td><code>rain_on_bed</code></td><td>1 when rain or snow falls on the bed.</td></tr>
+<tr><td><code>rain_on_roof</code></td><td>1 under a roof while it rains above.</td></tr>
+<tr><td><code>thunder</code></td><td>1 during a thunderstorm.</td></tr>
+<tr><td><code>temperature</code></td><td>-1 (freezing) to 1 (burning), 0 is comfortable. Left out without a temperature mod.</td></tr>
+<tr><td><code>dirt</code></td><td>Share of the player covered in dirt, 0 to 1. Left out without FF Entity Dirt.</td></tr>
+</tbody></table></div>
+<p>Other mods can <a href="api.html#own-measures">add measures</a>.</p>
+<h2 id="tiers">Tiers</h2>
+<p>A tier says what a range of scores does.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>min</code></td><td>no limit</td><td>Lowest score of the tier (included).</td></tr>
+<tr><td><code>max</code></td><td>no limit</td><td>Upper limit of the tier (not included).</td></tr>
+<tr><td><code>effects</code></td><td><code>[]</code></td><td>Objects with <code>effect</code> (required), <code>amplifier</code> (0 to 255, default 0) and <code>duration_share</code> (0 to 100, default 1), the part of the effect time this effect lasts. With <code>min_food</code> (default 0), players with fewer food points do not get the effect.</td></tr>
+<tr><td><code>heal</code></td><td><code>0</code></td><td>Share of the missing health that comes back, 0 to 1.</td></tr>
+<tr><td><code>harmful_cut</code></td><td><code>0</code></td><td>Share by which harmful effects get shorter, 0 to 1.</td></tr>
+<tr><td><code>recovery</code></td><td><code>1</code></td><td>Multiplier for the overnight recovery of other mods, such as FF Injury and FF Exhaustion, 0 to 100.</td></tr>
+<tr><td><code>message</code></td><td>none</td><td>Translation key or plain text shown to the player.</td></tr>
+<tr><td><code>color</code></td><td><code>gray</code></td><td>Chat color name of the message, such as <code>dark_green</code>.</td></tr>
+<tr><td><code>advancement</code></td><td>none</td><td>Advancement given for this rating. It needs a criterion named <code>done</code>.</td></tr>
+</tbody></table></div>
+<p>Effects of a tier count as harmful for <code>giveDebuffs</code> when the score is below 0, and as helpful for <code>giveBuffs</code> otherwise. Where the ranges of two tiers overlap, the one that starts highest wins; a score that no tier covers does nothing.</p>
+<h2 id="default-tiers">Default tiers</h2>
+<p>The number after an effect is its <code>duration_share</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Tier</th><th>min</th><th>max</th><th>recovery</th><th>heal</th><th>harmful_cut</th><th>Effects</th></tr></thead><tbody>
+<tr><td><code>terrible</code></td><td>-</td><td>-65</td><td>0.5</td><td>0</td><td>0</td><td>Slowness II (1), Weakness (1), Mining Fatigue (0.5), Hunger (0.25, only from 7 food points)</td></tr>
+<tr><td><code>bad</code></td><td>-65</td><td>-40</td><td>0.75</td><td>0</td><td>0</td><td>Slowness (1), Weakness (1)</td></tr>
+<tr><td><code>poor</code></td><td>-40</td><td>-15</td><td>1</td><td>0</td><td>0</td><td>Slowness (1)</td></tr>
+<tr><td><code>neutral</code></td><td>-15</td><td>15</td><td>1</td><td>0</td><td>0</td><td>none</td></tr>
+<tr><td><code>good</code></td><td>15</td><td>35</td><td>1</td><td>0.35</td><td>0.35</td><td>Haste (1)</td></tr>
+<tr><td><code>great</code></td><td>35</td><td>55</td><td>1.25</td><td>0.7</td><td>0.7</td><td>Haste (1), Speed (1)</td></tr>
+<tr><td><code>perfect</code></td><td>55</td><td>-</td><td>1.5</td><td>1</td><td>1</td><td>Haste II (1), Speed (1), Strength (1), Absorption (1)</td></tr>
+</tbody></table></div>
+<h2 id="effect-time">Effect time</h2>
+<p>With <code>s</code> as the score without its sign, the effect time in seconds is:</p>
+<pre><code>part = clamp((s - durationStartScore) / (durationFullScore - durationStartScore), 0, 1)
+seconds = minEffectSeconds + (maxEffectSeconds - minEffectSeconds) * part ^ durationExponent</code></pre>
+<p>With the defaults that is <code>2 + 4 * ((s - 15) / 55) ^ 1.5</code> minutes for a score from 15 to 70: 2 minutes at 15 or less, about 3.2 at 40 and 6 at 70 or more.</p>
+<h2 id="block-tags">Block tags</h2>
+<p>Files go in <code>data/ffbettersleep/tags/block/</code> (<code>tags/blocks/</code> before Minecraft 1.21). Add to a tag as usual, or set <code>"replace": true</code> to remove the defaults.</p>
+<div class="table-wrap"><table><thead><tr><th>Tag</th><th>Used by</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>ffbettersleep:cozy</code></td><td><code>cozy</code></td><td>Carpets, flower pots, banners, candles, campfires, bookshelves, lecterns, lanterns, looms, cake and a few plants and decorations.</td></tr>
+<tr><td><code>ffbettersleep:noisy</code></td><td><code>noise</code></td><td>Anvils, note blocks, jukeboxes, bells, furnaces, brewing stands, pistons, hoppers and other redstone and work blocks, beacons, sculk sensors, lava and bubble columns.</td></tr>
+<tr><td><code>ffbettersleep:creepy</code></td><td><code>creepy</code></td><td>Mob heads and skulls, cobwebs, spawners, sculk, soul sand, soul soil and soul fire, wither roses, nether portals and magma blocks.</td></tr>
+</tbody></table></div>
+<h2 id="examples">Examples</h2>
+<p><code>somemod</code> and <code>mypack</code> stand for your own names.</p>
+<h3 id="a-factor-for-a-modded-block">A factor for a modded block</h3>
+<p>If a block should only be cozy, noisy or creepy, adding it to the tag is enough. A factor of its own gives it separate points. <code>data/mypack/ffbettersleep/factors/incense.json</code> is worth +6 for one or more incense burners within 4 blocks:</p>
+<pre><code class="language-json">{
+  &quot;measure&quot;: &quot;blocks&quot;,
+  &quot;blocks&quot;: [&quot;somemod:incense_burner&quot;],
+  &quot;radius&quot;: 4,
+  &quot;height&quot;: 2,
+  &quot;curve&quot;: [[0, 0], [1, 6]]
+}</code></pre>
+<h3 id="a-factor-for-a-modded-creature">A factor for a modded creature</h3>
+<p><code>data/mypack/ffbettersleep/factors/night_owl.json</code> takes 5 points for each owl within 10 blocks:</p>
+<pre><code class="language-json">{
+  &quot;measure&quot;: &quot;entities&quot;,
+  &quot;entities&quot;: [&quot;somemod:owl&quot;],
+  &quot;radius&quot;: 10,
+  &quot;height&quot;: 6,
+  &quot;points&quot;: -5
+}</code></pre>
+<p>This adds to the built-in factors: an untamed animal also still counts as livestock.</p>
+<h3 id="replacing-a-tier">Replacing a tier</h3>
+<p><code>data/ffbettersleep/ffbettersleep/tiers/good.json</code> replaces the good rating: more healing, Regeneration for a quarter of the time and an own message.</p>
+<pre><code class="language-json">{
+  &quot;min&quot;: 15,
+  &quot;max&quot;: 35,
+  &quot;effects&quot;: [
+    { &quot;effect&quot;: &quot;minecraft:haste&quot; },
+    { &quot;effect&quot;: &quot;minecraft:regeneration&quot;, &quot;duration_share&quot;: 0.25 }
+  ],
+  &quot;heal&quot;: 0.5,
+  &quot;harmful_cut&quot;: 0.35,
+  &quot;recovery&quot;: 1.1,
+  &quot;message&quot;: &quot;You slept like a log.&quot;,
+  &quot;color&quot;: &quot;green&quot;,
+  &quot;advancement&quot;: &quot;ffbettersleep:sweet_dreams&quot;
+}</code></pre>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

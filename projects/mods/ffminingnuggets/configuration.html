@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuration — FFMiningNuggets — Fyxe's Mod Wiki</title>
+<meta name="description" content="Every option of FFMiningNuggets with its default, and the materials file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFMiningNuggets</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<h2 id="overview">Overview</h2>
+<p>Most settings are in <code>config/ffminingnuggets-common.toml</code>. Which small items exist is decided by <a href="#materials-file">a second file</a>, because items are created before the game reads normal settings.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Values</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>Turns the changed drops on or off. The small items and their recipes stay in the game.</td></tr>
+</tbody></table></div>
+<h2 id="drops">Drops</h2>
+<p>These are in the <code>drops</code> section and apply at once.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Values</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>minAmount</code></td><td><code>1</code></td><td>0 to 64</td><td>Fewest nuggets, shards or pebbles for each normal item the block would have dropped.</td></tr>
+<tr><td><code>maxAmount</code></td><td><code>4</code></td><td>0 to 64</td><td>Most nuggets, shards or pebbles for each normal item the block would have dropped. If it is lower than <code>minAmount</code>, <code>minAmount</code> is used.</td></tr>
+<tr><td><code>otherDrops</code></td><td><code>0.33</code></td><td>0.0 to 1.0</td><td>Share that is left of ore drops without a small item, such as redstone and lapis. At least 1 item always drops, and 1.0 changes nothing.</td></tr>
+<tr><td><code>metals</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>Metal ores drop nuggets.</td></tr>
+<tr><td><code>gems</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>Gem ores drop shards.</td></tr>
+<tr><td><code>stones</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>Natural stone drops pebbles.</td></tr>
+<tr><td><code>unknownStones</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>Natural stone of other mods without a pebble of its own drops stone pebbles.</td></tr>
+<tr><td><code>silkTouchKeepsBlocks</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>Tools with Silk Touch still drop the whole block.</td></tr>
+<tr><td><code>onlyPlayers</code></td><td><code>false</code></td><td><code>true</code>, <code>false</code></td><td>Only change what players mine. Otherwise machines that use a tool follow the same rules.</td></tr>
+</tbody></table></div>
+<h2 id="strength">Mining strength</h2>
+<p>These are in the <code>strength</code> section and apply at once.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Values</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>tierMargin</code></td><td><code>0</code></td><td>0 to 10</td><td>How many levels above the needed one a tool may be and still count as barely strong enough. 0 means exactly the needed level.</td></tr>
+<tr><td><code>speedBreaksTies</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>Tools that can mine everything count as one level stronger when they are faster than diamond. This is what sets netherite apart.</td></tr>
+</tbody></table></div>
+<h2 id="recipes">Recipes</h2>
+<p>These are in the <code>recipes</code> section. Use <code>/reload</code> or restart the world after a change. The recipes between small and full items are always there.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Values</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>pebbleArrows</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>A pebble, a stick and a feather make 1 arrow.</td></tr>
+<tr><td><code>pebbleButtons</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>4 pebbles in a square make a button.</td></tr>
+<tr><td><code>pebbleMixing</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>Pebbles mix into andesite, diorite and granite pebbles.</td></tr>
+<tr><td><code>pebbleSlabs</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>5 pebbles make a slab.</td></tr>
+<tr><td><code>nuggetCrafts</code></td><td><code>true</code></td><td><code>true</code>, <code>false</code></td><td>Chains from iron nuggets, lightning rods from copper nuggets.</td></tr>
+</tbody></table></div>
+<h2 id="materials-file">Materials file</h2>
+<p><code>config/ffminingnuggets-materials.json</code> is read once when the game starts. Restart the game after a change, and use the same file on the server and all clients. Removing a material also removes its small item from existing worlds.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>generateMetals</code></td><td><code>true</code></td><td>Look for metals of other mods.</td></tr>
+<tr><td><code>generateGems</code></td><td><code>true</code></td><td>Look for gems of other mods.</td></tr>
+<tr><td><code>generateStones</code></td><td><code>true</code></td><td>Look for the stones in <code>stoneNames</code>.</td></tr>
+<tr><td><code>exclude</code></td><td><code>[]</code></td><td>Names of materials that get no small item and keep their normal drops, such as <code>tin</code>. This works for the built-in ones too.</td></tr>
+<tr><td><code>notGems</code></td><td>Coal, redstone, sulfur and similar</td><td>Names that have an ore but are not gems.</td></tr>
+<tr><td><code>stoneNames</code></td><td>Limestone, marble, slate and similar</td><td>Ids, without the mod name, of modded stone that gets a pebble.</td></tr>
+<tr><td><code>add</code></td><td><code>[]</code></td><td>Your own materials, see below. They replace a found material of the same name.</td></tr>
+</tbody></table></div>
+<p>An entry in <code>add</code> has a <code>name</code> (lowercase letters, digits and underscores), a <code>kind</code> (<code>metal</code>, <code>gem</code> or <code>stone</code>), the <code>full</code> item that nine small ones make, and optionally <code>drops</code>, the items that are replaced. Without <code>drops</code>, a metal uses its raw items and ores, and a gem or stone uses <code>full</code>.</p>
+<pre><code class="language-json">{
+  "add": [
+    {
+      "name": "moonstone",
+      "kind": "gem",
+      "full": "examplemod:polished_moonstone",
+      "drops": ["examplemod:rough_moonstone"]
+    }
+  ]
+}</code></pre>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

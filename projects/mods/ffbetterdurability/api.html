@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modding API — FFBetterDurability — Fyxe's Mod Wiki</title>
+<meta name="description" content="DurabilityApi: stage, stat multiplier and broken checks for other mods.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFBetterDurability</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<p class="lead">Attributes, mining speed, vanilla-style arrows and right clicks are handled for you. Use the API for anything of your own that should get worse with wear, such as a gun's damage or a jetpack's thrust.</p>
+<h2 id="getting-started">Getting started</h2>
+<p>Package: <code>com.fyxe.ffbetterdurability.api</code>. Artifacts are built per target as <code>com.fyxe.ffbetterdurability:ffbetterdurability-&lt;minecraft&gt;-&lt;loader&gt;:<span data-project-code="version">0.1.0</span></code>, for example <code>ffbetterdurability-1.21.1-neoforge</code>. The mod is not published yet. Check that it is loaded before calling it if your integration is optional.</p>
+<h2 id="durabilityapi">DurabilityApi</h2>
+<p>All methods are static, take an <code>ItemStack</code> and work on both sides. While the mod is off for a stack, everything reports a perfect item.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>Optional&lt;String&gt; stageId(ItemStack stack)</code></td><td>Id of the stack's stage, such as <code>pristine</code> or <code>broken</code>. Empty for items without stages.</td></tr>
+<tr><td><code>double statMultiplier(ItemStack stack, String stat)</code></td><td>Share of a stat the stack keeps at its stage, for example 0.75.</td></tr>
+<tr><td><code>boolean isBroken(ItemStack stack)</code></td><td>Whether the stack has no durability left but stayed in the inventory.</td></tr>
+<tr><td><code>boolean areAbilitiesStopped(ItemStack stack)</code></td><td>Whether the stack is broken and should not do anything special. Check it where your item's ability starts.</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-java">import com.fyxe.ffbetterdurability.api.DurabilityApi;
+
+float thrust(ItemStack jetpack)
+{
+    if (DurabilityApi.areAbilitiesStopped(jetpack)) return 0;
+    return (float) (BASE_THRUST * DurabilityApi.statMultiplier(jetpack, &quot;mymod:thrust&quot;));
+}
+</code></pre>
+<h2 id="your-own-stat-keys">Your own stat keys</h2>
+<p>Pass a vanilla key such as <code>attack_damage</code>, <code>mining_speed</code> or <code>ranged</code>, another attribute's name, or a key of your own such as <code>mymod:thrust</code>. See <a href="datapacks.html#stat-keys">Stat keys</a>. Your own keys fall under the config option <code>affectOther</code>, and datapacks can adjust them like any other stat:</p>
+<pre><code class="language-json">{
+  &quot;items&quot;: [&quot;mymod:jetpack&quot;],
+  &quot;stats&quot;: { &quot;mymod:thrust&quot;: 0.5 }
+}
+</code></pre>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

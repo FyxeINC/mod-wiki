@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datapacks — FFBetterDurability — Fyxe's Mod Wiki</title>
+<meta name="description" content="Stage sets, item profiles, stat keys and examples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFBetterDurability</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<h2 id="datapacks">Datapacks</h2>
+<p>Two kinds of files control the mod: <strong>stage sets</strong> describe the stages, and <strong>item profiles</strong> say what applies to which items. Both work the same on every supported version and loader. Use <code>/reload</code> after changing them. The server's files are sent to the clients.</p>
+<div class="table-wrap"><table><thead><tr><th>Folder</th><th>Holds</th></tr></thead><tbody>
+<tr><td><code>data/&lt;namespace&gt;/ffbetterdurability/stage_sets/&lt;name&gt;.json</code></td><td>A stage set with the id <code>&lt;namespace&gt;:&lt;name&gt;</code></td></tr>
+<tr><td><code>data/&lt;namespace&gt;/ffbetterdurability/items/&lt;name&gt;.json</code></td><td>An item profile</td></tr>
+</tbody></table></div>
+<h2 id="stage-sets">Stage sets</h2>
+<p>Items use the set <code>ffbetterdurability:default</code> unless a profile picks another. To replace the default stages for everything, add your own file at <code>data/ffbetterdurability/ffbetterdurability/stage_sets/default.json</code>.</p>
+<p>A file has one field, <code>stages</code>, a list in any order. Each stage takes:</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>required</td><td>Short name used by other mods through the API, such as <code>worn</code>.</td></tr>
+<tr><td><code>name</code></td><td>required</td><td>A translation key, or plain text to show as it is.</td></tr>
+<tr><td><code>color</code></td><td><code>"#AAAAAA"</code></td><td>Color of the tooltip line, as <code>#RRGGBB</code>.</td></tr>
+<tr><td><code>min_durability</code></td><td><code>0</code></td><td>Share of durability left (0 to 1) from which this stage applies.</td></tr>
+<tr><td><code>broken</code></td><td><code>false</code></td><td>Marks the stage of an item with no durability left. It ignores <code>min_durability</code>.</td></tr>
+<tr><td><code>stats</code></td><td><code>1</code></td><td>Share of the normal stats the item keeps, 0 to 10. 1 is unchanged.</td></tr>
+<tr><td><code>stat_overrides</code></td><td>none</td><td>The same for single stats, by <a href="#stat-keys">stat key</a>.</td></tr>
+<tr><td><code>wear</code></td><td><code>0</code></td><td>Strength of the wear texture, 0 (none) to 1.</td></tr>
+<tr><td><code>wear_color</code></td><td>a dark brown</td><td>Color of the wear texture, as <code>#RRGGBB</code>.</td></tr>
+</tbody></table></div>
+<p>The default set is Pristine (full durability, 100% stats), Good (75%, 100%), Worn (50%, 90%), Damaged (25%, 75%), Failing (anything above zero, 60%) and Broken (35%).</p>
+<h3 id="example-a-custom-stage-set">Example: a custom stage set</h3>
+<p>Save this as <code>data/mypack/ffbetterdurability/stage_sets/brittle.json</code>. Its id is <code>mypack:brittle</code>.</p>
+<pre><code class="language-json">{
+  &quot;stages&quot;: [
+    { &quot;id&quot;: &quot;fine&quot;, &quot;name&quot;: &quot;Fine&quot;, &quot;color&quot;: &quot;#6FCF5B&quot;, &quot;min_durability&quot;: 0.5 },
+    {
+      &quot;id&quot;: &quot;cracked&quot;,
+      &quot;name&quot;: &quot;Cracked&quot;,
+      &quot;color&quot;: &quot;#F2994A&quot;,
+      &quot;min_durability&quot;: 0.0,
+      &quot;stats&quot;: 0.7,
+      &quot;stat_overrides&quot;: { &quot;mining_speed&quot;: 0.5 },
+      &quot;wear&quot;: 0.4,
+      &quot;wear_color&quot;: &quot;#4A3526&quot;
+    },
+    {
+      &quot;id&quot;: &quot;shattered&quot;,
+      &quot;name&quot;: &quot;Shattered&quot;,
+      &quot;color&quot;: &quot;#C0392B&quot;,
+      &quot;broken&quot;: true,
+      &quot;stats&quot;: 0.2,
+      &quot;wear&quot;: 0.8,
+      &quot;wear_color&quot;: &quot;#241712&quot;
+    }
+  ]
+}
+</code></pre>
+<h2 id="item-profiles">Item profiles</h2>
+<p>Only <code>items</code> is required, so a small file can change one thing and leave the rest alone.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>items</code></td><td>required</td><td>List of item ids, <code>#tags</code> or <code>namespace:*</code>.</td></tr>
+<tr><td><code>priority</code></td><td><code>0</code></td><td>Higher wins when several files set the same field.</td></tr>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td><code>false</code> makes the mod leave these items alone.</td></tr>
+<tr><td><code>stage_set</code></td><td><code>ffbetterdurability:default</code></td><td>Id of the stage set. Write the namespace. An unknown id falls back to the default set.</td></tr>
+<tr><td><code>durability_multiplier</code></td><td><code>1</code></td><td>0.01 to 1000. Multiplies the config's <code>durabilityMultiplier</code>.</td></tr>
+<tr><td><code>can_break</code></td><td>from config</td><td><code>true</code> lets the item break, <code>false</code> keeps it. The config's item lists win over it, and with <code>preventBreaking</code> off everything breaks. See <a href="configuration.html#which-items-break">which items break</a>.</td></tr>
+<tr><td><code>wrong_use_multiplier</code></td><td>from config</td><td>0 to 1000. Durability loss when the item is used for the <a href="#wrong-task-tags">wrong task</a>. The config's <code>wrongUseItems</code> wins over it.</td></tr>
+<tr><td><code>max_durability_growth</code></td><td>from config</td><td>0 to 1000. Total durability gained for each point lost, 0 for none. The config's <code>growthCap</code> still applies.</td></tr>
+<tr><td><code>repair_materials</code></td><td>see below</td><td>List of item ids, <code>#tags</code> or <code>namespace:*</code> that <a href="index.html#repairs">repair the item</a> in a crafting grid and an anvil. An empty list turns crafting repairs off for it; anvils keep the material the item takes anyway. The config's <code>repairMaterials</code> wins over it.</td></tr>
+<tr><td><code>crafting_repair_amount</code></td><td>from config</td><td>0 to 1. Share of the durability one piece gives back in a crafting grid, 0 for no crafting repairs.</td></tr>
+<tr><td><code>crafting_repair_limit</code></td><td>from config</td><td>0 to 1. A crafting grid repairs the item up to this share.</td></tr>
+<tr><td><code>broken_use</code></td><td><code>"auto"</code></td><td><code>auto</code> stops everything except bows, crossbows, tridents and similar ranged weapons, <code>allow</code> keeps abilities, <code>block</code> stops them all. Ignored while <code>brokenStopsAbilities</code> is off.</td></tr>
+<tr><td><code>stats</code></td><td>none</td><td>How strongly stages affect each <a href="#stat-keys">stat</a>: 0 not at all, 1 normally, 2 twice as much (0 to 10). <code>*</code> covers the rest.</td></tr>
+<tr><td><code>show_stage</code></td><td><code>true</code></td><td>Whether the tooltip shows the stage.</td></tr>
+<tr><td><code>wear_texture</code></td><td>none</td><td>Object with optional <code>enabled</code>, <code>strength</code> (0 to 10, multiplies the stage's <code>wear</code>) and <code>color</code> (replaces the stage's <code>wear_color</code>).</td></tr>
+</tbody></table></div>
+<p>The mod ships a few profiles with priority -1000, so any other file can override them. <code>ffbetterdurability:elytra_and_shields</code> sets <code>can_break</code> to <code>false</code> for elytra, shields and the common shield tags. <code>repair_bows</code>, <code>repair_fishing_rods</code>, <code>repair_flint_and_steel</code>, <code>repair_brush</code>, <code>repair_shears</code> and <code>repair_trident</code> set <code>repair_materials</code>.</p>
+<p>Without <code>repair_materials</code>, a crafting grid takes the item's own anvil material, unless that is an ingot or a gem. Add other materials that should need an anvil to the item tag <code>ffbetterdurability:not_for_crafting_repairs</code>. Materials you list work in any case.</p>
+<h3 id="merging">Merging</h3>
+<p>When several files match one item they are merged field by field. Each field comes from the file with the highest <code>priority</code> that sets it, and ties go by file id (the first one alphabetically wins). <code>stats</code> merges per key, and the fields inside <code>wear_texture</code> merge one by one too. A stat that is named in any matching file is used before <code>*</code>.</p>
+<h3 id="example-a-whole-mod">Example: a whole mod</h3>
+<p><code>data/mypack/ffbetterdurability/items/somemod.json</code> gives everything from one mod 50% more durability and half the stat loss.</p>
+<pre><code class="language-json">{
+  &quot;items&quot;: [&quot;somemod:*&quot;],
+  &quot;durability_multiplier&quot;: 1.5,
+  &quot;stats&quot;: { &quot;*&quot;: 0.5 }
+}
+</code></pre>
+<h3 id="example-one-item-with-its-own-stages-and-wear">Example: one item with its own stages and wear</h3>
+<p><code>data/mypack/ffbetterdurability/items/netherite_sword.json</code> uses the set from above, never lowers the sword's attack speed and gives it a stronger purple wear texture.</p>
+<pre><code class="language-json">{
+  &quot;items&quot;: [&quot;minecraft:netherite_sword&quot;],
+  &quot;priority&quot;: 10,
+  &quot;stage_set&quot;: &quot;mypack:brittle&quot;,
+  &quot;stats&quot;: { &quot;attack_speed&quot;: 0 },
+  &quot;wear_texture&quot;: { &quot;color&quot;: &quot;#3B1F4A&quot;, &quot;strength&quot;: 1.5 }
+}
+</code></pre>
+<h2 id="wrong-task-tags">Wrong task tags</h2>
+<p>Two item tags decide what counts as the wrong task. Add items of other mods to them as usual.</p>
+<div class="table-wrap"><table><thead><tr><th>Item tag</th><th>Holds</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>ffbetterdurability:not_for_attacking</code></td><td>Pickaxes, shovels, hoes</td><td>Hitting something is the wrong task. Items that are also in <code>#minecraft:swords</code> or <code>#minecraft:axes</code> never count.</td></tr>
+<tr><td><code>ffbetterdurability:not_for_mining</code></td><td>Swords, spears, tridents, maces</td><td>Every block the item is not fast at is the wrong one. For all other items only blocks that have another right tool are.</td></tr>
+</tbody></table></div>
+<h2 id="stat-keys">Stat keys</h2>
+<p>A stat key is an attribute id without <code>minecraft:</code>, <code>generic.</code> and <code>player.</code>, so one file works on every version. Attributes of other mods keep their namespace.</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>attack_damage</code>, <code>attack_speed</code></td><td>Weapon stats</td></tr>
+<tr><td><code>armor</code>, <code>armor_toughness</code>, <code>knockback_resistance</code></td><td>Armor stats</td></tr>
+<tr><td><code>mining_speed</code></td><td>How fast a tool mines</td></tr>
+<tr><td><code>ranged</code></td><td>Power of arrows, bolts and thrown tridents</td></tr>
+<tr><td><code>somemod:some_attribute</code></td><td>An attribute added by another mod</td></tr>
+<tr><td><code>*</code></td><td>In a profile's <code>stats</code> only: every stat not named</td></tr>
+</tbody></table></div>
+<h2 id="how-the-numbers-combine">How the numbers combine</h2>
+<p>The share of a stat an item keeps is:</p>
+<pre><code class="language-text">max(minimumStats, 1 + (stage share - 1) x profile strength x penaltyStrength)
+</code></pre>
+<p>The stage share is the stage's <code>stat_overrides</code> entry for that stat, or its <code>stats</code>. For example, a Damaged item (0.75) with a profile strength of 2 keeps 1 + (0.75 - 1) x 2 = 0.5 of the stat. The config's <code>affect...</code> switches can turn a whole group of stats off.</p>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

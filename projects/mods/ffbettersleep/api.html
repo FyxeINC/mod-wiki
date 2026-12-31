@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modding API — FF Better Sleep — Fyxe's Mod Wiki</title>
+<meta name="description" content="Java API of FF Better Sleep: sleep score, streak, recovery multiplier and own measures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FF Better Sleep</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<p>This guide describes the public API in the current source version <code>0.1.0</code>, package <code>com.fyxe.ffbettersleep.api</code>.</p>
+<h2 id="using-the-api">Using the API</h2>
+<p>Each target is published to the Fyxe Gitea Maven registry (or a sibling local publication) as <code>com.fyxe.ffbettersleep:ffbettersleep-&lt;minecraft&gt;-&lt;loader&gt;:&lt;version&gt;</code>. Compile against it without bundling it, since players install FF Better Sleep separately.</p>
+<pre><code class="language-kotlin">// NeoForge
+compileOnly(&quot;com.fyxe.ffbettersleep:ffbettersleep-1.21.1-neoforge:0.1.0&quot;)
+// Fabric before 26.1
+modCompileOnly(&quot;com.fyxe.ffbettersleep:ffbettersleep-1.21.1-fabric:0.1.0&quot;)</code></pre>
+<p>For an optional integration, declare <code>ffbettersleep</code> as optional in your loader metadata and keep every reference to it in a class that is only loaded when the mod is installed. Call the API on the server thread only.</p>
+<h2 id="better-sleep-api">BetterSleepAPI</h2>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>double score(ServerPlayer)</code></td><td>How well the player sleeps, or would sleep where they stand, from -100 to 100.</td></tr>
+<tr><td><code>int streak(ServerPlayer)</code></td><td>Nights slept in a row.</td></tr>
+<tr><td><code>double recoveryMultiplier(ServerPlayer)</code></td><td>What to multiply the recovery of a full night with: the <code>recovery</code> of the <a href="datapacks.html#tiers">tier</a>, by default 1 for ordinary sleep, less for bad and more for good. 1 when <code>enabled</code> or <code>scaleRecovery</code> is off. Ask while the player wakes up, before they have left the bed.</td></tr>
+<tr><td><code>void registerMeasure(String, Measures.Measure)</code></td><td>Adds a measure that sleep factors can name. Call it while your mod loads.</td></tr>
+</tbody></table></div>
+<pre><code class="language-java">// While the player wakes up from a full night, still in bed.
+double restored = baseRestored * BetterSleepAPI.recoveryMultiplier(player);</code></pre>
+<h2 id="own-measures">Own measures</h2>
+<p><code>Measures.Measure</code> (<code>com.fyxe.ffbettersleep.sleep</code>) is called with a <code>SleepContext</code> (the <code>player</code>, the <code>level</code>, the bed position <code>pos</code> and <code>room()</code>) and the <code>SleepFactor</code> that asks. Return the amount, or an empty <code>OptionalDouble</code> to leave the factor out tonight. Start the name with your mod id so it does not collide with another measure.</p>
+<pre><code class="language-java">BetterSleepAPI.registerMeasure(&quot;yourmod:in_water&quot;,
+        (context, factor) -&gt; OptionalDouble.of(context.player.isInWater() ? 1 : 0));</code></pre>
+<p>A measure has no points of its own. Ship a <a href="datapacks.html#factors">factor</a> with it, for example <code>data/yourmod/ffbettersleep/factors/in_water.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;measure&quot;: &quot;yourmod:in_water&quot;,
+  &quot;points&quot;: -10
+}</code></pre>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

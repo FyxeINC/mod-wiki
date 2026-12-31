@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview — FFItemUpgradePaths — Fyxe's Mod Wiki</title>
+<meta name="description" content="Armor and tools are upgraded from the tier before them instead of being crafted from scratch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFItemUpgradePaths</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<h2 id="overview">Overview</h2>
+<p>Armor and tools are no longer crafted from scratch. You improve the ones you already have, all the way from wood and leather to netherite.</p>
+<figure class="figure figure--todo"><div class="figure__todo">An anvil screen with an enchanted golden pickaxe in the first slot, three diamonds in the second slot and an enchanted diamond pickaxe as the result.</div></figure>
+<p>This page describes the default settings. See <a href="configuration.html">Configuration</a> to change them.</p>
+<h2 id="upgrade-paths">Upgrade paths</h2>
+<p>Leather armor and wooden tools are crafted as usual. Everything after that is an upgrade of the same kind of item, so a sword becomes a better sword and boots become better boots.</p>
+<div class="table-wrap"><table><thead><tr><th>To get</th><th>Upgrade from</th><th>Where</th></tr></thead><tbody>
+<tr><td>Stone tools and weapons</td><td>Wood</td><td>Crafting table</td></tr>
+<tr><td>Copper gear (optional stop)</td><td>Stone tools, leather armor</td><td>Anvil</td></tr>
+<tr><td>Iron gear</td><td>Stone tools, leather armor or copper</td><td>Anvil</td></tr>
+<tr><td>Gold gear</td><td>Stone tools, leather armor or copper</td><td>Anvil</td></tr>
+<tr><td>Diamond gear</td><td>Iron or gold</td><td>Anvil</td></tr>
+<tr><td>Netherite gear</td><td>Diamond</td><td>Smithing table, as in vanilla</td></tr>
+</tbody></table></div>
+<p>To change which tier leads to which, or to make a tier craftable again, use <a href="configuration.html#paths"><code>tierPaths</code></a>.</p>
+<p>Copper gear and spears only exist in newer versions of the game, so they are part of the paths from Minecraft 1.21.11 on. Everything else works the same on every supported version and loader.</p>
+<p>Gold and diamonds are still mined with an iron pickaxe, which can become a diamond one itself. Gear you find or trade for is not changed, and neither are bows, shields, shears and other items without tiers.</p>
+<h2 id="where-to-upgrade">Where to upgrade</h2>
+<ul>
+<li><strong>Crafting table:</strong> put the old item and the material in the grid, in any arrangement.</li>
+<li><strong>Anvil:</strong> put the old item in the first slot and the material in the second. It costs no experience levels. Renaming the item in the same step costs one level.</li>
+<li><strong>Smithing table:</strong> netherite upgrades work exactly as in vanilla.</li>
+</ul>
+<p>Anvil upgrades are not recipes, so recipe viewers such as JEI do not list them. Use the tooltip below instead.</p>
+<h2 id="costs">What it costs and what you keep</h2>
+<p>An upgrade takes the same materials as the normal recipe of the new item, without the sticks. A diamond pickaxe upgrade costs three diamonds.</p>
+<p>Enchantments, names and armor trims come along. A half worn item is still half worn after the upgrade. Netherite upgrades at the smithing table work as in vanilla. Dyed leather loses its color when it becomes metal.</p>
+<p>Upgrading wears an anvil down a little more slowly than other anvil work.</p>
+<h2 id="tooltip">Upgrade tooltip</h2>
+<p>Hold Shift over an item to see what it can become, what it is made from, how much material that takes and where to do it. Netherite upgrades are not listed.</p>
+<h2 id="advancements">Advancements</h2>
+<p>Eight advancements show the way, from the first wooden tool to netherite.</p>
+<div class="table-wrap"><table><thead><tr><th>Advancement</th><th>How to get it</th></tr></thead><tbody>
+<tr><td>Humble Beginnings</td><td>Craft a wooden tool or leather armor</td></tr>
+<tr><td>Set in Stone</td><td>Upgrade an item at the crafting table</td></tr>
+<tr><td>Strike the Iron</td><td>Upgrade an item in an anvil</td></tr>
+<tr><td>The Golden Path</td><td>Upgrade something to gold</td></tr>
+<tr><td>Worth the Wait</td><td>Upgrade iron or golden gear to diamond</td></tr>
+<tr><td>End of the Path</td><td>Upgrade diamond gear to netherite at a smithing table</td></tr>
+<tr><td>Sentimental Value</td><td>Upgrade an enchanted or named item</td></tr>
+<tr><td>Old Scratches</td><td>Upgrade an item that is at least half worn</td></tr>
+</tbody></table></div>
+<h2 id="compatibility">Compatibility</h2>
+<p>Armor and tools from other mods join in without any setup. A modded item is placed behind the strongest tier that it beats by at least 10 percent in maximum durability, and its upgrade costs what its own recipe did. An item that does not fit anywhere keeps its normal recipe.</p>
+<p>This works for swords, shovels, pickaxes, axes, hoes, spears and the four armor pieces. Datapacks and mods can place gear more precisely; see <a href="datapacks.html">Datapacks</a>.</p>
+<p>With <a href="../ffitemraritymodifiers/index.html">FF Item Rarity Modifiers</a> installed, an upgraded item keeps its rarity.</p>
+<h2 id="configuration">Configuration</h2>
+<p>Settings are in <code>config/ffitemupgradepaths-common.toml</code>. You can change the paths, costs, anvil wear, what carries over and when the tooltip shows. Every option is listed on <a href="configuration.html">Configuration</a>. There are no commands.</p>
+<h2 id="for-mod-developers">For mod developers</h2>
+<p>There is no Java modding API. Mods can ship the same <a href="datapacks.html">data files</a> as datapacks to place their own gear.</p>
+<h2 id="requirements-and-source-version">Requirements and source version</h2>
+<div class="table-wrap"><table><thead><tr><th>Minecraft</th><th>Loader</th><th>Requires</th></tr></thead><tbody>
+<tr><td>1.20.1</td><td>Fabric</td><td>Fabric Loader 0.14.21 or newer and Fabric API</td></tr>
+<tr><td>1.20.1</td><td>Forge</td><td>Forge 47.1 or newer</td></tr>
+<tr><td>1.20.6</td><td>Fabric</td><td>Fabric Loader 0.15.11 or newer and Fabric API</td></tr>
+<tr><td>1.20.6</td><td>NeoForge</td><td>NeoForge 20.6.141 or newer</td></tr>
+<tr><td>1.21.1</td><td>Fabric</td><td>Fabric Loader 0.16.1 or newer and Fabric API</td></tr>
+<tr><td>1.21.1</td><td>NeoForge</td><td>NeoForge 21.1.211 or newer</td></tr>
+<tr><td>1.21.11</td><td>Fabric</td><td>Fabric Loader 0.18.0 or newer and Fabric API</td></tr>
+<tr><td>1.21.11</td><td>NeoForge</td><td>NeoForge 21.11.45 or newer</td></tr>
+<tr><td>26.1</td><td>Fabric</td><td>Fabric Loader 0.18.4 or newer and Fabric API</td></tr>
+<tr><td>26.1</td><td>NeoForge</td><td>NeoForge 26.1.0.19-beta or newer</td></tr>
+<tr><td>26.1.1</td><td>Fabric</td><td>Fabric Loader 0.18.5 or newer and Fabric API</td></tr>
+<tr><td>26.1.1</td><td>NeoForge</td><td>NeoForge 26.1.1.15-beta or newer</td></tr>
+<tr><td>26.1.2</td><td>Fabric</td><td>Fabric Loader 0.19.2 or newer and Fabric API</td></tr>
+<tr><td>26.1.2</td><td>NeoForge</td><td>NeoForge 26.1.2.114 or newer</td></tr>
+<tr><td>26.2</td><td>Fabric</td><td>Fabric Loader 0.19.3 or newer and Fabric API</td></tr>
+<tr><td>26.2</td><td>NeoForge</td><td>NeoForge 26.2.0.88 or newer</td></tr>
+<tr><td>26.3</td><td>Fabric</td><td>Fabric Loader 0.19.5 or newer and Fabric API</td></tr>
+<tr><td>26.3</td><td>NeoForge</td><td>NeoForge 26.3.0.52-beta or newer</td></tr>
+</tbody></table></div>
+<p>Minecraft 26.x needs Java 25. NeoForge 26.1, 26.1.1 and 26.3 use beta builds.</p>
+<p>Source version: 0.1.0. Install it on both the server and the client. FFUtilities is bundled, so it needs no separate download.</p>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

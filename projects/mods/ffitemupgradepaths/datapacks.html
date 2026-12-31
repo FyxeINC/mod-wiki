@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datapacks — FFItemUpgradePaths — Fyxe's Mod Wiki</title>
+<meta name="description" content="Tier and upgrade files of FFItemUpgradePaths, with a steel example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFItemUpgradePaths</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<h2 id="overview">Overview</h2>
+<p>Datapacks can add whole tiers of gear, such as a set of steel equipment, and single upgrades between any two items. Mods can ship the same files to place their own gear. Changes load with <code>/reload</code>.</p>
+<p>There are two folders:</p>
+<div class="table-wrap"><table><thead><tr><th>Folder</th><th>Contains</th></tr></thead><tbody>
+<tr><td><code>data/&lt;namespace&gt;/ffitemupgradepaths/tiers/</code></td><td>Whole <a href="#tier-files">tiers</a> of gear.</td></tr>
+<tr><td><code>data/&lt;namespace&gt;/ffitemupgradepaths/upgrades/</code></td><td>Single <a href="#upgrade-files">upgrades</a>.</td></tr>
+</tbody></table></div>
+<p>Wherever a field takes an item, you can write an id (<code>minecraft:iron_axe</code>), a tag (<code>#c:ingots/steel</code>), a whole namespace (<code>examplemod:*</code>) or a list of these. Items of mods that are not installed match nothing.</p>
+<h2 id="tier-files">Tier files</h2>
+<p>A tier lists one item for each kind of gear. Its id is the file's namespace and name, so <code>data/examplepack/ffitemupgradepaths/tiers/steel.json</code> is <code>examplepack:steel</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>items</code></td><td>Required</td><td>Object that maps a kind of gear to its item. A kind is upgraded from the same kind in an earlier tier. The mod knows <code>sword</code>, <code>shovel</code>, <code>pickaxe</code>, <code>axe</code>, <code>hoe</code>, <code>spear</code>, <code>helmet</code>, <code>chestplate</code>, <code>leggings</code> and <code>boots</code>, and you can add your own.</td></tr>
+<tr><td><code>upgrades_from</code></td><td><code>[]</code></td><td>Ids of the tiers this one is upgraded from. Without any, the items keep their recipes.</td></tr>
+<tr><td><code>station</code></td><td>Decided by the material</td><td><code>crafting</code>, <code>anvil</code> or <code>smithing</code>.</td></tr>
+<tr><td><code>levels</code></td><td>The <code>anvilLevelCost</code> option</td><td>Experience levels at the anvil, 0 to 39.</td></tr>
+<tr><td><code>material</code></td><td>Materials of the normal recipe</td><td>Replaces the materials. The amount follows the usual recipes: sword 2, shovel 1, pickaxe 3, axe 3, hoe 2, spear 1, helmet 5, chestplate 8, leggings 7, boots 4, and 1 for other kinds.</td></tr>
+<tr><td><code>template</code></td><td>None</td><td>Smithing template, used by the smithing station.</td></tr>
+<tr><td><code>auto_place</code></td><td><code>true</code></td><td>Whether gear of other mods may be placed automatically behind this tier.</td></tr>
+<tr><td><code>optional</code></td><td><code>false</code></td><td>When other mods' gear is placed behind this tier, the tier before it is accepted too.</td></tr>
+</tbody></table></div>
+<h3 id="example-steel-tier">Example: a steel tier</h3>
+<p>This adds a full set of steel gear that is upgraded from iron at the anvil, for steel ingots and 3 experience levels. Replace the <code>examplemod</code> ids with those of your mod, and save it as <code>data/examplepack/ffitemupgradepaths/tiers/steel.json</code>.</p>
+<pre><code class="language-json">{
+  "items": {
+    "sword": "examplemod:steel_sword",
+    "shovel": "examplemod:steel_shovel",
+    "pickaxe": "examplemod:steel_pickaxe",
+    "axe": "examplemod:steel_axe",
+    "hoe": "examplemod:steel_hoe",
+    "helmet": "examplemod:steel_helmet",
+    "chestplate": "examplemod:steel_chestplate",
+    "leggings": "examplemod:steel_leggings",
+    "boots": "examplemod:steel_boots"
+  },
+  "upgrades_from": ["ffitemupgradepaths:iron"],
+  "station": "anvil",
+  "levels": 3,
+  "material": ["#c:ingots/steel", "#forge:ingots/steel"]
+}</code></pre>
+<p>The <code>material</code> list names both tag styles because Forge 1.20.1 mods use <code>#forge:</code> tags. A steel sword then costs 2 ingots and a chestplate 8.</p>
+<h2 id="upgrade-files">Upgrade files</h2>
+<p>An upgrade file describes one result and what it is made from. The file name is up to you.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>result</code></td><td>Required</td><td>The item you get. Every matching item gets this upgrade.</td></tr>
+<tr><td><code>from</code></td><td>Required</td><td>The item or items it is made from.</td></tr>
+<tr><td><code>materials</code></td><td>Materials of the normal recipe</td><td>List of <code>{"item": ..., "count": ...}</code> objects. <code>count</code> is 1 to 64 and defaults to 1.</td></tr>
+<tr><td><code>station</code></td><td>Decided by the material</td><td><code>crafting</code>, <code>anvil</code> or <code>smithing</code>.</td></tr>
+<tr><td><code>levels</code></td><td>The <code>anvilLevelCost</code> option</td><td>Experience levels at the anvil, 0 to 39.</td></tr>
+<tr><td><code>template</code></td><td>None</td><td>Smithing template, used by the smithing station.</td></tr>
+<tr><td><code>remove_recipes</code></td><td><code>true</code></td><td>Whether the normal crafting recipes of the result are removed. The <code>keepNormalRecipes</code> option keeps them regardless.</td></tr>
+</tbody></table></div>
+<h3 id="example-single-upgrade">Example: a single upgrade</h3>
+<p>This turns an iron axe into a warhammer at the anvil for 4 steel ingots and 5 levels. Save it as <code>data/examplepack/ffitemupgradepaths/upgrades/steel_warhammer.json</code>.</p>
+<pre><code class="language-json">{
+  "result": "examplemod:steel_warhammer",
+  "from": "minecraft:iron_axe",
+  "materials": [
+    { "item": ["#c:ingots/steel", "#forge:ingots/steel"], "count": 4 }
+  ],
+  "station": "anvil",
+  "levels": 5
+}</code></pre>
+<h2 id="which-upgrade-wins">Which upgrade wins</h2>
+<p>For each result item, the first of these that gives it a working upgrade wins:</p>
+<ol>
+<li>Lines of the <a href="configuration.html#own-upgrades"><code>upgrades</code></a> config option.</li>
+<li>Upgrade files.</li>
+<li>Tier files.</li>
+<li>Automatic placement of modded gear.</li>
+</ol>
+<p>Automatic placement only looks at craftable items from other mods that no tier lists. It puts them behind the strongest tier that they beat by at least 10 percent in maximum durability, including your datapack's tiers. Items that fit nowhere keep their normal recipes.</p>
+<p>The config's <code>excludedItems</code> are never changed.</p>
+<h2 id="stations-and-materials">Stations and materials</h2>
+<ul>
+<li>Without a <code>station</code>, an upgrade whose materials are all in <code>craftingTableMaterials</code> is made at the crafting table. Everything else uses the anvil, except a material that also repairs the older item: that goes to the crafting table, so the anvil can still repair with it.</li>
+<li>The anvil and smithing table hold one kind of material, so an upgrade with several materials goes to the crafting table. A single material that needs more than 8 grid slots moves to the anvil, and several materials that do not fit into the grid are skipped. A material that does not stack high enough for the anvil slot goes to the crafting table, too.</li>
+<li>A smithing upgrade takes one item of its material.</li>
+<li>If the same items in the same station already make another result, the later upgrade is skipped and its result keeps its normal recipe.</li>
+<li>An upgrade that cannot work, for example because its materials or earlier items do not exist, is skipped and the result keeps its normal recipe. For config lines and upgrade files the log says why.</li>
+<li>If nothing that an item upgrades from can be made, for example because a pack removed that recipe or two tiers point at each other, the item keeps its normal recipe as well. In a circle one of the items stays craftable. An item without a recipe that you name yourself, such as a trident, is fine.</li>
+<li>Recipes that need more than plain items, such as one certain potion, and items whose recipes make different variants stay as they are. To replace the first kind, list the <code>materials</code> yourself in an upgrade.</li>
+</ul>
+<h2 id="shipped-tiers">Shipped tiers</h2>
+<p>The mod's own tiers are in <code>data/ffitemupgradepaths/ffitemupgradepaths/tiers/</code>. To change one, ship a file at the same path, which replaces it.</p>
+<div class="table-wrap"><table><thead><tr><th>Tier</th><th>Upgraded from</th><th>Station</th><th>Settings</th></tr></thead><tbody>
+<tr><td><code>wood</code></td><td>Crafted as usual</td><td></td><td></td></tr>
+<tr><td><code>leather</code></td><td>Crafted as usual</td><td></td><td></td></tr>
+<tr><td><code>stone</code></td><td><code>wood</code></td><td>Crafting table</td><td></td></tr>
+<tr><td><code>copper</code></td><td><code>stone</code>, <code>leather</code></td><td>Anvil</td><td><code>optional</code></td></tr>
+<tr><td><code>iron</code></td><td><code>stone</code>, <code>leather</code>, <code>copper</code></td><td>Anvil</td><td></td></tr>
+<tr><td><code>gold</code></td><td><code>stone</code>, <code>leather</code>, <code>copper</code></td><td>Anvil</td><td><code>auto_place: false</code></td></tr>
+<tr><td><code>diamond</code></td><td><code>iron</code>, <code>gold</code></td><td>Anvil</td><td></td></tr>
+<tr><td><code>netherite</code></td><td>No upgrade of this mod; vanilla smithing applies</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>For example, this is the shipped iron tier:</p>
+<pre><code class="language-json">{
+  "items": {
+    "sword": "minecraft:iron_sword",
+    "shovel": "minecraft:iron_shovel",
+    "pickaxe": "minecraft:iron_pickaxe",
+    "axe": "minecraft:iron_axe",
+    "hoe": "minecraft:iron_hoe",
+    "spear": "minecraft:iron_spear",
+    "helmet": "minecraft:iron_helmet",
+    "chestplate": "minecraft:iron_chestplate",
+    "leggings": "minecraft:iron_leggings",
+    "boots": "minecraft:iron_boots"
+  },
+  "upgrades_from": [
+    "ffitemupgradepaths:stone",
+    "ffitemupgradepaths:leather",
+    "ffitemupgradepaths:copper"
+  ],
+  "station": "anvil"
+}</code></pre>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

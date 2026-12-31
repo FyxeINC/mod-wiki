@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuration — FFBetterDurability — Fyxe's Mod Wiki</title>
+<meta name="description" content="Common and client options with defaults and ranges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("wiki-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+</head>
+<body>
+<div data-site-header></div>
+<div class="layout"><aside class="sidebar" data-project-sidebar></aside><main class="content">
+<div data-site-breadcrumb></div>
+<div class="mod-meta"><img class="mod-meta__icon" data-project-icon alt=""><div class="mod-meta__body"><span class="status-pill" data-project-status></span><h3 data-project-name>FFBetterDurability</h3><p class="mod-meta__tagline" data-project-tagline></p><div class="platform-tags" data-project-tags></div><div class="badge-row"><img data-project-badge="downloads"></div><div class="mod-meta__actions"><a class="btn btn--modrinth" data-project-link="modrinth" target="_blank" rel="noopener">Modrinth &#8599;</a><a class="btn btn--curseforge" data-project-link="curseforge" target="_blank" rel="noopener">CurseForge &#8599;</a><a class="btn btn--github" data-project-link="github" target="_blank" rel="noopener">Source &#8599;</a></div></div></div>
+<h2 id="configuration">Configuration</h2>
+<p>There is one file for gameplay and one for looks. Edit them by hand, or use the config screen where there is one: NeoForge 1.21 and newer, and Fabric 1.21.1 and newer with Mod Menu. Forge 1.20.1 and Minecraft 1.20.6 have none. The mod has no commands.</p>
+<h2 id="common-options">Common options</h2>
+<p>File: <code>config/ffbetterdurability-common.toml</code>. The server's values count and are sent to the clients. Changes apply within about a second, though items you already have equipped get their new attribute values when the item changes.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Range</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td></td><td>Turns the mod's features on or off.</td></tr>
+<tr><td><code>durabilityMultiplier</code></td><td><code>1.2</code></td><td>0.01 to 1000</td><td>Multiplies the <strong>total</strong> durability of every item, bonuses of other mods included. 1.2 is 20% more.</td></tr>
+<tr><td><code>preventBreaking</code></td><td><code>true</code></td><td></td><td>Lets items stay in the inventory at 0 durability. Off: every item breaks as in vanilla, whatever the options below and datapacks say.</td></tr>
+<tr><td><code>breakUnenchantable</code></td><td><code>true</code></td><td></td><td>Items an enchanting table refuses still break, such as flint and steel, shears and brushes. Elytra and shields are kept by the built-in datapack.</td></tr>
+<tr><td><code>neverBreakItems</code></td><td><code>[]</code></td><td>item id, <code>#tag</code> or <code>namespace:*</code></td><td>Items that never break. Beats <code>alwaysBreakItems</code> and datapacks.</td></tr>
+<tr><td><code>alwaysBreakItems</code></td><td><code>[]</code></td><td>item id, <code>#tag</code> or <code>namespace:*</code></td><td>Items that break as in vanilla. Beats datapacks.</td></tr>
+<tr><td><code>levelSlowsWear</code></td><td><code>true</code></td><td></td><td>Items lose durability more slowly the higher the experience level of the player using or wearing them.</td></tr>
+<tr><td><code>wearReductionPerLevel</code></td><td><code>0.01</code></td><td>0 to 1</td><td>Share of the durability loss saved per level. 0.01 at level 30 is 30% less. At most 90% is saved.</td></tr>
+<tr><td><code>wearLevelCap</code></td><td><code>50</code></td><td>0 to 1000</td><td>Levels above this one save nothing more.</td></tr>
+<tr><td><code>growWithUse</code></td><td><code>true</code></td><td></td><td>Durability that items lose slowly raises their total. It shows after a repair.</td></tr>
+<tr><td><code>growthPerPointLost</code></td><td><code>0.05</code></td><td>0 to 1000</td><td>Total durability gained for each point lost. 0.05 is one point for every 20 lost.</td></tr>
+<tr><td><code>growthCap</code></td><td><code>0.5</code></td><td>0 to 1000</td><td>The most an item can gain, as a share of its total durability. 0.5 is up to 50% more.</td></tr>
+<tr><td><code>wrongUseMultiplier</code></td><td><code>2.0</code></td><td>0 to 1000</td><td>Durability loss of items used for the <a href="index.html#wear-and-growth">wrong task</a>. 2 is twice as much, 1 changes nothing.</td></tr>
+<tr><td><code>wrongUseItems</code></td><td><code>[]</code></td><td><code>item=multiplier</code></td><td>Own multipliers for single items, tags or mods, such as <code>minecraft:golden_shovel=4</code> or <code>#minecraft:swords=1.5</code>. The first match counts. Beats datapacks.</td></tr>
+<tr><td><code>craftingRepairs</code></td><td><code>true</code></td><td></td><td>Items can be repaired in a crafting grid with <a href="index.html#repairs">simple materials</a>.</td></tr>
+<tr><td><code>craftingRepairAmount</code></td><td><code>0.25</code></td><td>0.01 to 1</td><td>Share of the durability that one piece gives back in a crafting grid. Anvils always use 25%.</td></tr>
+<tr><td><code>craftingRepairLimit</code></td><td><code>0.75</code></td><td>0 to 1</td><td>A crafting grid repairs items up to this share. <code>1</code> repairs them completely.</td></tr>
+<tr><td><code>anvilRepairs</code></td><td><code>true</code></td><td></td><td>Anvils take the simple materials too, on top of what they take anyway, such as string for bows.</td></tr>
+<tr><td><code>repairMaterials</code></td><td><code>[]</code></td><td><code>item=material</code></td><td>Own materials, where both sides are an item, <code>#tag</code> or <code>namespace:*</code>, such as <code>minecraft:bow=minecraft:string</code>. Several entries for an item add up. They replace what datapacks and the mod itself give the item, and metal works in a crafting grid if you list it here.</td></tr>
+<tr><td><code>brokenStopsAbilities</code></td><td><code>true</code></td><td></td><td>Broken items cannot block, glide, shear, light fires, fish and so on until repaired.</td></tr>
+<tr><td><code>penaltyStrength</code></td><td><code>1.0</code></td><td>0 to 10</td><td>How strongly the stages change stats: 0 not at all, 1 as the datapacks say, 2 twice as much.</td></tr>
+<tr><td><code>minimumStats</code></td><td><code>0.05</code></td><td>0.01 to 1</td><td>Share of its normal stats an item always keeps, whatever the other settings say.</td></tr>
+<tr><td><code>affectAttack</code></td><td><code>true</code></td><td></td><td>Stages change attack damage and attack speed (also attack knockback and sweeping damage).</td></tr>
+<tr><td><code>affectArmor</code></td><td><code>true</code></td><td></td><td>Stages change armor, armor toughness and knockback resistance.</td></tr>
+<tr><td><code>affectMining</code></td><td><code>true</code></td><td></td><td>Stages change mining speed.</td></tr>
+<tr><td><code>affectRanged</code></td><td><code>true</code></td><td></td><td>Stages change the damage and speed of arrows, bolts and thrown tridents.</td></tr>
+<tr><td><code>affectOther</code></td><td><code>true</code></td><td></td><td>Stages change every other bonus an item gives, such as the attributes modded gear adds.</td></tr>
+<tr><td><code>excludedItems</code></td><td><code>[]</code></td><td>item id, <code>#tag</code> or <code>namespace:*</code></td><td>Items this mod leaves alone completely: no stages and no extra durability.</td></tr>
+</tbody></table></div>
+<p><code>durabilityMultiplier</code> works on the final number. A 250 durability item with a +50 bonus from another mod ends up at (250 + 50) x 1.2 = 360.</p>
+<p>Datapack <a href="datapacks.html#item-profiles">item profiles</a> can go further for single items: their <code>durability_multiplier</code> multiplies this one, their <code>can_break</code> overrides <code>breakUnenchantable</code>, their <code>wrong_use_multiplier</code> replaces <code>wrongUseMultiplier</code> (items in <code>wrongUseItems</code> keep the config value), their <code>max_durability_growth</code> replaces <code>growthPerPointLost</code>, their <code>repair_materials</code> count unless <code>repairMaterials</code> lists the item, their <code>crafting_repair_amount</code> and <code>crafting_repair_limit</code> replace the config values, and their <code>broken_use</code> picks which broken items still work. <code>broken_use</code> is ignored while <code>brokenStopsAbilities</code> is off.</p>
+<h3 id="which-items-break">Which items break</h3>
+<p>The first rule that fits an item decides:</p>
+<ol>
+<li>The mod leaves it alone (<code>excludedItems</code>, or a datapack sets <code>enabled</code> to <code>false</code>), or <code>preventBreaking</code> is off: it breaks.</li>
+<li>It is in <code>neverBreakItems</code>: it stays.</li>
+<li>It is in <code>alwaysBreakItems</code>: it breaks.</li>
+<li>A datapack sets <code>can_break</code> for it.</li>
+<li><code>breakUnenchantable</code> is on and an enchanting table refuses it: it breaks.</li>
+<li>Otherwise it stays.</li>
+</ol>
+<p>To let elytra and shields break too, use <code>alwaysBreakItems = ["minecraft:elytra", "minecraft:shield"]</code>.</p>
+<h2 id="client-options">Client options</h2>
+<p>File: <code>config/ffbetterdurability-client.toml</code>. These only change what you see.</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>stageLine</code></td><td><code>"BASIC"</code></td><td><code>BASIC</code>, <code>ALT</code>, <code>NEITHER</code></td><td>When the stage shows under an item's name: always, only while holding Shift, or never.</td></tr>
+<tr><td><code>hideDurabilityBar</code></td><td><code>false</code></td><td></td><td>Hides the durability bar on item icons, for items of every mod. Bars that show something else, such as how full a bundle is, stay.</td></tr>
+<tr><td><code>wearInventory</code></td><td><code>true</code></td><td></td><td>Draws wear on item icons in inventories and the hotbar.</td></tr>
+<tr><td><code>wearHeld</code></td><td><code>true</code></td><td></td><td>Draws wear on items in hands. No effect on Minecraft 1.20.1 and 1.20.6.</td></tr>
+<tr><td><code>wearOpacity</code></td><td><code>75</code></td><td>0 to 100</td><td>Opacity of the wear texture in percent.</td></tr>
+<tr><td><code>wearBlend</code></td><td><code>"NORMAL"</code></td><td><code>NORMAL</code>, <code>MULTIPLY</code>, <code>SCREEN</code>, <code>OVERLAY</code>, <code>DESATURATE</code></td><td>How the wear texture mixes with the icon.</td></tr>
+<tr><td><code>noWearItems</code></td><td><code>[]</code></td><td>item id, <code>#tag</code> or <code>namespace:*</code></td><td>Items without a wear texture. They still have stages.</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<p>A gentler setup: more durability, half the stat loss, and no changes to anything from one mod.</p>
+<pre><code class="language-toml">durabilityMultiplier = 1.5
+penaltyStrength = 0.5
+excludedItems = [&quot;somemod:*&quot;]
+</code></pre>
+<div data-page-footer></div>
+</main></div><div data-site-footer></div>
+<script>window.SITE_ROOT="../../../";</script><script src="../../../assets/js/wiki-data.js"></script><script src="../../../assets/js/main.js"></script>
+</body></html>

@@ -18,6 +18,60 @@ window.WIKI_DATA = {
     },
     "recentUpdates": [
       {
+        "date": "2026-12-31",
+        "project": "ffbettersleep",
+        "page": "index.html",
+        "change": "0.1.0: new mod, not published yet. Every night gets a sleep score with effects, healing and streaks, with config, datapack and API support, for Fabric and NeoForge 1.20.6, 1.21.1, 1.21.11 and 26.x and Fabric and Forge 1.20.1."
+      },
+      {
+        "date": "2026-12-31",
+        "project": "ffinjury",
+        "page": "index.html",
+        "change": "0.10.3: with FF Better Sleep installed, how well you slept changes how many injury tiers a night heals."
+      },
+      {
+        "date": "2026-12-31",
+        "project": "ffexhaustion",
+        "page": "index.html",
+        "change": "0.12.2: with FF Better Sleep installed, how well you slept changes how much exhaustion a night removes."
+      },
+      {
+        "date": "2026-12-31",
+        "project": "ffexpandedbiometint",
+        "page": "index.html",
+        "change": "0.7.2: tinted blocks keep their random texture variants on every version, rules on blocks with their own biome color work with Sodium and Embeddium, the stone of copper and gold ore no longer glows with Complementary Shaders, and the list of default deepslate blocks is corrected."
+      },
+      {
+        "date": "2026-12-31",
+        "project": "ffminingnuggets",
+        "page": "index.html",
+        "change": "0.1.0: new mod, not published yet. Ores and stone drop nuggets, shards and pebbles when the tool is barely strong enough, with config, datapack and modded ore support, for Fabric and NeoForge 1.20.6, 1.21.1, 1.21.11 and 26.x and Fabric and Forge 1.20.1."
+      },
+      {
+        "date": "2026-12-31",
+        "project": "ffitemupgradepaths",
+        "page": "index.html",
+        "change": "0.1.0: new mod, not published yet. Armor and tools are upgraded from the tier before them, with config and datapack support, for Fabric and NeoForge 1.20.6, 1.21.1, 1.21.11 and 26.x and Fabric and Forge 1.20.1."
+      },
+      {
+        "date": "2026-12-31",
+        "project": "ffutilities",
+        "page": "api.html",
+        "change": "0.2.22: item highlights no longer cover the durability bar, stack count and cooldown."
+      },
+      {
+        "date": "2026-12-31",
+        "project": "ffbetterdurability",
+        "page": "index.html",
+        "change": "0.1.0: new mod, not published yet. Items wear down through six durability stages instead of breaking, with config, datapack and API support, for Fabric and NeoForge 1.20.6, 1.21.1, 1.21.11 and 26.x and Fabric and Forge 1.20.1."
+      },
+      {
+        "date": "2026-12-31",
+        "project": "ffsoilfertility",
+        "page": "configuration.html",
+        "change": "0.5.0: with FFAnimalCare installed, animals lose care half as fast on High soil and 1.5 times as fast on Low soil; new animalCare options. The soil pattern changed, so patches move in existing worlds. The dimensions options are now listed too."
+      },
+      {
         "date": "2026-12-29",
         "project": "ffentitydirt",
         "page": "index.html",
@@ -1014,7 +1068,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Applies biome tints with datapack rules and a mod integration API.",
       "tagline": "Give blocks local color with datapack rules.",
-      "version": "0.7.1",
+      "version": "0.7.2",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffexpandedbiometint",
       "icon": "icon.png",
@@ -1047,7 +1101,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFExpandedBiomeTint features, requirements, and source version.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-31",
           "searchExcerpt": "Datapack rules and a mod API assign grass, foliage, or water tint to blocks and breaking particles."
         },
         {
@@ -1063,7 +1117,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "03",
           "description": "Java registration API and datapack format for block biome tint rules.",
-          "updated": "2026-10-07",
+          "updated": "2026-12-31",
           "searchExcerpt": "BiomeTintAPI Java methods, exact IDs, block tags, regex, tint channels, strengths, and datapack precedence."
         }
       ],
@@ -1158,7 +1212,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Tracks player fatigue from actions with configurable recovery and effects.",
       "tagline": "Tracks player fatigue from actions with configurable recovery and effects.",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffexhaustion",
       "icon": "icon.png",
@@ -1191,7 +1245,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFExhaustion features, requirements, and source version.",
-          "updated": "2026-12-27",
+          "updated": "2026-12-31",
           "searchExcerpt": "Tracks player fatigue from actions with configurable recovery and effects."
         },
         {
@@ -1199,7 +1253,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "02",
           "description": "FFExhaustion API, finite values, events, and integration examples.",
-          "updated": "2026-12-27",
+          "updated": "2026-12-31",
           "searchExcerpt": "FFExhaustion public API, finite value validation, and integration guide."
         }
       ],
@@ -1304,7 +1358,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Adds tiered injuries, adrenaline, treatment, and healing.",
       "tagline": "Adds tiered injuries, adrenaline, treatment, and healing.",
-      "version": "0.10.2",
+      "version": "0.10.3",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffinjury",
       "icon": "icon.png",
@@ -1337,7 +1391,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFInjury features, requirements, and source version.",
-          "updated": "2026-12-22",
+          "updated": "2026-12-31",
           "searchExcerpt": "Adds tiered injuries, adrenaline, treatment, and healing."
         },
         {
@@ -1353,7 +1407,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "03",
           "description": "FFInjury API, events, and integration examples.",
-          "updated": "2026-12-22",
+          "updated": "2026-12-31",
           "searchExcerpt": "FFInjury public API and integration guide."
         }
       ],
@@ -1875,7 +1929,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge.",
       "tagline": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge.",
-      "version": "0.2.21",
+      "version": "0.2.22",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffutilities",
       "icon": "icon.png",
@@ -2396,7 +2450,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "Care levels, feeding, petting, rewards, breeding, taming and neglect.",
-          "updated": "2026-12-29",
+          "updated": "2026-12-31",
           "searchExcerpt": "Care levels, diets, petting, loot, riding speed, breeding, taming and neglect."
         },
         {
@@ -2453,7 +2507,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Soil quality varies across the land in smooth patches, speeding up or slowing down crop growth and tinting grass to match.",
       "tagline": "Soil quality varies across the land in smooth patches, speeding up or slowing down crop growth and tinting grass to match.",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "ffsoilfertility",
       "icon": "icon.png",
@@ -2486,7 +2540,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "How soil patches change crop growth and grass colour.",
-          "updated": "2026-12-22",
+          "updated": "2026-12-31",
           "searchExcerpt": "Soil quality patches, crop growth speed, bone meal stage limits and grass tint."
         },
         {
@@ -2494,7 +2548,7 @@ window.WIKI_DATA = {
           "title": "Configuration",
           "index": "02",
           "description": "Common and client options with defaults and ranges.",
-          "updated": "2026-12-22",
+          "updated": "2026-12-31",
           "searchExcerpt": "Soil noise scale, climate temperature and downfall toggles and influence, grass visuals switch, low and high percentages, growth multipliers, affect crops and saplings switches, seed salt, bone meal stage limits, growth particles and tint hue, saturation and brightness."
         },
         {
@@ -2510,7 +2564,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "04",
           "description": "SoilFertilityAPI, quality modifiers and events with examples.",
-          "updated": "2026-12-22",
+          "updated": "2026-12-31",
           "searchExcerpt": "SoilFertilityAPI soil quality queries, quality modifiers, area sampling and growth, bone meal, particle and field changed events."
         }
       ],
@@ -2532,6 +2586,350 @@ window.WIKI_DATA = {
         "26.3-fabric"
       ],
       "curseforgeId": "1735521"
+    },
+    {
+      "slug": "ffbetterdurability",
+      "type": "mod",
+      "name": "FFBetterDurability",
+      "index": "U",
+      "status": "active",
+      "description": "Items wear down through durability stages instead of breaking.",
+      "tagline": "Items wear down through durability stages instead of breaking.",
+      "version": "0.1.0",
+      "minecraftVersion": "1.20.1-26.3",
+      "modrinthSlug": "",
+      "icon": "icon.png",
+      "tags": [
+        {
+          "label": "Fabric",
+          "class": "tag--fabric"
+        },
+        {
+          "label": "NeoForge",
+          "class": "tag--neoforge"
+        },
+        {
+          "label": "Forge",
+          "class": "tag--forge"
+        },
+        {
+          "label": "MC 1.20.1-26.3",
+          "class": ""
+        }
+      ],
+      "links": {
+        "github": "",
+        "curseforge": "",
+        "discord": ""
+      },
+      "pages": [
+        {
+          "file": "index.html",
+          "title": "Overview",
+          "index": "01",
+          "description": "Durability stages, broken items, repairs, compatibility, known limits and supported versions.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "Durability stages, items that stay when broken, wear by level and task, growth, repairs with simple materials, broken abilities, wear texture, compatibility and versions."
+        },
+        {
+          "file": "configuration.html",
+          "title": "Configuration",
+          "index": "02",
+          "description": "Common and client options with defaults and ranges.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "Durability multiplier, prevent breaking, repair materials and limits, penalty strength, excluded items, tooltip, durability bar and wear options."
+        },
+        {
+          "file": "datapacks.html",
+          "title": "Datapacks",
+          "index": "03",
+          "description": "Stage sets, item profiles, stat keys and examples.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "stage_sets and items folders, stages, item profiles, merging, stat keys and JSON examples."
+        },
+        {
+          "file": "api.html",
+          "title": "Modding API",
+          "index": "04",
+          "description": "DurabilityApi: stage, stat multiplier and broken checks for other mods.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "DurabilityApi stageId, statMultiplier, isBroken, areAbilitiesStopped."
+        }
+      ],
+      "targets": [
+        "1.20.1-fabric",
+        "1.20.1-forge",
+        "1.20.6-fabric",
+        "1.20.6-neoforge",
+        "1.21.1-fabric",
+        "1.21.1-neoforge",
+        "1.21.11-fabric",
+        "1.21.11-neoforge",
+        "26.1-fabric",
+        "26.1-neoforge",
+        "26.1.1-fabric",
+        "26.1.1-neoforge",
+        "26.1.2-fabric",
+        "26.1.2-neoforge",
+        "26.2-fabric",
+        "26.2-neoforge",
+        "26.3-fabric",
+        "26.3-neoforge"
+      ]
+    },
+    {
+      "slug": "ffitemupgradepaths",
+      "type": "mod",
+      "name": "FFItemUpgradePaths",
+      "index": "V",
+      "status": "active",
+      "description": "Armor and tools are upgraded from the tier before them instead of being crafted from scratch.",
+      "tagline": "Armor and tools are upgraded from the tier before them instead of being crafted from scratch.",
+      "version": "0.1.0",
+      "minecraftVersion": "1.20.1-26.3",
+      "modrinthSlug": "",
+      "icon": "icon.png",
+      "tags": [
+        {
+          "label": "Fabric",
+          "class": "tag--fabric"
+        },
+        {
+          "label": "NeoForge",
+          "class": "tag--neoforge"
+        },
+        {
+          "label": "Forge",
+          "class": "tag--forge"
+        },
+        {
+          "label": "MC 1.20.1-26.3",
+          "class": ""
+        }
+      ],
+      "links": {
+        "github": "",
+        "curseforge": "",
+        "discord": ""
+      },
+      "pages": [
+        {
+          "file": "index.html",
+          "title": "Overview",
+          "index": "01",
+          "description": "Upgrade paths, anvil upgrades, what carries over, compatibility and supported versions.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "Upgrade paths from wood and leather to netherite, anvil upgrades, costs, tooltip and modded gear."
+        },
+        {
+          "file": "configuration.html",
+          "title": "Configuration",
+          "index": "02",
+          "description": "Every config option with its default and range.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "Tier paths and stations, own upgrades, material multiplier, level cost, durability, anvil wear and tooltip."
+        },
+        {
+          "file": "datapacks.html",
+          "title": "Datapacks",
+          "index": "03",
+          "description": "Tier files, upgrade files, priority and a steel example.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "tiers and upgrades folders, upgrades_from, station, material, auto_place, remove_recipes and JSON examples."
+        }
+      ],
+      "targets": [
+        "1.20.1-fabric",
+        "1.20.1-forge",
+        "1.20.6-fabric",
+        "1.20.6-neoforge",
+        "1.21.1-fabric",
+        "1.21.1-neoforge",
+        "1.21.11-fabric",
+        "1.21.11-neoforge",
+        "26.1-fabric",
+        "26.1-neoforge",
+        "26.1.1-fabric",
+        "26.1.1-neoforge",
+        "26.1.2-fabric",
+        "26.1.2-neoforge",
+        "26.2-fabric",
+        "26.2-neoforge",
+        "26.3-fabric",
+        "26.3-neoforge"
+      ]
+    },
+    {
+      "slug": "ffminingnuggets",
+      "type": "mod",
+      "name": "FFMiningNuggets",
+      "index": "V",
+      "status": "active",
+      "description": "Ores and stone drop nuggets, shards and pebbles when your tool is barely strong enough to mine them.",
+      "tagline": "Ores and stone drop nuggets, shards and pebbles when your tool is barely strong enough to mine them.",
+      "version": "0.1.0",
+      "minecraftVersion": "1.20.1-26.3",
+      "modrinthSlug": "",
+      "icon": "icon.png",
+      "tags": [
+        {
+          "label": "Fabric",
+          "class": "tag--fabric"
+        },
+        {
+          "label": "NeoForge",
+          "class": "tag--neoforge"
+        },
+        {
+          "label": "Forge",
+          "class": "tag--forge"
+        },
+        {
+          "label": "MC 1.20.1-26.3",
+          "class": ""
+        }
+      ],
+      "links": {
+        "github": "",
+        "curseforge": "",
+        "discord": ""
+      },
+      "pages": [
+        {
+          "file": "index.html",
+          "title": "Overview",
+          "index": "01",
+          "description": "Drops, mining strength, small items, recipes and compatibility.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "Nuggets, shards and pebbles from barely strong enough tools, recipes, commands and modded ores."
+        },
+        {
+          "file": "configuration.html",
+          "title": "Configuration",
+          "index": "02",
+          "description": "Every config option, and the materials file.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "Amounts, tier margin, recipes, materials file, exclude, stoneNames and add."
+        },
+        {
+          "file": "datapacks.html",
+          "title": "Datapacks",
+          "index": "03",
+          "description": "Strength files, drop files, tags and examples.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "strength and drops folders, tools, blocks, tiers, rules, small, keep, share, priority and tags."
+        }
+      ],
+      "targets": [
+        "1.20.1-fabric",
+        "1.20.1-forge",
+        "1.20.6-fabric",
+        "1.20.6-neoforge",
+        "1.21.1-fabric",
+        "1.21.1-neoforge",
+        "1.21.11-fabric",
+        "1.21.11-neoforge",
+        "26.1-fabric",
+        "26.1-neoforge",
+        "26.1.1-fabric",
+        "26.1.1-neoforge",
+        "26.1.2-fabric",
+        "26.1.2-neoforge",
+        "26.2-fabric",
+        "26.2-neoforge",
+        "26.3-fabric",
+        "26.3-neoforge"
+      ]
+    },
+    {
+      "slug": "ffbettersleep",
+      "type": "mod",
+      "name": "FF Better Sleep",
+      "index": "W",
+      "status": "active",
+      "description": "Where and how you sleep decides how you feel in the morning.",
+      "tagline": "Where and how you sleep decides how you feel in the morning.",
+      "version": "0.1.0",
+      "minecraftVersion": "1.20.1-26.3",
+      "modrinthSlug": "",
+      "icon": "icon.png",
+      "tags": [
+        {
+          "label": "Fabric",
+          "class": "tag--fabric"
+        },
+        {
+          "label": "NeoForge",
+          "class": "tag--neoforge"
+        },
+        {
+          "label": "Forge",
+          "class": "tag--forge"
+        },
+        {
+          "label": "MC 1.20.1-26.3",
+          "class": ""
+        }
+      ],
+      "links": {
+        "github": "",
+        "curseforge": "",
+        "discord": ""
+      },
+      "pages": [
+        {
+          "file": "index.html",
+          "title": "Overview",
+          "index": "01",
+          "description": "Sleep ratings, what changes the score, streaks, advancements, commands and compatibility.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "Sleep score, ratings, effects, streak, phantoms, advancements and commands."
+        },
+        {
+          "file": "configuration.html",
+          "title": "Configuration",
+          "index": "02",
+          "description": "Every config option with its default and range.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "Phantoms, effects, point multipliers, disabled factors, effect time, streak and compatibility."
+        },
+        {
+          "file": "datapacks.html",
+          "title": "Datapacks",
+          "index": "03",
+          "description": "Sleep factors, rating tiers, measures and block tags.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "factors and tiers folders, default points, measures, effect time and block tags."
+        },
+        {
+          "file": "api.html",
+          "title": "Modding API",
+          "index": "04",
+          "description": "Java API: sleep score, streak, recovery multiplier and own measures.",
+          "updated": "2026-12-31",
+          "searchExcerpt": "BetterSleepAPI, recoveryMultiplier, registerMeasure."
+        }
+      ],
+      "targets": [
+        "1.20.1-fabric",
+        "1.20.1-forge",
+        "1.20.6-fabric",
+        "1.20.6-neoforge",
+        "1.21.1-fabric",
+        "1.21.1-neoforge",
+        "1.21.11-fabric",
+        "1.21.11-neoforge",
+        "26.1-fabric",
+        "26.1-neoforge",
+        "26.1.1-fabric",
+        "26.1.1-neoforge",
+        "26.1.2-fabric",
+        "26.1.2-neoforge",
+        "26.2-fabric",
+        "26.2-neoforge",
+        "26.3-fabric",
+        "26.3-neoforge"
+      ]
     }
   ]
 };
