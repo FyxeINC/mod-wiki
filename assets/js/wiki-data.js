@@ -19,6 +19,18 @@ window.WIKI_DATA = {
     "recentUpdates": [
       {
         "date": "2026-12-31",
+        "project": "fffoodspoilageandpreservation",
+        "page": "index.html",
+        "change": "0.17.0: now on Fabric and NeoForge 26.4 and 26.4.1 (NeoForge beta builds). Fixes a crash on 26.3 when a player in view holds colored food with Improved Transparency on."
+      },
+      {
+        "date": "2026-12-31",
+        "project": "ffutilities",
+        "page": "index.html",
+        "change": "0.2.23: now on Fabric and NeoForge 26.4 and 26.4.1 (NeoForge beta builds). Fixes a crash on 26.3 when a player in view holds a highlighted item with Improved Transparency on."
+      },
+      {
+        "date": "2026-12-31",
         "project": "ffbettersleep",
         "page": "index.html",
         "change": "0.1.0: new mod, not published yet. Every night gets a sleep score with effects, healing and streaks, with config, datapack and API support, for Fabric and NeoForge 1.20.6, 1.21.1, 1.21.11 and 26.x and Fabric and Forge 1.20.1."
@@ -58,6 +70,12 @@ window.WIKI_DATA = {
         "project": "ffutilities",
         "page": "api.html",
         "change": "0.2.22: item highlights no longer cover the durability bar, stack count and cooldown."
+      },
+      {
+        "date": "2026-12-31",
+        "project": "ffbetterdurability",
+        "page": "index.html",
+        "change": "0.2.1: fixes a crash on 26.3 when a player in view holds a worn item with Improved Transparency on."
       },
       {
         "date": "2026-12-31",
@@ -1284,8 +1302,8 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Adds food spoilage stages, preservation modifiers, temperature, and eat effects.",
       "tagline": "Adds food spoilage stages, preservation modifiers, temperature, and eat effects.",
-      "version": "0.16.0",
-      "minecraftVersion": "1.21.1-26.3",
+      "version": "0.17.0",
+      "minecraftVersion": "1.21.1-26.4.1",
       "modrinthSlug": "fffoodspoilageandpreservation",
       "icon": "icon.png",
       "tags": [
@@ -1298,7 +1316,7 @@ window.WIKI_DATA = {
           "class": "tag--neoforge"
         },
         {
-          "label": "MC 1.21.1-26.3",
+          "label": "MC 1.21.1-26.4.1",
           "class": ""
         }
       ],
@@ -1313,7 +1331,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFFoodSpoilageAndPreservation features, requirements, and source version.",
-          "updated": "2026-12-28",
+          "updated": "2026-12-31",
           "searchExcerpt": "Food spoilage stages, preservation methods, storage rates, stacking, achievements, and requirements."
         },
         {
@@ -1329,7 +1347,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "03",
           "description": "FFFoodSpoilageAndPreservation API, events, and integration examples.",
-          "updated": "2026-12-28",
+          "updated": "2026-12-31",
           "searchExcerpt": "Food spoilage events, modifier definitions, custom inventory stacking, and integration examples."
         }
       ],
@@ -1345,10 +1363,14 @@ window.WIKI_DATA = {
         "26.2-fabric",
         "26.2-neoforge",
         "26.3-fabric",
-        "26.3-neoforge"
+        "26.3-neoforge",
+        "26.4-fabric",
+        "26.4-neoforge",
+        "26.4.1-fabric",
+        "26.4.1-neoforge"
       ],
       "curseforgeId": "1716349",
-      "updated": "2026-12-28"
+      "updated": "2026-12-31"
     },
     {
       "slug": "ffinjury",
@@ -1929,8 +1951,8 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge.",
       "tagline": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge.",
-      "version": "0.2.22",
-      "minecraftVersion": "1.20.1-26.3",
+      "version": "0.2.24",
+      "minecraftVersion": "1.20.1-26.4.1",
       "modrinthSlug": "ffutilities",
       "icon": "icon.png",
       "tags": [
@@ -1947,7 +1969,7 @@ window.WIKI_DATA = {
           "class": "tag--forge"
         },
         {
-          "label": "MC 1.20.1-26.3",
+          "label": "MC 1.20.1-26.4.1",
           "class": ""
         }
       ],
@@ -1962,7 +1984,7 @@ window.WIKI_DATA = {
           "title": "Overview",
           "index": "01",
           "description": "FFUtilities features, requirements, and source version.",
-          "updated": "2026-12-29",
+          "updated": "2026-12-31",
           "searchExcerpt": "A shared API library for Fyxe mods on Fabric, NeoForge and Forge."
         },
         {
@@ -1970,7 +1992,7 @@ window.WIKI_DATA = {
           "title": "Modding API",
           "index": "02",
           "description": "FFUtilities API, events, and integration examples.",
-          "updated": "2026-12-29",
+          "updated": "2026-12-31",
           "searchExcerpt": "FFUtilities public API and integration guide."
         }
       ],
@@ -1992,10 +2014,14 @@ window.WIKI_DATA = {
         "26.2-fabric",
         "26.2-neoforge",
         "26.3-fabric",
-        "26.3-neoforge"
+        "26.3-neoforge",
+        "26.4-fabric",
+        "26.4-neoforge",
+        "26.4.1-fabric",
+        "26.4.1-neoforge"
       ],
       "curseforgeId": "1716382",
-      "updated": "2026-12-28"
+      "updated": "2026-12-31"
     },
     {
       "slug": "ffwaterfalls",
@@ -2595,7 +2621,7 @@ window.WIKI_DATA = {
       "status": "active",
       "description": "Items wear down through durability stages instead of breaking.",
       "tagline": "Items wear down through durability stages instead of breaking.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "minecraftVersion": "1.20.1-26.3",
       "modrinthSlug": "",
       "icon": "icon.png",
